@@ -2,11 +2,12 @@
 
 Rédigé le 2026-12-19. **Textes proposés, non validés.** Limites des stores citées de mémoire (App Store : titre et sous-titre 30 caractères, description 4 000, mots-clés 100 ; Google Play : titre 30, description courte 80, description longue 4 000) : à contrôler dans App Store Connect et la Play Console. Procédure de compte, de clé et de soumission : [étude de NautiLink](https://github.com/gmoulard/nautilink/blob/main/docs/etudes/app-store.md) et [publication-stores](publication-stores.md).
 
-## 1. Titre et accroche ([D-60](../07-decisions.md#d-60))
+## 1. Titre et accroche ([D-60](../07-decisions.md#d-60), [D-77](../07-decisions.md#d-77))
 
 | Champ | Texte | Longueur |
 |-------|-------|----------|
-| Titre (les deux stores) | Roadlink | 8 |
+| Google Play, titre | Roadlink | 8 |
+| App Store, nom | Roadlink Aventures | 18 |
 | App Store, sous-titre | Your trail, your safety, your story. | 36, **au-dessus de 30** ; l'App Store prend « Your trail, your story. » (23), [D-69](../07-decisions.md#d-69) |
 | Google Play, description courte | Your trail, your safety, your story. | 36, sous 80 |
 
