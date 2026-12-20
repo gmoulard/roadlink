@@ -7,6 +7,7 @@ Texte proposé, non validé : le build n'a pas été vérifié avant son premier
 | Workflow | Déclenchement | Résultat |
 |----------|---------------|----------|
 | `AppAndroidAPK.yml` | push sur `main` touchant `app/`, ou lancement manuel | `roadlink-android.apk` (et la copie `roadlink-android-<version>-<commit>.apk`), release GitHub `app-v<version>-<build>` avec `SHA256SUMS.txt` |
+| `GooglePlaySoumission.yml` | après chaque `AppAndroidAPK` réussi sur `main`, ou lancement manuel | AAB envoyé à Google Play, piste « internal » (les autres pistes à la main, [D-78](../07-decisions.md#d-78)) ; demande le secret `GOOGLE_PLAY_COMPTE_SERVICE` |
 | `AppIphoneIPA.yml` | idem | `roadlink-iphone.ipa` non signée (AltStore, Sideloadly), même release |
 
 Identifiant : `org.moulard.roadlink`. Version : `app/pubspec.yaml` ; build : nombre de commits de `main`. Aucun secret n'est dans le dépôt ; sans secret, les étapes de signature et d'envoi sont sautées (APK signé par la clé de débogage, pas d'AAB, rien envoyé à Apple).

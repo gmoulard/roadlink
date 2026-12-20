@@ -9,16 +9,23 @@ name: GooglePlaySoumission
 # du README.md, sans fichier à écrire, comme NL-D-273) et valide : la version part
 # à l'examen de Google.
 #
-# Déclenchement : manuel seulement (Actions → GooglePlaySoumission → Run
-# workflow, NL-D-278) : AAB de la dernière exécution réussie de « AppAndroidAPK »
-# sur main, piste au choix, case « soumettre » décochée pour créer un brouillon
-# à finir dans la Play Console.
+# Déclenchement (D-78) :
+#   - automatique après chaque exécution réussie de « AppAndroidAPK » sur main :
+#     son AAB est déployé sur la piste « internal » (test interne) ;
+#   - manuel (Actions → GooglePlaySoumission → Run workflow) : AAB de la
+#     dernière exécution réussie sur main, piste au choix, case « soumettre »
+#     décochée pour créer un brouillon à finir dans la Play Console.
+# Les pistes de test fermé, ouvert et de production restent manuelles.
 #
 # Secret : GOOGLE_PLAY_COMPTE_SERVICE, fichier JSON de la clé d'un compte de
 # service invité dans la Play Console avec le droit de publier
 # (docs/etudes/publication-stores.md). La clé de l'AAB est celle de
 # « AppAndroidAPK » (ANDROID_KEYSTORE_*, NL-D-145).
 on:
+  workflow_run:
+    workflows: ["AppAndroidAPK"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
     inputs:
       piste:
@@ -41,10 +48,17 @@ concurrency:
 
 jobs:
   soumettre:
+    # après « AppAndroidAPK » : seulement s'il a réussi, et pour ce dépôt
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4   # README.md, pour les notes de version
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Secret présent
         env:
           COMPTE: ${{ secrets.GOOGLE_PLAY_COMPTE_SERVICE }}
@@ -57,11 +71,13 @@ jobs:
         id: v
         env:
           GH_TOKEN: ${{ github.token }}
-          PISTE: ${{ inputs.piste }}
+          PISTE: ${{ inputs.piste || 'internal' }}
+          DECLENCHEUR: ${{ github.event.workflow_run.id }}
         run: |
-          piste="${PISTE:-alpha}"
-          run=$(gh run list -R "$GITHUB_REPOSITORY" --workflow AppAndroidAPK.yml --branch main \
-                  --status success -L 1 --json databaseId --jq '.[0].databaseId')
+          piste="$PISTE"
+          # Déclenchement automatique : l'AAB de l'exécution qui vient de finir.
+          run="${DECLENCHEUR:-$(gh run list -R "$GITHUB_REPOSITORY" --workflow AppAndroidAPK.yml --branch main \
+                  --status success -L 1 --json databaseId --jq '.[0].databaseId')}"
           if [ -z "$run" ]; then
             echo "::error title=Google Play::aucune exécution réussie de AppAndroidAPK sur main"
             exit 1
@@ -93,5 +109,5 @@ jobs:
           VERSION: ${{ steps.v.outputs.version }}
           BUILD: ${{ steps.v.outputs.build }}
           PISTE: ${{ steps.v.outputs.piste }}
-          SOUMETTRE: ${{ inputs.soumettre && '1' || '0' }}
+          SOUMETTRE: ${{ (github.event_name == 'workflow_run' || inputs.soumettre) && '1' || '0' }}
         run: python3 .github/scripts/soumettre-google-play.py
