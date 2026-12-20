@@ -15,9 +15,11 @@ name: AppIphoneIPA
 # signée et l'envoie à App Store Connect quand les secrets APPLE_TEAM_ID,
 # APP_STORE_CONNECT_KEY_ID, APP_STORE_CONNECT_ISSUER_ID et
 # APP_STORE_CONNECT_KEY_P8 sont posés (guide : docs/etudes/publication-stores.md) ; sans
-# eux l'étape est sautée, sans échec. L'envoi n'a lieu que sur demande
-# explicite  : lancement manuel avec la case « envoyer_app_store »
-# cochée ; un push sur main construit l'IPA sans rien envoyer à Apple.
+# eux l'étape est sautée, sans échec. L'envoi est automatique à chaque push
+# sur main qui lance ce workflow (D-79) ; en lancement manuel, seulement avec
+# la case « envoyer_app_store » cochée. La soumission à l'examen d'Apple reste
+# manuelle. Un échec de l'envoi ne fait pas échouer l'exécution : lire les
+# annotations.
 # Versions : version de app/pubspec.yaml ; build =
 # nombre de commits de main (git rev-list --count HEAD), le même que l'APK du
 # même commit.
@@ -160,8 +162,8 @@ jobs:
       # Un échec ici ne retire pas l'IPA non signée (continue-on-error) :
       # il se lit dans le journal de l'étape et dans le résumé de l'exécution.
       - name: App Store (version signée envoyée à App Store Connect)
-        # Seulement sur demande explicite .
-        if: github.event_name == 'workflow_dispatch' && inputs.envoyer_app_store
+        # À chaque push sur main (D-79), ou sur demande en lancement manuel.
+        if: github.event_name == 'push' || inputs.envoyer_app_store
         continue-on-error: true
         working-directory: app
         env:

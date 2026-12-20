@@ -17,7 +17,7 @@ Identifiant : `org.moulard.roadlink`. Version : `app/pubspec.yaml` ; build : nom
 Secrets GitHub (Settings → Secrets and variables → Actions) :
 
 - Android : `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD` (clé de signature propre à Roadlink, produit aussi l'AAB pour Google Play).
-- iPhone, envoi à TestFlight (lancement manuel avec la case « envoyer_app_store », sur le modèle de NL-D-365) : `APPLE_TEAM_ID`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_KEY_P8`.
+- iPhone, envoi à TestFlight (automatique à chaque push sur `main` qui touche l'application, [D-79](../07-decisions.md#d-79) ; en lancement manuel, avec la case « envoyer_app_store ») : `APPLE_TEAM_ID`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`, `APP_STORE_CONNECT_KEY_P8`.
 
 Variables du dépôt (publiques, facultatives) : `ROADLINK_GOOGLE_SERVEUR`, `ROADLINK_GOOGLE_IOS`, `ROADLINK_APPLE_SERVICE`, `ROADLINK_APPLE`.
 
