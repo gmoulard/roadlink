@@ -9,11 +9,11 @@ T={
 lang='fr',root='',autre='en/',autrelang='en',autrelib='English',
 title='Roadlink',desc="Roadlink, le road book gratuit de vos aventures : partez l'esprit tranquille, vos amis voient où vous êtes et savent que tout va bien. En cours de développement.",
 nav=[('#pour-qui','Pour qui'),('#fonctions','Fonctionnalités'),('#comment','Comment ça marche'),('#tarifs','Tarifs'),('#faq','FAQ'),('#nautilink','NautiLink'),('#a-propos','À propos')],
-cta='Bientôt',badge='En développement',
+cta='Installer',badge='En développement',
 h1=["Partez l'esprit tranquille.","Racontez vos aventures."],
 slogan="Roadlink, le road book gratuit de vos aventures.",
 ruban1="<b>Gratuit</b> : partez sans limite de temps",
-ruban2="<b>En développement</b> : rien n'est encore à installer",
+ruban2="<b>En développement</b> : version d'essai sur Android",
 decouvrir='Découvrir Roadlink',
 strip=[('#rassurer','Tout va bien'),('#partage','Vos amis vous suivent'),('#moments','Moments'),('#sos','SOS et veille'),('#book','Logbook et book'),('#hors-ligne','Sans réseau')],
 apercu_alt="Départ, sortie en cours, page de suivi et book",
@@ -34,8 +34,8 @@ c_kick='Comment ça marche',c_h='Un voyageur en route, des amis qui suivent',
 c_p="Chacun peut être l'un ou l'autre : voyageur quand il part, ami quand il garde un œil sur un proche.",
 r1h='Le voyageur, sur son téléphone',r1=["Il choisit un type de sortie, « Balade », « Marche », « Roller », « Vélo » ou un autre, et touche « Partir ».","Un point part toutes les 5 minutes ; « Tout va bien » rassure d'un geste.","Il partage un moment quand il en a envie ; en cas de problème, il touche « SOS ».","Au retour, « Je suis rentré » : l'aventure rejoint son book."],
 r2h="L'ami, sur la page de suivi",r2=["Il reçoit le départ par e-mail ou par SMS, avec le lien de l'aventure.","Il voit des phrases simples avec leur heure, la carte et les moments.","Il est prévenu en cas de SOS, ou si le voyageur ne répond plus.","Il ne peut rien modifier."],
-i_kick='Installer',i_h='Bientôt sur iPhone et sur Android',
-i_p="Roadlink est en cours de développement : rien n'est encore à installer. Le code et la spécification sont publics sur GitHub.",
+i_kick='Projet',i_h='Suivre le développement',
+i_p="Roadlink est en cours de développement. Le code et la spécification sont publics sur GitHub.",
 i_btn='Suivre le projet sur GitHub',
 t_kick='Gratuit',t_h='Partir est gratuit, sans limite',
 t_p="Partez aussi longtemps et aussi souvent que vous voulez, sans payer. Seul ce qui coûte à la plateforme est limité sans abonnement.",
@@ -51,8 +51,8 @@ ap_kick='À propos',ap_h='Roadlink',
 ap_p="Roadlink est développé par gmoulard, comme NautiLink. Le code et les documents sont visibles sur GitHub, pour information.",
 uses_kick='Pour qui',uses_h='Partir à pied, à vélo, en roller, en moto…',uses_p="Roadlink sert à toutes les sorties où quelqu'un vous attend.",
 uses=[('Marche et randonnée','Vos proches voient où vous êtes et savent que tout va bien, sans que vous ayez à écrire.'),('Vélo et roller','Un point toutes les 5 minutes, écran éteint ; « Tout va bien » d\'un geste au guidon.'),('Moto et route','Vitesse, cap et mode nuit en pleine page ; vos amis suivent le trajet.'),('Voyage seul','Une aventure par voyage, un book qui garde chaque étape.')],
-d_kick='Télécharger',d_h='Roadlink arrive sur iPhone et sur Android',d_stores=['App Store','Google Play'],d_soon='Bientôt',
-d_note="Les liens des stores seront ajoutés ici dès la publication ; l'application n'est pas encore à installer.",
+d_kick='Télécharger',d_h='Essayez Roadlink sur Android',d_soon='Bientôt',d_play='Google Play · test sur invitation',d_apk='APK Android',
+d_note="Version d'essai. Le lien Google Play ne fonctionne que pour les testeurs invités ; le fichier APK s'installe directement sur un téléphone Android. L'iPhone viendra plus tard.",
 t3_kick='En trois étapes',t3_h='Comment commencer',t3=['Installez Roadlink et créez votre compte, sans mot de passe si vous le souhaitez.','Choisissez vos amis et touchez « Partir ».','Touchez « Je suis rentré » : la sortie rejoint votre book.'],
 faq_kick='Questions fréquentes',faq_h='Questions fréquentes',
 faq=[("Roadlink remplace-t-il les secours ?","Non. En cas de danger, appelez le 112. Voir l'avertissement ci-dessous."),("Combien ça coûte ?","Partir est gratuit. L'abonnement de 15 € pour 10 ans, sans renouvellement, ajoute la conservation sans limite des photos et messages vocaux et les SMS envoyés par le serveur."),("Faut-il un compte NautiLink ?","Non. Le compte est commun aux deux applications, mais l'un n'exige pas l'autre."),("Mes amis doivent-ils installer l'application ?","Non : ils reçoivent un lien vers une page de suivi, dans leur navigateur.")],
@@ -66,11 +66,11 @@ pied_lang='English version',pied_code='Code et documents',
 lang='en',root='../',autre='../',autrelang='fr',autrelib='Français',
 title='Roadlink',desc="Roadlink, the free road book of your adventures: set out with peace of mind, your friends see where you are and know that all is well. Under development.",
 nav=[('#pour-qui','Who for'),('#fonctions','Features'),('#comment','How it works'),('#tarifs','Pricing'),('#faq','FAQ'),('#nautilink','NautiLink'),('#a-propos','About')],
-cta='Coming soon',badge='Under development',
+cta='Install',badge='Under development',
 h1=["Set out with peace of mind.","Tell your adventures."],
 slogan="Roadlink, the free road book of your adventures.",
 ruban1="<b>Free</b>: go out with no time limit",
-ruban2="<b>Under development</b>: nothing to install yet",
+ruban2="<b>Under development</b>: test version on Android",
 decouvrir='Discover Roadlink',
 strip=[('#rassurer','All is well'),('#partage','Your friends follow you'),('#moments','Moments'),('#sos','SOS and watch'),('#book','Logbook and book'),('#hors-ligne','No network')],
 apercu_alt="Departure, outing in progress, tracking page and book",
@@ -91,8 +91,8 @@ c_kick='How it works',c_h='A traveller on the way, friends who follow',
 c_p="Anyone can be either: traveller when they set out, friend when they keep an eye on someone close.",
 r1h='The traveller, on their phone',r1=["They pick a type of outing, “Stroll”, “Walk”, “Skating”, “Bike” or another, and tap “Go”.","A point is sent every 5 minutes; “All is well” reassures in one tap.","They share a moment when they feel like it; if something goes wrong, they tap “SOS”.","Back home, “I'm back”: the adventure joins their book."],
 r2h='The friend, on the tracking page',r2=["They receive the departure by e-mail or SMS, with the link to the adventure.","They see simple sentences with their time, the map and the moments.","They are alerted in case of SOS, or if the traveller no longer answers.","They cannot change anything."],
-i_kick='Install',i_h='Soon on iPhone and Android',
-i_p="Roadlink is under development: there is nothing to install yet. The code and the specification are public on GitHub.",
+i_kick='Project',i_h='Follow the development',
+i_p="Roadlink is under development. The code and the specification are public on GitHub.",
 i_btn='Follow the project on GitHub',
 t_kick='Free',t_h='Going out is free, with no limit',
 t_p="Go out as long and as often as you like, without paying. Only what costs the platform is limited without a subscription.",
@@ -108,8 +108,8 @@ ap_kick='About',ap_h='Roadlink',
 ap_p="Roadlink is developed by gmoulard, like NautiLink. The code and documents are visible on GitHub, for information.",
 uses_kick='Who it is for',uses_h='On foot, by bike, on skates, by motorbike…',uses_p="Roadlink is for every outing where someone is waiting for you.",
 uses=[('Walking and hiking','Your friends see where you are and know that all is well, without you writing a word.'),('Bike and skates','A point every 5 minutes, screen off; “All is well” in one tap on the handlebars.'),('Motorbike and road','Speed, heading and night mode full screen; your friends follow the trip.'),('Travelling alone','One adventure per trip, a book that keeps every stage.')],
-d_kick='Download',d_h='Roadlink is coming to iPhone and Android',d_stores=['App Store','Google Play'],d_soon='Coming soon',
-d_note="Store links will be added here as soon as the app is published; it is not ready to install yet.",
+d_kick='Download',d_h='Try Roadlink on Android',d_soon='Coming soon',d_play='Google Play · invited testers',d_apk='Android APK',
+d_note="Test version. The Google Play link only works for invited testers; the APK file installs directly on an Android phone. iPhone will come later.",
 t3_kick='In three steps',t3_h='How to start',t3=['Install Roadlink and create your account, with no password if you prefer.','Choose your friends and tap “Go”.','Tap “I\'m back”: the outing joins your book.'],
 faq_kick='FAQ',faq_h='Frequently asked questions',
 faq=[("Does Roadlink replace emergency services?","No. In case of danger, call 112. See the warning below."),("How much does it cost?","Going out is free. The €15 subscription for 10 years, with no renewal, adds unlimited storage of photos and voice messages and SMS sent by the server."),("Do I need a NautiLink account?","No. The account is shared by both apps, but neither requires the other."),("Do my friends have to install the app?","No: they receive a link to a tracking page, in their browser.")],
@@ -129,13 +129,18 @@ PAYSAGE='''<svg class="paysage" viewBox="0 0 1200 260" preserveAspectRatio="none
 <path d="M120 260C260 230 330 240 470 222S720 196 820 214 1000 230 1080 210" fill="none" stroke="var(--fil)" stroke-width="6" stroke-linecap="round"/>
 <circle cx="1080" cy="210" r="7" fill="var(--blanc)" stroke="var(--encre-fil)" stroke-width="3"/>
 </svg>'''
+# Test interne de Google Play (testeurs invités) et APK de la dernière release.
+PLAY='https://play.google.com/apps/internaltest/4699190919539117732'
+APK='https://github.com/gmoulard/roadlink/releases/latest/download/roadlink-android.apk'
 def page(d):
     r=d['root']
     nav=''.join(f'<a href="{h}">{t}</a>' for h,t in d['nav'])
     strip=''.join(f'<li><a href="{h}"><span class="pastille" aria-hidden="true"></span><span>{t}</span></a></li>' for h,t in d['strip'])
     checks=''.join(f'<li>{CHK}{c}</li>' for c in d['checks'])
     feats=''.join(f'<div class="feature {c}" id="{i}"><h3>{h}</h3><p>{p}</p></div>' for i,h,p,c in d['feats'])
-    stores=''.join(f'<span class="button large store" aria-disabled="true">{n} · {d["d_soon"]}</span> ' for n in d['d_stores'])
+    stores=(f'<a class="button large" href="{PLAY}">{d["d_play"]}</a> '
+            f'<a class="button large" href="{APK}">{d["d_apk"]}</a> '
+            f'<span class="button large store" aria-disabled="true">App Store · {d["d_soon"]}</span> ')
     uses=''.join(f'<div class="feature"><h3>{h}</h3><p>{p}</p></div>' for h,p in d['uses'])
     faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in d['faq'])
     base='https://github.com/gmoulard/roadlink/blob/main/docs/textes/'
