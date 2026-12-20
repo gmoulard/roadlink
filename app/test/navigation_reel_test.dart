@@ -53,6 +53,21 @@ void main() {
       );
 
   group('démarrage (NL-TODO-5.2)', () {
+    test('téléphone non enregistré au démarrage : enregistré avant l\'association, plus d\'erreur 403 (0.3.1)', () async {
+      final d = await connecte();
+      final bateau = (await d.bateauxDuTelephone()).first;
+      serveur.appareilsEnregistres.clear();
+      serveur.associations.clear();
+      final n = await d.demarrer(
+        bateau: BateauNl(id: bateau.id, nom: bateau.nom, type: bateau.type),
+        personnesABord: 1,
+        personnesAlertees: ['c1'],
+        parametres: d.parametres,
+      );
+      expect(n.id, isNotEmpty);
+      expect(serveur.appareilsEnregistres, contains(await session.appareilId()));
+    });
+
     test('démarrage envoyé au serveur avec bateau, destination, fréquence, personnes et position (NL-RG-NAV-08)', () async {
       final d = await connecte();
       expect(d.navigationEnCours, isNull);

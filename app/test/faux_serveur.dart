@@ -117,6 +117,7 @@ class FauxServeur {
 
   /// Numéro du profil du navigateur, pour la copie des SMS (NL-RG-SMS-08).
   String? telephoneNavigateur;
+  final appareilsEnregistres = <String>{};
   int jetons = 0;
 
   /// Navigation « Alizé — Houat » en cours sur le serveur.
@@ -404,6 +405,7 @@ class FauxServeur {
     }
     if (!ouvert) return erreur(401, 'non_authentifie', 'Connectez-vous.');
     if (chemin.startsWith('/v1/appareils/')) {
+      appareilsEnregistres.add(chemin.split('/').last);
       return reponse(200, {...c as Map, 'id': chemin.split('/').last});
     }
     if (r.method == 'PUT' && chemin.startsWith('/v1/alertes-sos/')) {
@@ -681,7 +683,14 @@ class FauxServeur {
     }
     if (chemin.startsWith('/v1/bateaux/') && chemin.endsWith('/telephone')) {
       final id = chemin.split('/')[3];
-      associations[id] = (c as Map)['appareilId'] as String;
+      if (!appareilsEnregistres.contains((c as Map)['appareilId'])) {
+        return erreur(
+          403,
+          'interdit',
+          "Ce téléphone n'est pas enregistré sur votre compte.",
+        );
+      }
+      associations[id] = c['appareilId'] as String;
       return reponse(
         200,
         _bateauxDuCompte().firstWhere(
