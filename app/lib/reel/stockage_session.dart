@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -315,6 +318,36 @@ class StockageSession {
     if (id != null) return id;
     final nouveau = const Uuid().v4();
     await _p.setString(_appareil, nouveau);
+    return nouveau;
+  }
+
+  static const _secret = 'roadlink.secretAppareil';
+
+  /// Secret du téléphone (NL-D-429) : tiré une fois, gardé (aussi dans le
+  /// trousseau sur iPhone), envoyé à l'enregistrement du téléphone ; sans lui,
+  /// le serveur refuse de reprendre un téléphone déjà enregistré par un autre
+  /// compte (403 `telephone_autre_compte`). Jamais affiché ni journalisé.
+  Future<String> secretAppareil() async {
+    final garde = _p.getString(_secret);
+    if (garde != null && garde.isNotEmpty) return garde;
+    final t = trousseau;
+    if (t != null) {
+      try {
+        final s = await t.lire(_secret);
+        if (s != null && s.isNotEmpty) {
+          await _p.setString(_secret, s);
+          return s;
+        }
+      } catch (e) {
+        debugPrint('Trousseau : $e');
+      }
+    }
+    final r = Random.secure();
+    final nouveau = base64Url
+        .encode(List<int>.generate(32, (_) => r.nextInt(256)))
+        .replaceAll('=', '');
+    await _p.setString(_secret, nouveau);
+    await _versTrousseau(_secret, nouveau);
     return nouveau;
   }
 }
