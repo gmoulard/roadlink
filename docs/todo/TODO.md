@@ -24,7 +24,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [~] études faites ; décisions D-71 à D-73 |
 | LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
 | LOT-14 | Application mobile : couverture réseau et carte de la sortie | TODO-5.19, TODO-5.20 | aucun | [ ] |
-| LOT-15 | Connexion par Google et par Apple sur Android | TODO-8.8 | LOT-9 | [ ] |
+| LOT-15 | Connexion par Google et par Apple sur Android | TODO-8.8 | LOT-9 | [~] essai sur téléphone à faire |
 
 ## 0. Dépôt
 
@@ -70,7 +70,7 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 ## 8. Essais et publication
 
 - [ ] **[TODO-8.2](item/TODO-8.2.md)**: Essais réels sur iPhone et Android : une marche, une sortie à vélo, un trajet en train ; batterie mesurée sur 4 heures. Dépend de : TODO-8.1.
-- [ ] **[TODO-8.8](item/TODO-8.8.md)**: Connexion par Google et par Apple sur Android. Dépend de : TODO-8.1.
+- [~] **[TODO-8.8](item/TODO-8.8.md)**: Connexion par Google et par Apple sur Android. Dépend de : TODO-8.1. Fait (2026-12-22) : secrets de signature, variables `ROADLINK_GOOGLE_SERVEUR` et `ROADLINK_APPLE_SERVICE`, clients OAuth Android pour l'APK et pour Google Play. Reste : essai sur un téléphone Android (Google, puis Apple), écran de consentement hors mode « Test », URL de retour Apple.
 
 ## 9. Évolutions futures
 
