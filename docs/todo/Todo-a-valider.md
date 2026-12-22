@@ -16,7 +16,7 @@ Actions de la [feuille de route](TODO.md) faites, dont toutes les vérifications
 - [?] **[TODO-3.2](item/TODO-3.2.md)**: Maquettes de la confirmation du SOS, de « Que faire maintenant », de la question « Tout va bien ? » et du réglage de la veille dans « Paramètres ». Dépend de : TODO-1.3.
 - [?] **[TODO-3.3](item/TODO-3.3.md)**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.
 - [?] **[TODO-3.4](item/TODO-3.4.md)**: Logo et icône de l'application, images des stores. Dépend de : TODO-2.2.
-- [?] **[TODO-3.5](item/TODO-3.5.md)**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2.
+- [?] **[TODO-3.5](item/TODO-3.5.md)**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2. Faite le 2026-12-22 : tous les `RG-` en vigueur ont un scénario ou la raison de son absence ([section 9](../tests/scenarios-fonctionnels.md#9-règles-sans-scénario-propre)) ; reste la relecture par l'utilisateur.
 
 
 ## 4. Serveur commun (dépôt NautiLink)
