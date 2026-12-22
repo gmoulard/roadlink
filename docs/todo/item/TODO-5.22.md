@@ -12,12 +12,9 @@ Même demande côté NautiLink : NL-TODO-22dec26-05:59-529 (le serveur est commu
 
 Depuis la liste des sorties, pouvoir reprendre une sortie (terminée ou interrompue) et la redémarrer, sans en créer une de zéro. Demande de l'utilisateur du 2026-12-22.
 
-## Points à trancher (question ouverte côté NautiLink : NL-Q-22dec26-06:47-685, à suivre)
+## Décision
 
-- La reprise continue-t-elle la même sortie ou en crée-t-elle une nouvelle qui reprend les réglages ?
-- Quelles sorties sont reprenables (la dernière seulement, toutes) ?
-- Effet sur le quota, l'heure de début, la durée et la distance, les amis et le lien public.
-- Suivre la décision prise pour NautiLink ([RG-APP-06](../../02-regles-metier.md#rg-app-06)).
+Tranchée le 2026-12-22 côté NautiLink : NL-D-22dec26-07:05-412, règle NL-RG-NAV-77 (nouvelle sortie qui reprend les réglages ; sorties terminées seulement, pas la corbeille ; plus de notion de quota). À appliquer aux sorties ([RG-APP-06](../../02-regles-metier.md#rg-app-06)).
 
 ## Critères d'acceptation
 

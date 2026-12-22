@@ -54,7 +54,7 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 
 Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
 
-- [ ] **[TODO-5.22](item/TODO-5.22.md)**: Pouvoir reprendre une sortie de la liste des sorties et la redémarrer (demande du 2026-12-22). Dépend de : NL-TODO-22dec26-05:59-529 pour le serveur ; points à trancher : voir la fiche.
+- [ ] **[TODO-5.22](item/TODO-5.22.md)**: Pouvoir reprendre une sortie de la liste des sorties et la redémarrer (demande du 2026-12-22). Dépend de : NL-TODO-22dec26-05:59-529 pour le serveur ; règle NL-RG-NAV-77 (D-22dec26-07:05-412), voir la fiche.
 - [!] **[TODO-5.11](item/TODO-5.11.md)**: Bloqué : bouton « Vitesse et cap » retiré de la sortie en cours à la demande de l'utilisateur ([D-45](../07-decisions.md#d-45)) ; à reprendre seulement s'il le redemande. Dépend de : TODO-5.5. Bloqué par : voir la fiche.
 
 
