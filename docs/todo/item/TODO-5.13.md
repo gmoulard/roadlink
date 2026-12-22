@@ -16,6 +16,10 @@ Citées dans le texte de l'action : D-45, D-66, RG-PRM-01, RG-PRM-02, RG-TYP-06.
 
 À préciser : l'ancien format de cette action ne donnait pas de critères d'acceptation.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19) : rubriques « Mes sorties » (mes amis, lien de chaque aventure, rappel d'arrêt, veille, délai de « En pause », durée du « Tout va bien » en tête) et « Mes types de sortie » (retrait d'un type ajouté par `masque`, RG-TYP-06) à la place de « Bateaux » ; interrupteur SMS « Tout va bien », désactivé par défaut (**c'est ce réglage que TODO-5.6 lit**, `DepotReel.smsToutVaBien`) ; rappel d'arrêt et veille (`DepotReel.rappelArret`, `DepotReel.veille`) coupent vraiment le rappel et la question. Ces réglages sont gardés sur le téléphone faute de champs du serveur : voir [D-66](../../07-decisions.md#d-66). Reste : « Vitesse et cap » (unité en km/h par défaut, TODO-5.11 bloqué par D-45) ; réglages « Quand je suis un ami » à relire contre RG-PRM-01 ; délai de « En pause » et durée du « Tout va bien » pas encore lus par les écrans ; essais lancés (Flutter absent).

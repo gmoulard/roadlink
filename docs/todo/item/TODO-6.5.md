@@ -12,6 +12,10 @@ Site de présentation transformé en site de promotion, dont le seul but est de 
 
 le bouton de téléchargement est visible sans faire défiler, sur ordinateur et sur un petit téléphone ; chaque lien de téléchargement mène au bon fichier ou à la bonne fiche ; pages en français et en anglais ; page validée par l'utilisateur.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Contenu : accroche courte qui dit le bénéfice (partir l'esprit tranquille, les proches rassurés) plutôt que la description technique tirée des documents ; boutons de téléchargement (App Store, Google Play, et APK des releases GitHub en attendant les stores) en haut de la page et répétés plus bas ; cas d'usage concrets (marche, vélo, moto, voyage seul) ; captures de l'application réelle ; « comment ça marche » en trois étapes ; prix et abonnement commun avec NautiLink ; questions fréquentes. Le ton suit [05-identite-marque.md](../../05-identite-marque.md).

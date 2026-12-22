@@ -12,6 +12,10 @@ Logo et icône de l'application, images des stores.
 
 icône lisible en petit, sur fond clair et sombre ; validée par l'utilisateur.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Sous-points
 
 - [x] Logo et version simplifiée dessinés (`docs/marque/`), charte reportée dans [05-identite-marque.md](../../05-identite-marque.md).

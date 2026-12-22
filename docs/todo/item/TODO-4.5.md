@@ -16,6 +16,10 @@ Marque par application : e-mails, notifications, SMS et pages Web aux couleurs e
 
 aucun message d'une sortie ne contient « NautiLink », « navigation » ou « bateau » ; ceux d'une navigation sont inchangés.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait en partie (2026-12-19), dépôt NautiLink, branche `claude/blissful-gates-1hwwh8` (commit 6779eb6, `marqueSortie` dans `server/mail_html.go`, essai `TestMarqueSortie`) : e-mails SOS, position du SOS, alerte de retard et « ne répond pas », fin d'alerte et leurs copies d'une sortie : titre « Roadlink … », nom en tête et en pied, bouton « Voir la sortie dans Roadlink », cinq langues pour le lien. Reste : logo de l'e-mail (encore celui de NautiLink), couleurs, e-mails du journal de bord de la trace (`trace.go`) et des invitations, notifications, pages Web (TODO-6.1) ; essai sur une vraie sortie.

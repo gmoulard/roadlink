@@ -16,6 +16,10 @@ Sortie en cours : carte, dernier point, durée, distance, moments, réglages de 
 
 À préciser : l'ancien format de cette action ne donnait pas de critères d'acceptation.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19) : écran existant (dernier point, durée, distance en km, moments, carte, « Paramètres de cette sortie ») ; bouton « Envoyer le lien » avec le rappel de RG-PAR-06 et le menu de partage (cinq langues). Reste : « Réglages » de RG-SOR-11 (nom, amis alertés, lien : seuls les SMS sont réglables), lien connu seulement après un envoi reçu par le serveur, essais, essai sur un vrai téléphone. Flutter absent : `flutter analyze` et `flutter test` non lancés ici (workflow « AppVerification »). Fait aussi : « Paramètres de cette sortie » change le nom de l'aventure (en plus des amis alertés). Reste : réglage du lien pour une sortie (aucun champ d'API, voir [D-63](../../07-decisions.md#d-63)).

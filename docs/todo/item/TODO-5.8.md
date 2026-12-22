@@ -16,6 +16,10 @@ SOS à terre ([RG-SOS-01](../../02-regles-metier.md#rg-sos-01) à [RG-SOS-04](..
 
 SOS essayé sans Internet, sans réseau et sans GPS.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19), sans Flutter sur place (ni analyse ni essais joués ; le workflow « AppVerification » les lance) : textes des cinq langues sans mot marin ni VHF/196/CROSS (112, 15, 17, 18, 114 d'après [conduite-apres-sos](../../textes/conduite-apres-sos.md)) ; SMS SOS à terre en un seul message « SOS Roadlink : <voyageur>, <type de sortie>. » avec problème, position, lien, procédure (plus de fiche bateau ni de second SMS) ; « Que faire maintenant » sans mayday ni balise. Reste : boutons d'appel du 112 et du 114 et position sur l'écran (maquette `que-faire.png`), phrase « Le 112 passe par le réseau de tous les opérateurs » (TODO-5.17), essais sans Internet, sans réseau et sans GPS.

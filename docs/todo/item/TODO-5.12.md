@@ -16,6 +16,10 @@ Citées dans le texte de l'action : D-63, RG-PAR-01, RG-PAR-04.
 
 À préciser : l'ancien format de cette action ne donnait pas de critères d'acceptation.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Constaté (2026-12-19) : l'écran « Mes amis » hérité de NautiLink respecte RG-PAR-01 : une seule liste d'amis sans rôle, invitation par e-mail ou par SMS, accès à toutes les aventures ou à une seule, retrait immédiat, vocabulaire de Roadlink ; essai `amis_test.dart` inchangé (non lancé : pas de Flutter). Il est ouvert depuis « Paramètres > Mes sorties » et le menu. Reste : lien de l'aventure copié, remplacé, désactivé (RG-PAR-04, voir [D-63](../../07-decisions.md#d-63)) ; essai sur un vrai téléphone.
