@@ -12,6 +12,10 @@ Maquettes de la confirmation du SOS, de « Que faire maintenant », de la questi
 
 écrans ajoutés au dossier `maquettes/`, regardés par l'utilisateur.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19) : quatre écrans ajoutés (`sos-confirmation.png`, `que-faire.png`, `tout-va-bien.png`, `parametres-veille.png`), sources dans `maquettes/source/`. Reste : l'utilisateur les regarde.

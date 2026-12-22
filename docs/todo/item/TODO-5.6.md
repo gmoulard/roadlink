@@ -16,6 +16,10 @@ Citées dans le texte de l'action : RG-PRM-01, RG-SOR-05, RG-SOR-06.
 
 À préciser : l'ancien format de cette action ne donnait pas de critères d'acceptation.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19) : bouton « Tout va bien » en fil jaune en tête des boutons de la sortie en cours, sans confirmation, événement `tout_va_bien` avec l'heure et le point (`Conduite.toutVaBien`), textes des cinq langues. Reste : SMS quand le voyageur l'a activé (RG-PRM-01, avec TODO-5.13), phrases de RG-SOR-06 ; essai sur un vrai téléphone.

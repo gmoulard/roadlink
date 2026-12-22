@@ -16,6 +16,10 @@ Couverture dans l'application ([D-36](../../07-decisions.md#d-36)) : « Réseau 
 
 scénario TS-SOS-05 ; couche affichée en mode avion après un départ avec réseau ; mention « Source : Arcep, Mon réseau mobile, <trimestre> » visible ; essayé sur une vraie sortie dans une zone mal couverte.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19) : « Réseau de mon téléphone » (Orange, SFR, Bouygues Telecom, Free, « Je ne sais pas », envoyé au serveur avec le téléphone) et « Contribuer à la carte des trous de réseau » dans « Paramètres » ; bouton « Couverture » des cartes (désactivé par défaut, couche de l'opérateur, Orange si inconnu, case « Réseau souvent absent », source) ; tracé en pointillé des points arrivés en retard ; rappel du 112 dans « Que faire maintenant » (Q-87), textes en cinq langues. Reste : couverture gardée sur le téléphone autour du départ et affichage sans réseau sur fond uni (la couche ne vient aujourd'hui que du réseau), opérateur lu sur la carte SIM (Android), réseaux d'outre-mer, bouton « Couverture » sur la carte de la sortie en cours (cette carte n'existe pas encore dans l'écran en cours), essais à terre (TODO-2.6, NL-TODO-2.86).

@@ -16,6 +16,10 @@ Copie de l'application NautiLink dans `app/`, avec le nom et l'identifiant de Ro
 
 elle s'installe à côté de NautiLink sur le même téléphone ; aucun secret ni identifiant de NautiLink n'est repris ; les cartes s'identifient comme Roadlink.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-17) : copie de NautiLink 0.6.23 (commit `2ce98aa`), version 0.0.1 ; identifiant `org.moulard.filderoute` ([D-32](../../07-decisions.md#d-32)), icône provisoire (`outils/icones.py`), règles citées dans le code préfixées `NL-`. Reste : installation à côté de NautiLink à constater sur un téléphone ; adresse de contact et pages de NautiLink encore citées, faute de site et d'adresse propres (TODO-1.4, TODO-6.3).

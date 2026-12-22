@@ -16,6 +16,10 @@ Scénarios de tests : un au moins par règle propre à Roadlink.
 
 chaque règle `RG-` en vigueur a un scénario, ou la raison de son absence.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-17) : scénarios des règles déjà décidées. Fait aussi : scénarios des règles VIT, BOK, PAR, GRP, WEB, ECO, SOR, CAR restantes. Fait (2026-12-19) : TS-BOK-04 (RG-BOK-04, dénivelé), écrit. Reste : relecture par l'utilisateur.

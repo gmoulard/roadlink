@@ -16,6 +16,10 @@ Bouton « Log de nav » renommé « Liste des sorties », ainsi que le titre de 
 
 plus aucun « Log de nav » affiché dans l'application, dans les cinq langues ; essai des mots marins vert.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - À faire dans le même commit : question 16 tranchée en D-47 (« Liste des sorties »), mot ajouté au glossaire, « Log de nav » retiré de la liste d'attente de l'essai des mots marins (`app/test/mots_marins_test.dart`) ; même libellé sur le Web avec TODO-6.2.

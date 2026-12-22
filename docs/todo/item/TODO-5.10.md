@@ -16,6 +16,10 @@ Book : liste, filtres, carte générale, statistiques ([RG-BOK-01](../../02-regl
 
 À préciser : l'ancien format de cette action ne donnait pas de critères d'acceptation.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19) : carte générale du book (bouton « Carte générale » de la liste), tous les tracés des sorties terminées par `GET /v1/navigations/traces` (une requête par page de 50, jamais une par sortie, RG-BOK-02, D-65), fond uni sans réseau, cinq langues ; essai `detail_reel_test.dart`. Reste : dénivelé (D-67), statistiques du Web.

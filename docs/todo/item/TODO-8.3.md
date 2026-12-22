@@ -12,6 +12,10 @@ Avertissement bêta de Roadlink, qui dit que l'application n'est pas un moyen de
 
 À préciser : l'ancien format de cette action ne donnait pas de critères d'acceptation.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-17) : sections 2 et 3 de l'avertissement réécrites à terre dans les cinq langues (plus de réglementation maritime, VHF ni chef de bord ; « pas un équipement de sécurité », 112, responsabilité du voyageur) ; essai des mots marins mis à jour. Texte proposé, non validé : à relire (TODO-1.3). `flutter analyze` et `flutter test` ont tourné le 2026-12-19 : au vert. Reste : relecture par l'utilisateur ; l'essai réel est TODO-8.2.

@@ -16,6 +16,10 @@ Bloc chronomètre de la sortie en cours au même format que celui de l'écran de
 
 même disposition, mêmes polices et mêmes tailles que le bloc de NautiLink ; temps et distance mis à jour pendant la sortie ; météo de terre (température, vent en km/h, pluie, D-52) ; `flutter analyze` et `flutter test` verts ; constaté sur un vrai téléphone.
 
+## Validation humaine attendue
+
+Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. Les vérifications automatisables n'ont pas été relancées à cette date. Ce qu'une personne doit constater figure dans les critères d'acceptation ci-dessus et dans le texte de l'action (« Objectif », « Notes de l'ancien format ») : à préciser ici (quoi, sur quel appareil, par qui) à la prochaine revue.
+
 ## Notes de l'ancien format
 
 - Fait (2026-12-19) : `Chronos` au format de NautiLink, temps écoulé sans zéros non significatifs et distance en km, à la même taille (28), sans intitulé ; ancienne ligne « Distance parcourue … milles » retirée. Reste : météo de terre (D-52) : température et pluie absentes du serveur, question [D-64](../../07-decisions.md#d-64) ; essai sur un vrai téléphone.
