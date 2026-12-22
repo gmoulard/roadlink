@@ -36,3 +36,14 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : sur la carte en plein écran d'une sortie (suivi d'un ami, détail, récapitulatif), NautiLink ajoute trois éléments que Roadlink n'a pas : le bouton « Ma position » (carte pleine page de la position du téléphone), la couverture de l'opérateur du téléphone d'après les cartes de l'Arcep avec sa légende et son trimestre (NL-RG-NAV-58), et un point choisi au toucher avec la couverture de chaque réseau (NL-D-391). Roadlink garde sa couche de couverture simple et son bouton « Couverture ». Faut-il les reprendre ? Même question pour la carte de choix d'une position ou d'une destination, absente de Roadlink.
 - Proposition (non validée) : reprendre « Ma position » et la couverture de l'opérateur ; ne pas reprendre le choix d'une position ni d'une destination (pas d'écran correspondant à terre).
 
+## <a id="q-94"></a>Q-94 — `SEND_SMS` dans la première version publiée sur Google Play
+
+- Priorité : lancement ([D-54](07-decisions.md#d-54), [D-70](07-decisions.md#d-70)).
+- Question : le manifeste de l'application déclare `SEND_SMS` et le code envoie le SOS et les positions par SMS sans geste (NL-RG-SOS-16, NL-RG-SMS-03), alors que [D-54](07-decisions.md#d-54) et [D-70](07-decisions.md#d-70) décident de publier d'abord avec des SMS préremplis et de demander l'autorisation à Google ensuite. Avec `SEND_SMS`, Google Play exige le formulaire « SMS and call log permissions » et peut refuser la version ([fiches-stores](etudes/fiches-stores.md) § 5, [declarations-play](etudes/declarations-play.md) § 1). Que publier ?
+- Proposition (non validée) : retirer `SEND_SMS` du manifeste de la version envoyée à l'examen et n'envoyer que des SMS préremplis, conformément à [D-70](07-decisions.md#d-70) ; garder l'envoi automatique pour la mise à jour qui accompagne la demande à Google.
+
+## <a id="q-95"></a>Q-95 — Public cible, adresse de la politique de confidentialité et de suppression de compte, e-mail public
+
+- Priorité : lancement.
+- Question : pour saisir les déclarations de Google Play ([declarations-play](etudes/declarations-play.md) §§ 2, 6, 7, 8), il faut trancher quatre points : (1) l'âge minimum du public cible ; (2) l'adresse Web de la politique de confidentialité ; (3) l'adresse Web où demander la suppression du compte, que Google exige en plus de la suppression dans l'application ; (4) l'e-mail public de l'éditeur, aussi « à compléter » dans la [politique](textes/confidentialite.md).
+- Proposition (non validée) : (1) 18 ans et plus ; (2) provisoirement la page GitHub de [confidentialite](textes/confidentialite.md), puis une page du site de présentation ; (3) une page du site qui explique la suppression dans l'application (« Supprimer mon compte ») et donne l'e-mail du (4) ; (4) à fournir par l'utilisateur.
