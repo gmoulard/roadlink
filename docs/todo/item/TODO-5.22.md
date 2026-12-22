@@ -12,7 +12,7 @@ Même demande côté NautiLink : NL-TODO-22dec26-05:59-529 (le serveur est commu
 
 Depuis la liste des sorties, pouvoir reprendre une sortie (terminée ou interrompue) et la redémarrer, sans en créer une de zéro. Demande de l'utilisateur du 2026-12-22.
 
-## Points à trancher (pas encore décidés : question `Q-nn` à ouvrir avant de coder)
+## Points à trancher (question ouverte côté NautiLink : NL-Q-22dec26-06:47-685, à suivre)
 
 - La reprise continue-t-elle la même sortie ou en crée-t-elle une nouvelle qui reprend les réglages ?
 - Quelles sorties sont reprenables (la dernière seulement, toutes) ?
