@@ -71,6 +71,8 @@ Dans un même commit :
 
 ## Versions
 
+Version continue (note technique de gestion de `claude_skills`, §8, skill `release`) : tout commit qui change un composant déployé change sa version, sans question ; correctif par défaut, mineur pour une fonction visible, majeur seulement après accord de l'utilisateur.
+
 Application (`version:` de `app/pubspec.yaml`) et site (`site/VERSION`) ont chacun leur version. Changer une version : dans le même commit, une ligne dans la matrice de `docs/09-versions.md` et le tableau « Versions » des deux README.
 
 ## Vérifications avant commit
