@@ -52,7 +52,7 @@ Un écart entre documents est un défaut : le signaler et le corriger, ne pas ch
 
 ## Feuille de route
 
-Les actions sont groupées en lots (`LOT-n`), réalisés l'un après l'autre : une action = un commit poussé sur `main`. Lire `docs/todo/Todo-ithem-for-todo.md` avant de travailler : chaque demande devient une action du TODO, ou une question `Q-nn`, puis est retirée du fichier. Une action tient sur une ligne du TODO ; son détail et ses critères d'acceptation sont dans sa fiche `docs/todo/item/<identifiant>.md` (une nouvelle action = une ligne et une fiche, modèle `todo/template/item.md` du dépôt `claude_skills`). Mettre le TODO et la fiche à jour dans le même commit que le travail : `[~]` quand c'est fait mais pas validé, `[x]` et déplacement dans `Todo-done.md` quand les critères d'acceptation sont constatés.
+Les actions sont groupées en lots (`LOT-n`), réalisés l'un après l'autre : une action = un commit poussé sur `main`. Lire `docs/todo/Todo-ithem-for-todo.md` avant de travailler : chaque demande devient une action du TODO, ou une question `Q-nn`, puis est retirée du fichier. Une action tient sur une ligne du TODO ; son détail et ses critères d'acceptation sont dans sa fiche `docs/todo/item/<identifiant>.md` (une nouvelle action = une ligne et une fiche, modèle `todo/template/item.md` du dépôt `claude_skills`). Mettre le TODO et la fiche à jour dans le même commit que le travail : `[~]` en cours, `[?]` quand toutes les vérifications automatisables sont passées et qu'il ne reste qu'un constat humain (section « Validation humaine attendue » de la fiche : la ligne passe dans `Todo-done.md`, en `[x]` une fois le constat fait), `[x]` et déplacement dans `Todo-done.md` quand les critères d'acceptation sont constatés.
 
 ## Trancher une question
 
