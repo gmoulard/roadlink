@@ -1,7 +1,7 @@
 # TODO-5.20 — Bouton « Carte » sur la sortie en cours, comme NautiLink (RG-SOR-15, D-48)
 
 - **Section du TODO** : 5. Application mobile
-- **Lot** : aucun
+- **Lot** : LOT-14
 - **Dépend de** : aucune
 
 ## Références

@@ -1,7 +1,7 @@
 # TODO-8.8 — Connexion par Google et par Apple sur Android
 
 - **Section du TODO** : 8. Essais et publication
-- **Lot** : aucun
+- **Lot** : LOT-15
 - **Dépend de** : TODO-8.1
 
 ## Objectif
