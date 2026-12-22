@@ -23,7 +23,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-6.5, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [~] reste à faire par l'utilisateur (INPI, stores, altitude) |
 | LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [~] études faites ; décisions D-71 à D-73 |
 | LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
-| LOT-14 | Application mobile : couverture réseau et carte de la sortie | TODO-5.19, TODO-5.20 | aucun | [ ] |
+| LOT-14 | Application mobile : couverture réseau et carte de la sortie | TODO-5.19, TODO-5.20, TODO-5.22 | aucun | [ ] |
 | LOT-15 | Connexion par Google et par Apple sur Android | TODO-8.8 | LOT-9 | [~] essai sur téléphone à faire |
 
 ## 0. Dépôt
@@ -54,6 +54,7 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
 
 - [!] **[TODO-5.11](item/TODO-5.11.md)**: Bloqué : bouton « Vitesse et cap » retiré de la sortie en cours à la demande de l'utilisateur ([D-45](../07-decisions.md#d-45)) ; à reprendre seulement s'il le redemande. Dépend de : TODO-5.5. Bloqué par : voir la fiche.
+- [ ] **[TODO-5.22](item/TODO-5.22.md)**: Le petit personnage (« mignion ») qui bouge sur l'écran, identifié dans NautiLink (`TODO-22dec26-10:45-383`), présent aussi dans Roadlink, de la même taille que dans NautiLink (agrandi ×2). Dépend de : aucune. Élément confirmé le 2026-12-22 : le personnage, pas les vignettes de photos.
 
 
 
