@@ -4,9 +4,9 @@ Rédigé le 2026-12-22. **Réponses proposées, non validées** : ce sont des d�
 
 Dans la Play Console, ces étapes sont dans « Tableau de bord » → « Terminer la configuration de votre appli » (10 tâches sur 11 restantes le 2026-12-22) ; l'envoi de la fiche pour examen reste verrouillé tant qu'elles ne sont pas faites.
 
-## 1. Avant de répondre : un écart à trancher
+## 1. SMS : pas d'autorisation `SEND_SMS`
 
-Le manifeste de l'application déclare `SEND_SMS` et le code envoie des SMS sans geste (`MainActivity.kt`, `sms.dart`), alors que [D-54](../07-decisions.md#d-54) et [D-70](../07-decisions.md#d-70) décident de publier d'abord avec des SMS préremplis et de demander l'autorisation à Google ensuite. Tant que `SEND_SMS` est dans l'application, Google Play demande le formulaire « SMS and call log permissions » et peut refuser la version. Voir [Q-94](../06-questions-ouvertes.md#q-94). Les réponses ci-dessous valent dans les deux cas, sauf la ligne « Autorisations sensibles » du § 8.
+Depuis [D-80](../07-decisions.md#d-80) (2026-12-22), le manifeste n'a plus `SEND_SMS` et Android envoie des SMS préremplis, comme l'iPhone ([D-54](../07-decisions.md#d-54), [D-70](../07-decisions.md#d-70)). Aucun formulaire « SMS and call log permissions » n'est à remplir pour cette version. **Il vaut à partir de la prochaine construction** : les versions déjà en test interne (jusqu'au build 169 compris) portent encore l'autorisation.
 
 ## 2. Politique de confidentialité
 
@@ -80,11 +80,11 @@ Les « amis » (e-mail et téléphone saisis par l'utilisateur) entrent dans les
 | Coordonnées | E-mail public, site `https://gmoulard.github.io/roadlink/` | L'e-mail est à fournir par l'utilisateur |
 | Service de premier plan « position » | Oui : suivi de la sortie écran éteint, démarré par l'utilisateur avec une notification permanente (NL-RG-AND-05) | Google demande une description et une vidéo de démonstration de la fonction (« Autorisations des services de premier plan ») |
 | Position en arrière-plan | Non déclarée : le manifeste n'a pas `ACCESS_BACKGROUND_LOCATION`, le service de premier plan suffit | La vidéo de [fiches-stores](fiches-stores.md) § 4 sert pour le service de premier plan |
-| Autorisations sensibles | `SEND_SMS` : formulaire des SMS (voir § 1). `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` : Google en limite l'usage à des fonctions de base gênées par l'économie d'énergie (règle lue de mémoire, non relue) ; justification : la veille de sécurité ([veille-telephone](veille-telephone.md)) | À relire dans la politique de Google avant l'envoi |
+| Autorisations sensibles | Plus de `SEND_SMS` (§ 1). `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` : Google en limite l'usage à des fonctions de base gênées par l'économie d'énergie (règle lue de mémoire, non relue) ; justification : la veille de sécurité ([veille-telephone](veille-telephone.md)) | À relire dans la politique de Google avant l'envoi |
 
 ## 9. Ordre conseillé dans la Play Console
 
-1. Trancher [Q-94](../06-questions-ouvertes.md#q-94) (retirer `SEND_SMS` de la première version ou préparer le formulaire).
+1. Attendre qu'une construction sans `SEND_SMS` soit en test interne (D-80).
 2. Créer le compte de test (§ 3), puis saisir : politique de confidentialité, accès, annonces, classification, public cible, sécurité des données, autres déclarations, catégorie et coordonnées.
 3. Envoyer la fiche pour examen depuis « Vue d'ensemble de la publication ».
 4. Pour la production : un test fermé de 12 testeurs pendant 14 jours (compte personnel), indiqué par le tableau de bord de la console le 2026-12-22.
