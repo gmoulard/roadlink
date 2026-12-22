@@ -29,6 +29,7 @@ La plus récente en haut.
 
 | Date | Application | Site | Serveur commun nécessaire | Contenu |
 |------|-------------|------|---------------------------|---------|
+| 2026-12-22 | 0.3.2 | 0.4.0 | 0.2.179 | Correctif : le téléphone envoie son secret à l'enregistrement ([NL-D-429](https://github.com/gmoulard/nautilink)), sans quoi le serveur refusait « Ce téléphone est enregistré par un autre compte NautiLink » à la connexion à un autre compte |
 | 2026-12-20 | 0.3.1 | 0.4.0 | 0.2.179 | Site : liens d'installation (test interne de Google Play sur invitation, APK de la dernière release) ; App Store « Bientôt » |
 | 2026-12-20 | 0.3.1 | 0.3.0 | 0.2.179 | Correctif : « Début de la sortie » enregistre le téléphone sur le compte juste avant de l'associer au bateau, au lieu du message « Ce téléphone n'est pas enregistré sur votre compte » quand l'enregistrement du démarrage avait échoué sans bruit |
 | 2026-12-19 | 0.3.0 | 0.3.0 | 0.2.179 | Cartes comme NautiLink ([D-76](07-decisions.md#d-76)) : journal des positions GPS gardé sur le téléphone et trajet de la carte plein écran tracé d'après lui, mesures toutes les 5 secondes sur « Vitesse et cap » et « Carte » (5 minutes ailleurs, au lieu de 1 seconde), préchargement des tuiles au démarrage, petite carte sans bouton ni légende qui s'ouvre en plein écran au toucher (RG-CAR-07) |
