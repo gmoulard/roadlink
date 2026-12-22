@@ -1,0 +1,21 @@
+# TODO-8.5 — Fiches des stores, sans « gratuit » dans le titre (D-55), titre « Roadlink » (« Roadlink Aventures » sur l'App Store, D-77), sous-titre …
+
+- **Section du TODO** : 8. Essais et publication
+- **Lot** : LOT-11
+- **Dépend de** : TODO-3.4. Fait (2026-12-19) : textes, description longue fr/en, mots-clés, déclarations dans [fiches-stores](../../etudes/fiches-stores.md), non validés. Reste : validation par l'utilisateur, sous-titre de 36 caractères au-dessus de la limite de 30 de l'App Store ([D-69](../../07-decisions.md#d-69)), captures réelles, saisie dans les consoles (comptes de l'utilisateur)
+
+## Références
+
+Citées dans le texte de l'action : D-55, D-60, D-69, D-77.
+
+## Objectif
+
+Fiches des stores, sans « gratuit » dans le titre ([D-55](../../07-decisions.md#d-55)), titre « Roadlink » (« Roadlink Aventures » sur l'App Store, [D-77](../../07-decisions.md#d-77)), sous-titre (App Store) et description courte (Google Play) « Your trail, your safety, your story. » ([D-60](../../07-decisions.md#d-60)).
+
+## Critères d'acceptation
+
+À préciser : l'ancien format de cette action ne donnait pas de critères d'acceptation.
+
+## Compte rendu
+
+Fiche créée le 2026-12-22 par migration du TODO à l'ancien format (note technique de gestion, §5.2) : l'état de l'action est dans la ligne du [TODO](../TODO.md) ; le texte d'origine de l'action est repris tel quel dans « Objectif ».

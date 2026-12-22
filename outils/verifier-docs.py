@@ -28,7 +28,7 @@ for p, t in textes.items():
     for a in posees:
         definis.setdefault(a.upper(), []).append(p)
     if p.parent.name == "todo":
-        for a in re.findall(r"^- \[.\] \*\*(TODO-[\d.]+)\*\*|^\| (LOT-\d+) \|", t, re.M):
+        for a in re.findall(r"^\s*- \[.\] \*\*(?:<a id=\"[^\"]*\"></a>)?\[?(TODO-[\d.]+)|^\| (LOT-\d+) \|", t, re.M):
             definis.setdefault(a[0] or a[1], []).append(p)
 for i, ou in definis.items():
     if len(ou) > 1:

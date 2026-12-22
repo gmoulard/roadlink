@@ -19,6 +19,7 @@ Dépôt de Roadlink : spécification fonctionnelle, application mobile (Flutter,
 | Versions, matrice de compatibilité | `docs/09-versions.md` |
 | Scénarios de tests | `docs/tests/scenarios-fonctionnels.md` (`TS-<DOMAINE>-<nn>`) |
 | Ce qu'il reste à faire, dans quel ordre | `docs/todo/TODO.md` (`TODO-x.y`), `docs/todo/Todo-done.md` |
+| Fiche d'une action (objectif, périmètre, critères d'acceptation, compte rendu) | `docs/todo/item/<identifiant>.md` |
 | Demandes en vrac de l'utilisateur | `docs/todo/Todo-ithem-for-todo.md` |
 | Textes de sécurité | `docs/textes/` |
 | API commune : existant et ajouts | `docs/etudes/api-commune.md` |
@@ -51,7 +52,7 @@ Un écart entre documents est un défaut : le signaler et le corriger, ne pas ch
 
 ## Feuille de route
 
-Les actions sont groupées en lots (`LOT-n`), réalisés l'un après l'autre : une action = un commit poussé sur `main`. Lire `docs/todo/Todo-ithem-for-todo.md` avant de travailler : chaque demande devient une action du TODO, ou une question `Q-nn`, puis est retirée du fichier. Mettre le TODO à jour dans le même commit que le travail : `[~]` quand c'est fait mais pas validé, `[x]` et déplacement dans `Todo-done.md` quand les critères d'acceptation sont constatés.
+Les actions sont groupées en lots (`LOT-n`), réalisés l'un après l'autre : une action = un commit poussé sur `main`. Lire `docs/todo/Todo-ithem-for-todo.md` avant de travailler : chaque demande devient une action du TODO, ou une question `Q-nn`, puis est retirée du fichier. Une action tient sur une ligne du TODO ; son détail et ses critères d'acceptation sont dans sa fiche `docs/todo/item/<identifiant>.md` (une nouvelle action = une ligne et une fiche, modèle `todo/template/item.md` du dépôt `claude_skills`). Mettre le TODO et la fiche à jour dans le même commit que le travail : `[~]` quand c'est fait mais pas validé, `[x]` et déplacement dans `Todo-done.md` quand les critères d'acceptation sont constatés.
 
 ## Trancher une question
 
