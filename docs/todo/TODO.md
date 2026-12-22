@@ -25,6 +25,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
 | LOT-14 | Application mobile : couverture réseau et carte de la sortie | TODO-5.19, TODO-5.20 | aucun | [ ] |
 | LOT-15 | Connexion par Google et par Apple sur Android | TODO-8.8 | LOT-9 | [ ] |
+| LOT-16 | Demande du 2026-12-22 : reprendre une sortie de la liste et la redémarrer | TODO-5.22 | NL-TODO-22dec26-05:59-529 (dépôt NautiLink, même demande ; serveur commun) | [ ] |
 
 ## 0. Dépôt
 
@@ -53,6 +54,7 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 
 Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
 
+- [ ] **[TODO-5.22](item/TODO-5.22.md)**: Pouvoir reprendre une sortie de la liste des sorties et la redémarrer (demande du 2026-12-22). Dépend de : NL-TODO-22dec26-05:59-529 pour le serveur ; points à trancher : voir la fiche.
 - [!] **[TODO-5.11](item/TODO-5.11.md)**: Bloqué : bouton « Vitesse et cap » retiré de la sortie en cours à la demande de l'utilisateur ([D-45](../07-decisions.md#d-45)) ; à reprendre seulement s'il le redemande. Dépend de : TODO-5.5. Bloqué par : voir la fiche.
 
 
