@@ -75,6 +75,10 @@ Version continue (note technique de gestion de `claude_skills`, §8, skill `rele
 
 Application (`version:` de `app/pubspec.yaml`) et site (`site/VERSION`) ont chacun leur version. Changer une version : dans le même commit, une ligne dans la matrice de `docs/09-versions.md` et le tableau « Versions » des deux README.
 
+## Génération des applications
+
+Paramètre lu par l'agent `todo` à la fin du TODO : si le composant a changé, générer Android par `AppAndroidAPK.yml` et iPhone par `AppIphoneIPA.yml` (`app/`), le site par `Site.yml` (`site/`) ; jamais `AppStoreSoumission.yml` ni `GooglePlaySoumission.yml` sans demande expresse de l'utilisateur.
+
 ## Vérifications avant commit
 
 Documents : `python3 outils/verifier-docs.py` sans erreur (identifiants définis et uniques, liens et ancres valables).
