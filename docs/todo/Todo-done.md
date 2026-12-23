@@ -25,3 +25,7 @@ Actions de la [feuille de route](TODO.md) réalisées et validées (`[x]`) ; les
 ## 3. Préparation et maquettes
 
 - [x] **TODO-3.1**: Vérification automatique de l'application : workflow « AppVerification » (`.github/workflows/AppVerification.yml`), constaté le 2026-12-17 : il passe sur `main` et a échoué sur des essais ratés (commits `e8a4ad9`, `3f0750c`).
+
+## 6. Web
+
+- [x] **[TODO-6.6](item/TODO-6.6.md)**: Gratuité, utilisation non bridée, absence de publicité et conservation des photos mises en avant sur le site ([RG-ECO-04](../02-regles-metier.md#rg-eco-04)), site 0.4.1 (2026-12-23).

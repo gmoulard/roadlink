@@ -169,6 +169,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 - <a id="rg-eco-01"></a>**RG-ECO-01** — Le modèle économique est celui de NautiLink (NL-RG-ECO-13 à NL-RG-ECO-15, NL-D-367) : partir est gratuit, sans limite de temps ; seuls les photos, les messages vocaux et les SMS envoyés par le serveur sont limités sans abonnement ([D-05](07-decisions.md#d-05)).
 - <a id="rg-eco-02"></a>**RG-ECO-02** — Un seul abonnement vaut pour les deux applications : 15 € payés une fois, pour 10 ans. Un abonné NautiLink l'est d'office dans Roadlink, et inversement ([D-24](07-decisions.md#d-24)). Chaque application vend le même produit par l'achat intégré de son store ; le serveur vérifie l'achat et le rattache au compte ([D-51](07-decisions.md#d-51)).
 - <a id="rg-eco-03"></a>**RG-ECO-03** — L'écran « Offre et abonnement » dit que l'abonnement vaut aussi dans NautiLink, avant l'achat, et n'en propose pas un second à un abonné ([D-24](07-decisions.md#d-24)).
+- <a id="rg-eco-04"></a>**RG-ECO-04** — L'application est gratuite, sans publicité, et son usage n'est pas bridé ([RG-ECO-01](#rg-eco-01)) ; la durée de conservation des photos dépend de la capacité du serveur (NL-RG-ECO-14). Le site de présentation met ces quatre points en avant sous l'accueil ([D-81](07-decisions.md#d-81)).
 
 ## 13. Page de suivi
 

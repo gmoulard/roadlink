@@ -12,7 +12,9 @@ nav=[('#pour-qui','Pour qui'),('#fonctions','Fonctionnalités'),('#comment','Com
 cta='Installer',badge='En développement',
 h1=["Partez l'esprit tranquille.","Racontez vos aventures."],
 slogan="Roadlink, le road book gratuit de vos aventures.",
-ruban1="<b>Gratuit</b> : partez sans limite de temps",
+ruban1="<b>Gratuit et sans publicité</b> : partez sans limite de temps",
+gr_kick='Gratuit',gr_h='Une application gratuite, sans publicité',
+gr=[('Application gratuite',"Rien à payer pour installer Roadlink ni pour partir."),('Utilisation non bridée',"Partez aussi longtemps et aussi souvent que vous voulez : aucune limite de temps ni de durée."),('Aucune publicité',"Ni bannière ni vidéo publicitaire."),('Photos : selon la place du serveur',"Gardées au moins 7 jours, puis aussi longtemps que la capacité du serveur le permet ; sans limite de durée avec l'abonnement.")],
 ruban2="<b>En développement</b> : version d'essai sur Android",
 decouvrir='Découvrir Roadlink',
 strip=[('#rassurer','Tout va bien'),('#partage','Vos amis vous suivent'),('#moments','Moments'),('#sos','SOS et veille'),('#book','Logbook et book'),('#hors-ligne','Sans réseau')],
@@ -69,7 +71,9 @@ nav=[('#pour-qui','Who for'),('#fonctions','Features'),('#comment','How it works
 cta='Install',badge='Under development',
 h1=["Set out with peace of mind.","Tell your adventures."],
 slogan="Roadlink, the free road book of your adventures.",
-ruban1="<b>Free</b>: go out with no time limit",
+ruban1="<b>Free, no ads</b>: go out with no time limit",
+gr_kick='Free',gr_h='A free app, with no ads',
+gr=[('Free app',"Nothing to pay to install Roadlink or to go out."),('No restricted use',"Go out as long and as often as you like: no limit on time or duration."),('No advertising',"No ad banners or videos."),('Photos: as server space allows',"Kept at least 7 days, then for as long as the server's capacity allows; with no time limit with the subscription.")],
 ruban2="<b>Under development</b>: test version on Android",
 decouvrir='Discover Roadlink',
 strip=[('#rassurer','All is well'),('#partage','Your friends follow you'),('#moments','Moments'),('#sos','SOS and watch'),('#book','Logbook and book'),('#hors-ligne','No network')],
@@ -142,6 +146,7 @@ def page(d):
             f'<a class="button large" href="{APK}">{d["d_apk"]}</a> '
             f'<span class="button large store" aria-disabled="true">App Store · {d["d_soon"]}</span> ')
     uses=''.join(f'<div class="feature"><h3>{h}</h3><p>{p}</p></div>' for h,p in d['uses'])
+    gr=''.join(f'<div class="feature"><h3>{h}</h3><p>{p}</p></div>' for h,p in d['gr'])
     faq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in d['faq'])
     base='https://github.com/gmoulard/roadlink/blob/main/docs/textes/'
     ol=lambda l:''.join(f'<li>{x}</li>' for x in l)
@@ -187,6 +192,11 @@ def page(d):
 <nav class="strip" aria-label="{d['f_kick']}"><ul class="wrap">{strip}</ul></nav>
 
 <main>
+  <section id="gratuit"><div class="wrap">
+    <div class="head"><span class="kicker">{d['gr_kick']}</span><h2>{d['gr_h']}</h2></div>
+    <div class="features">{gr}</div>
+  </div></section>
+
   <div class="wrap cards">
     <article class="card">
       <div class="body"><h2>{d['card_h']}</h2><ul class="checks">{checks}</ul></div>
