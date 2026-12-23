@@ -26,13 +26,17 @@ Aucun « gratuit » dans le titre ([D-55](../07-decisions.md#d-55)).
 > • Sans réseau, tout est gardé et part au retour du réseau.
 > • Vos amis n'installent rien : un lien suffit.
 >
-> Partir est gratuit. Un abonnement de 15 € pour 10 ans, sans renouvellement, ajoute la conservation sans limite des photos et messages vocaux et les SMS envoyés par le serveur ; il vaut aussi dans NautiLink.
+> Roadlink est gratuit et sans publicité. L'utilisation n'est pas bridée : partez aussi longtemps et aussi souvent que vous voulez. Les photos et messages vocaux sont gardés au moins 7 jours, puis aussi longtemps que la capacité du serveur le permet.
+>
+> Un abonnement facultatif de 15 € pour 10 ans, sans renouvellement, les garde sans limite de durée et ajoute les SMS envoyés par le serveur ; il vaut aussi dans NautiLink.
 >
 > Roadlink ne remplace pas les secours : en cas de danger, appelez le 112.
 
-> English: Roadlink goes with you on foot, by bike, on skates, by motorbike or any other way. Tap “Go”: your friends see where you are and know that all is well. “All is well” in one tap; a point every 5 minutes, screen off; notes, photos and voice messages when you decide; SOS to alert all your friends; watch that alerts them if you stop answering “Are you OK?”; logbook and book of all your adventures; works without network; your friends install nothing. Going out is free; a €15 subscription for 10 years, with no renewal, adds unlimited photo and voice storage and server-sent SMS, and also works in NautiLink. Roadlink does not replace emergency services: in danger, call 112.
+> English: Roadlink goes with you on foot, by bike, on skates, by motorbike or any other way. Tap “Go”: your friends see where you are and know that all is well. “All is well” in one tap; a point every 5 minutes, screen off; notes, photos and voice messages when you decide; SOS to alert all your friends; watch that alerts them if you stop answering “Are you OK?”; logbook and book of all your adventures; works without network; your friends install nothing. Roadlink is free, with no ads and no restricted use: go out as long and as often as you like. Photos and voice messages are kept at least 7 days, then for as long as the server's capacity allows. An optional €15 subscription for 10 years, with no renewal, keeps them with no time limit and adds server-sent SMS; it also works in NautiLink. Roadlink does not replace emergency services: in danger, call 112.
 
 Mots-clés App Store (proposition) : sortie, randonnée, vélo, roller, sécurité, position, SOS, logbook, aventure, partage. Catégories (proposition) : Santé et remise en forme ou Voyages (App Store) ; Voyages et infos locales (Google Play), à choisir par l'utilisateur.
+
+Les phrases sur la gratuité, la publicité et les photos viennent de [RG-ECO-04](../02-regles-metier.md#rg-eco-04) (demande du 2026-12-23) ; aucun « gratuit » dans le titre ([D-55](../07-decisions.md#d-55)). À saisir à la main dans les fiches.
 
 ## 3. Images
 
