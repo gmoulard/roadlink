@@ -23,6 +23,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-APP-06** ([RG-APP-07](../02-regles-metier.md#rg-app-07)) — Étant donné l'application dans chacune des cinq langues, quand on ouvre tous les écrans, alors aucun ne parle de météo marine, de bateau, d'équipage ni de VHF.
 - **TS-APP-08** ([RG-APP-09](../02-regles-metier.md#rg-app-09), [D-47](../07-decisions.md#d-47)) — Étant donné des sorties enregistrées à vélo et en balade, quand le voyageur touche « Liste des sorties » sur l'accueil, alors l'écran porte ce titre et chaque groupe s'intitule « Sorties : Vélo », « Sorties : Balade » ; quand le serveur donne le nom du voyageur, le groupe s'intitule « Sorties de {voyageur} : {type de sortie} ».
 - **TS-APP-09** ([RG-APP-01](../02-regles-metier.md#rg-app-01), [D-21](../07-decisions.md#d-21)) — Étant donné un compte, quand il se connecte à Roadlink puis à NautiLink, alors les deux applications interrogent le même serveur (même adresse d'API) et le même espace administrateur montre le compte une seule fois.
+- **TS-APP-10** ([RG-APP-10](../02-regles-metier.md#rg-app-10)) — Étant donné la case « Mignon » cochée, quand le voyageur parcourt l'accueil, la sortie en cours et « Paramètres » sur un petit et un grand téléphone, alors un mignon de 4 × 6 mm s'y balade sans sortir de l'écran ni passer sur un bouton ; un toucher affiche le suivant ; décochée, ici ou dans NautiLink, aucun mignon.
 
 ## 3. Types de sortie
 

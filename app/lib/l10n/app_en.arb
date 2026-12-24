@@ -617,5 +617,7 @@
   "coverageLegendLate": "Points that arrived late (no network?)",
   "coverageLegendHoles": "Network often missing (users' positions)",
   "coverageSource": "Source: Arcep, Mon réseau mobile. Theoretical map, which guarantees nothing.",
-  "sosAfterNetwork112": "112 works over the network of every operator."
+  "sosAfterNetwork112": "112 works over the network of every operator.",
+  "mignonSetting": "Mascot",
+  "mignonHint": "A tiny character wanders across the screens; tap it to see the next one."
 }

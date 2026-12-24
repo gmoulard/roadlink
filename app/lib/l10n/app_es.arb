@@ -617,5 +617,7 @@
   "coverageLegendLate": "Puntos llegados con retraso (¿sin red?)",
   "coverageLegendHoles": "Red a menudo ausente (posiciones de los usuarios)",
   "coverageSource": "Fuente: Arcep, Mon réseau mobile. Mapa teórico, que no garantiza nada.",
-  "sosAfterNetwork112": "El 112 funciona por la red de todos los operadores."
+  "sosAfterNetwork112": "El 112 funciona por la red de todos los operadores.",
+  "mignonSetting": "Mascota",
+  "mignonHint": "Un pequeño personaje se pasea por las pantallas; tóquelo para ver el siguiente."
 }

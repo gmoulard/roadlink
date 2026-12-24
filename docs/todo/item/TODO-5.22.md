@@ -22,8 +22,16 @@ Les « mignions » ont la même taille que dans l'application mobile NautiLink (
 
 ## Validation humaine attendue
 
-Constater sur un téléphone que la taille est bonne.
+Sur un petit et un grand téléphone (Android et iPhone), APK ou IPA de la version 0.4.0 :
+
+- le mignon a la même taille que dans NautiLink, n'est pas coupé et ne passe sur aucun bouton (accueil, sortie en cours avec « SOS », carte, « Paramètres ») ;
+- un toucher passe au suivant ; « Mignon » décoché dans « Paramètres » le fait disparaître, aussi dans NautiLink ;
+- confirmer que ce sont bien les mignons marins qui sont voulus ([Q-96](../../06-questions-ouvertes.md#q-96)).
 
 ## Compte rendu
 
-Fiche créée le 2026-12-22 à la demande de l'utilisateur ; non commencée.
+Fiche créée le 2026-12-22 à la demande de l'utilisateur.
+
+Réalisé le 2026-12-24 (application 0.4.0, [D-82](../../07-decisions.md#d-82)) : calque et 14 dessins repris de NautiLink (`app/lib/screens/mignon.dart`, `app/assets/mignons/`), case « Mignon » dans « Paramètres » (champ `mignon` du compte, déjà connu du serveur commun 0.3.0 : aucun changement du serveur). Détails repris de NautiLink : mode nuit en rouge, immobile quand le téléphone demande moins d'animations, absent quand aucune place n'est libre.
+
+Vérifié : `flutter analyze` sans problème, `flutter test` vert (dont `test/mignon_test.dart`), `python3 outils/verifier-docs.py`. Pas essayé sur un téléphone.

@@ -690,5 +690,7 @@
   "coverageLegendLate": "Points arrivés en retard (pas de réseau ?)",
   "coverageLegendHoles": "Réseau souvent absent (positions des utilisateurs)",
   "coverageSource": "Source : Arcep, Mon réseau mobile. Carte théorique, qui ne garantit rien.",
-  "sosAfterNetwork112": "Le 112 passe par le réseau de tous les opérateurs."
+  "sosAfterNetwork112": "Le 112 passe par le réseau de tous les opérateurs.",
+  "mignonSetting": "Mignon",
+  "mignonHint": "Un petit personnage se balade sur les écrans ; touchez-le pour voir le suivant."
 }

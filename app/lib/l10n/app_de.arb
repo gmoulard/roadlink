@@ -617,5 +617,7 @@
   "coverageLegendLate": "Verspätet eingetroffene Punkte (kein Netz?)",
   "coverageLegendHoles": "Netz oft nicht vorhanden (Positionen der Nutzer)",
   "coverageSource": "Quelle: Arcep, Mon réseau mobile. Theoretische Karte, die nichts garantiert.",
-  "sosAfterNetwork112": "Die 112 läuft über das Netz aller Betreiber."
+  "sosAfterNetwork112": "Die 112 läuft über das Netz aller Betreiber.",
+  "mignonSetting": "Maskottchen",
+  "mignonHint": "Eine kleine Figur spaziert über die Bildschirme; tippe sie an, um die nächste zu sehen."
 }

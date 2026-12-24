@@ -9,6 +9,7 @@ import 'screens/compte_par_defaut.dart';
 import 'screens/connexion.dart';
 import 'screens/home.dart';
 import 'screens/langue.dart';
+import 'screens/mignon.dart';
 import 'screens/navigation_reel.dart';
 import 'screens/pied.dart';
 import 'screens/suivi_reel.dart';
@@ -148,7 +149,9 @@ class _RoadlinkAppState extends State<RoadlinkApp> with WidgetsBindingObserver {
         theme: nlTheme(Brightness.light, reel: true),
         darkTheme: nlTheme(Brightness.dark, reel: true),
         // Pied de page de tous les écrans : licence, dépôt, version (NL-D-128).
-        builder: (context, child) => AppFrame(child: child!),
+        // Mignon par-dessus tous les écrans (RG-APP-10).
+        builder: (context, child) =>
+            MignonCalque(child: AppFrame(child: child!)),
         home: const _Root(),
       ),
     );

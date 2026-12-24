@@ -29,6 +29,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 
 - <a id="rg-app-07"></a>**RG-APP-07** — Ne valent pas pour Roadlink : la météo marine (la météo de terre vaut, [D-52](07-decisions.md#d-52)), les cartes et le balisage marins, le mémo sécurité en mer, « PAN - Incident », le chef de bord, les personnes à bord, la fiche bateau, la destination et le forum ([D-20](07-decisions.md#d-20)).
 - <a id="rg-app-09"></a>**RG-APP-09** — La liste des sorties enregistrées s'ouvre par le bouton « Liste des sorties » de l'accueil et porte ce titre ; chaque groupe s'intitule « Sorties : {type de sortie} », ou « Sorties de {voyageur} : {type de sortie} » quand le serveur donne le nom du voyageur ([D-47](07-decisions.md#d-47)).
+- <a id="rg-app-10"></a>**RG-APP-10** — Mignon : NL-RG-NAV-77 vaut pour l'application mobile de Roadlink, avec les 14 mêmes mignons que NautiLink, à la même taille de 4 × 6 mm, sur tous les écrans. Il contourne tous les boutons, « SOS » compris. La case « Mignon » est celle du compte, commune aux deux applications ([RG-PRM-02](#rg-prm-02)) ([D-82](07-decisions.md#d-82)). Des mignons propres à la terre restent à décider ([Q-96](06-questions-ouvertes.md#q-96)).
 
 ## 2. Types de sortie
 
@@ -147,6 +148,7 @@ Ce fichier ne contient que les règles propres à Roadlink. Les règles communes
 | Mes types de sortie | Retirer un type ajouté | Les quatre types toujours proposés |
 | Vitesse et cap | Unité de vitesse (sur le téléphone) | km/h |
 | Cartes | Taille du cache des cartes (sur le téléphone, [RG-CAR-06](#rg-car-06)) | 500 Mo |
+| Mignon | Afficher le mignon ([RG-APP-10](#rg-app-10)) | Affiché |
 | SMS à mes amis | Interrupteur général ; départ, arrivée, « Tout va bien », notes, photos, messages vocaux | Départ et arrivée activés, le reste désactivé |
 | Quand je suis un ami | Notifications de départ, d'arrivée, de photo et de « Tout va bien » ; e-mail ; SMS | Tout activé |
 | Langue | Français, anglais, espagnol, italien, allemand | Celle du téléphone, sinon l'anglais |
