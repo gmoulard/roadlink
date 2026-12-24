@@ -25,6 +25,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] Décisions prises (D-36) |
 | LOT-14 | Application mobile : couverture réseau et carte de la sortie | TODO-5.19, TODO-5.20, TODO-5.22 | aucun | [?] |
 | LOT-15 | Connexion par Google et par Apple sur Android | TODO-8.8 | LOT-9 | [~] essai sur téléphone à faire |
+| LOT-16 | Demande du 2026-12-24 : photos enregistrées dans la galerie | TODO-5.23 | aucun | [?] |
 
 ## 0. Dépôt
 
