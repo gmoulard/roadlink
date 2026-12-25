@@ -2,7 +2,7 @@
 
 **Statut : proposition du 2026-12-19, non validée, à faire relire par un juriste avant toute publication (TODO-8.4, NL-RG-DON-03).** Les points marqués « à décider » n'ont pas de règle : ne pas les afficher tels quels.
 
-1. **Service.** Roadlink est une application mobile (Android, iPhone) et une page de suivi qui permettent de partager ses sorties à terre avec des amis, de signaler « Tout va bien » et d'envoyer un SOS. Éditeur : gmoulard (adresse et mentions légales : à compléter par l'utilisateur).
+1. **Service.** Roadlink est une application mobile (Android, iPhone) et une page de suivi qui permettent de partager ses sorties à terre avec des amis et d'envoyer un SOS. Éditeur : gmoulard (adresse et mentions légales : à compléter par l'utilisateur).
 2. **Compte commun.** Un seul compte sert dans Roadlink et dans NautiLink, avec la même liste d'amis et les mêmes réglages communs ([RG-APP-02](../02-regles-metier.md#rg-app-02), [RG-APP-03](../02-regles-metier.md#rg-app-03), [RG-PRM-02](../02-regles-metier.md#rg-prm-02)). Changer un réglage commun dans l'une le change dans l'autre.
 3. **Avertissement.** L'utilisateur lit et accepte l'[avertissement](avertissement.md) à la création du compte.
 4. **Vos amis.** Vous choisissez qui reçoit vos sorties ; vous retirez un accès à tout moment. Vous n'invitez que des personnes qui en sont d'accord.

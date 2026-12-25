@@ -16,7 +16,7 @@ LOGO = (RACINE / "docs/marque/logo.svg").read_text()
 # (fichier de maquette, titre, sous-titre) : textes au « vous », sans « gratuit ».
 CAPTURES = [
     ("main.png", "Dites comment vous partez", "Balade, marche, roller ou vélo : vos amis sont prévenus."),
-    ("encours.png", "Vos amis savent que tout va bien", "Votre position part toutes les 5 minutes."),
+    ("encours.png", "Vos amis voient où vous êtes", "Votre position part toutes les 5 minutes."),
     ("proches.png", "Ils suivent votre fil", "Une page réservée à vos amis, sans rien installer."),
     ("vitesse.png", "Vitesse et cap", "Lisibles en plein effort, et la nuit."),
     ("book.png", "Votre book d'aventures", "Chaque sortie y prend sa place."),

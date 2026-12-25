@@ -28,6 +28,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-16 | Demande du 2026-12-24 : photos enregistrées dans la galerie | TODO-5.23 | aucun | [?] |
 | LOT-17 | Demande du 2026-12-25 : « Instruments » (carte et vitesse) | TODO-5.24 | aucun | [?] |
 | LOT-18 | Demande du 2026-12-25 : plus de bouton « Tout va bien » sur la sortie en cours | TODO-5.25 | aucun | [?] |
+| LOT-19 | Demande du 2026-12-25 : textes publics sans « Tout va bien » | TODO-6.7 | aucun | [?] |
 
 ## 0. Dépôt
 

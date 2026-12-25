@@ -15,13 +15,12 @@ Aucun « gratuit » dans le titre ([D-55](../07-decisions.md#d-55)).
 
 ## 2. Description longue (français ; anglais en dessous)
 
-> Roadlink vous accompagne à pied, à vélo, en roller, en moto ou autrement. Touchez « Partir » : vos amis voient où vous êtes et savent que tout va bien.
+> Roadlink vous accompagne à pied, à vélo, en roller, en moto ou autrement. Touchez « Partir » : vos amis voient où vous êtes.
 >
-> • « Tout va bien » : un geste, vos amis sont rassurés.
 > • Un point toutes les 5 minutes, écran éteint.
 > • Notes, photos et messages vocaux, quand vous le décidez.
 > • SOS : un bouton rouge prévient tous vos amis.
-> • Veille : si vous ne répondez plus à « Tout va bien ? », vos amis sont prévenus.
+> • Veille : si vous ne répondez plus à la question de votre téléphone, vos amis sont prévenus.
 > • Logbook et book de toutes vos aventures, avec statistiques.
 > • Sans réseau, tout est gardé et part au retour du réseau.
 > • Vos amis n'installent rien : un lien suffit.
@@ -30,7 +29,7 @@ Aucun « gratuit » dans le titre ([D-55](../07-decisions.md#d-55)).
 >
 > Roadlink ne remplace pas les secours : en cas de danger, appelez le 112.
 
-> English: Roadlink goes with you on foot, by bike, on skates, by motorbike or any other way. Tap “Go”: your friends see where you are and know that all is well. “All is well” in one tap; a point every 5 minutes, screen off; notes, photos and voice messages when you decide; SOS to alert all your friends; watch that alerts them if you stop answering “Are you OK?”; logbook and book of all your adventures; works without network; your friends install nothing. Going out is free; a €15 subscription for 10 years, with no renewal, adds unlimited photo and voice storage and server-sent SMS, and also works in NautiLink. Roadlink does not replace emergency services: in danger, call 112.
+> English: Roadlink goes with you on foot, by bike, on skates, by motorbike or any other way. Tap “Go”: your friends see where you are. A point every 5 minutes, screen off; notes, photos and voice messages when you decide; SOS to alert all your friends; watch that alerts them if you stop answering your phone's question; logbook and book of all your adventures; works without network; your friends install nothing. Going out is free; a €15 subscription for 10 years, with no renewal, adds unlimited photo and voice storage and server-sent SMS, and also works in NautiLink. Roadlink does not replace emergency services: in danger, call 112.
 
 Mots-clés App Store (proposition) : sortie, randonnée, vélo, roller, sécurité, position, SOS, logbook, aventure, partage. Catégories (proposition) : Santé et remise en forme ou Voyages (App Store) ; Voyages et infos locales (Google Play), à choisir par l'utilisateur.
 
@@ -52,7 +51,7 @@ Réponses préparées pour la Play Console : [declarations-play](declarations-pl
 
 À préparer pour la demande (formulaire de déclaration des autorisations SMS et journal d'appels de Google Play) :
 
-- Ce que l'on demande : `SEND_SMS`, pour envoyer sans geste « Tout va bien », la veille et le SOS à des amis, écran verrouillé.
+- Ce que l'on demande : `SEND_SMS`, pour envoyer sans geste les messages de la veille et le SOS à des amis, écran verrouillé.
 - Argument : fonction de sécurité à l'initiative de l'utilisateur, déclenchée par lui (SOS) ou par la veille qu'il a activée.
 - **Risque** (règle lue de mémoire, non relue) : Google limite ces autorisations aux applications SMS ou téléphone par défaut et à quelques exceptions listées ; une application de sécurité qui envoie sans geste n'y figure probablement pas, donc refus probable. Repli : SMS préremplis ([D-54](../07-decisions.md#d-54)) et SMS envoyés par le serveur pour les abonnés ([NL-D-313](https://github.com/gmoulard/nautilink/blob/main/docs/07-decisions.md)).
 - À faire : relire la politique Google Play « SMS and call log permissions » et ses exceptions, puis déposer la demande dans une mise à jour, après une première publication avec des SMS préremplis ([D-70](../07-decisions.md#d-70)).

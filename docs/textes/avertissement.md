@@ -6,7 +6,7 @@ Texte à afficher à la création du compte et au pied du site (TODO-6.3, TODO-8
 
 ## 1. Version en développement
 
-Roadlink est en cours de développement. Ses fonctions (envoi de la position, « Tout va bien », SMS et e-mails, SOS, veille) peuvent présenter des erreurs, des retards ou des interruptions, liés au réseau mobile, au GPS, à l'état ou aux réglages du téléphone (économie d'énergie, autorisations, mode silencieux).
+Roadlink est en cours de développement. Ses fonctions (envoi de la position, SMS et e-mails, SOS, veille) peuvent présenter des erreurs, des retards ou des interruptions, liés au réseau mobile, au GPS, à l'état ou aux réglages du téléphone (économie d'énergie, autorisations, mode silencieux).
 
 ## 2. Roadlink n'est pas un moyen de secours
 
