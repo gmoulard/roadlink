@@ -29,6 +29,7 @@ La plus récente en haut.
 
 | Date | Application | Site | Serveur commun nécessaire | Contenu |
 |------|-------------|------|---------------------------|---------|
+| 2026-12-25 | 0.6.1 | 0.4.1 | 0.3.0 | Un point GPS par seconde sur « Instruments » ([D-85](07-decisions.md#d-85)) |
 | 2026-12-25 | 0.6.0 | 0.4.1 | 0.3.0 | « Instruments » remplace « Carte » : carte avec point de destination et couverture, instrument « Vitesse » ([RG-SOR-17](02-regles-metier.md#rg-sor-17), TODO-5.24) |
 | 2026-12-24 | 0.5.0 | 0.4.1 | 0.3.0 | Photos prises enregistrées aussi dans la galerie du téléphone ([RG-APP-11](02-regles-metier.md#rg-app-11), TODO-5.23) |
 | 2026-12-24 | 0.4.0 | 0.4.1 | 0.3.0 | Mignon sur tous les écrans, case « Mignon » dans « Paramètres » ([RG-APP-10](02-regles-metier.md#rg-app-10), TODO-5.22) |

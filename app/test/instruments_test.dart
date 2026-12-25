@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roadlink/depot/depot.dart' show MesureVitesse;
 import 'package:roadlink/depot/modeles.dart' show PositionGps;
 import 'package:roadlink/reel/conduite.dart';
 import 'package:roadlink/reel/vitesse_marche.dart';
@@ -35,22 +36,33 @@ void main() {
     expect(b.max * 3.6, closeTo(7.2, .1));
   });
 
-  test('au plus un point par minute, dans l\'ordre', () {
-    EvenementLocal s(int secondes) => EvenementLocal(
-      id: '$secondes',
-      type: 'position_manuelle',
-      heure: depart.add(Duration(seconds: secondes)),
-      position: PositionGps(
-        latitude: 47,
-        longitude: -2.9,
-        heureAcquisition: depart.add(Duration(seconds: secondes)),
-      ),
+  MesureVitesse mesure(int seconde, double vitesse) => MesureVitesse(
+    heure: depart.add(Duration(seconds: seconde)),
+    metresParSeconde: vitesse,
+    degres: -1,
+    latitude: 47,
+    longitude: -2.9,
+  );
+
+  test('un point par seconde, à la vitesse mesurée par le GPS', () {
+    final p = pointsMarche(const [], [
+      for (var s = 0; s <= 10; s++) mesure(s, 1.5),
+    ]);
+    expect(p.length, 11);
+    final b = BilanMarche(p);
+    expect(b.metres, closeTo(15, .001));
+    expect(b.max, closeTo(1.5, .001));
+  });
+
+  test('arrêt de 30 s : pas une pause ; d\'une minute : une pause', () {
+    BilanMarche arret(int secondes) => BilanMarche(
+      pointsMarche(const [], [
+        for (var s = 0; s <= 120; s++)
+          mesure(s, s > 20 && s <= 20 + secondes ? 0 : 1.5),
+      ]),
     );
-    final p = pointsMarche([s(130), s(0), s(30), s(60), s(90)], const []);
-    expect(
-      [for (final x in p) x.heure.difference(depart).inSeconds],
-      [0, 60, 130],
-    );
+    expect(arret(30).pauses, Duration.zero);
+    expect(arret(60).pauses, const Duration(seconds: 60));
   });
 
   test('sans point : ni moyenne ni maximum', () {

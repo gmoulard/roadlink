@@ -3,29 +3,44 @@ import 'dart:math' as math;
 import '../depot/depot.dart';
 import 'conduite.dart';
 
-/// Écart minimal entre deux points de « Vitesse de marche » (RG-VIT-10) :
-/// une mesure par minute quand le GPS est dense (instrument ouvert) ; sinon
-/// les points sont ceux du logbook, toutes les 5 minutes.
-const pasVitesseMarche = Duration(minutes: 1);
+/// Écart minimal entre deux points de « Vitesse » (RG-VIT-10) : un point par
+/// seconde quand « Instruments » est ouvert ; sinon les points sont ceux du
+/// logbook, toutes les 5 minutes. Un peu moins d'une seconde, pour ne pas
+/// écarter une mesure arrivée légèrement en avance.
+const pasVitesseMarche = Duration(milliseconds: 900);
 
-/// Sous cette vitesse, en m/s (1 km/h), le segment est une pause (RG-VIT-10).
+/// Sous cette vitesse, en m/s (1 km/h), pendant [dureePause], c'est une
+/// pause (RG-VIT-10).
 const seuilPause = 1 / 3.6;
+const dureePause = Duration(minutes: 1);
 
-/// Mesure du GPS écartée au-delà de cette imprécision, en mètres.
+/// Au-delà de cet écart, la distance est celle entre les deux positions, et
+/// non la vitesse mesurée par le GPS.
+const ecartDense = Duration(seconds: 10);
+
+/// Mesure du GPS écartée au-delà de ces imprécisions (mètres, m/s).
 const precisionMaxMarche = 50.0;
+const precisionMaxVitesseMarche = 1.0;
 
-typedef PointMarche = ({DateTime heure, double latitude, double longitude});
+/// [vitesse] : mesurée par le GPS, en m/s ; vide pour une position du
+/// logbook ou une mesure imprécise.
+typedef PointMarche = ({
+  DateTime heure,
+  double latitude,
+  double longitude,
+  double? vitesse,
+});
 
 /// Trajet entre deux points successifs, à la vitesse moyenne [mps].
 class SegmentMarche {
-  const SegmentMarche(this.debut, this.fin, this.metres);
+  const SegmentMarche(this.debut, this.fin, this.metres, {this.pause = false});
   final DateTime debut;
   final DateTime fin;
   final double metres;
+  final bool pause;
 
   Duration get duree => fin.difference(debut);
   double get mps => metres * 1000 / duree.inMilliseconds;
-  bool get pause => mps < seuilPause;
 }
 
 /// Points de la sortie : positions du logbook et mesures du GPS, dans l'ordre,
@@ -41,11 +56,21 @@ List<PointMarche> pointsMarche(
           heure: p.heureAcquisition,
           latitude: p.latitude,
           longitude: p.longitude,
+          vitesse: null,
         ),
     for (final m in gps)
       if ((m.precisionMetres ?? 0) <= precisionMaxMarche)
         if ((m.latitude, m.longitude) case (final la?, final lo?))
-          (heure: m.heure, latitude: la, longitude: lo),
+          (
+            heure: m.heure,
+            latitude: la,
+            longitude: lo,
+            vitesse:
+                m.metresParSeconde >= 0 &&
+                    (m.precisionVitesse ?? 0) <= precisionMaxVitesseMarche
+                ? m.metresParSeconde
+                : null,
+          ),
   ]..sort((a, b) => a.heure.compareTo(b.heure));
   final gardes = <PointMarche>[];
   for (final p in tous) {
@@ -59,17 +84,43 @@ List<PointMarche> pointsMarche(
 
 /// Historique et moyennes (RG-VIT-10), en m/s.
 class BilanMarche {
-  BilanMarche(List<PointMarche> points)
-    : segments = [
-        for (var i = 1; i < points.length; i++)
-          SegmentMarche(
-            points[i - 1].heure,
-            points[i].heure,
-            _metres(points[i - 1], points[i]),
-          ),
-      ];
+  BilanMarche(List<PointMarche> points) : segments = _segments(points);
 
   final List<SegmentMarche> segments;
+
+  static List<SegmentMarche> _segments(List<PointMarche> points) {
+    final s = <SegmentMarche>[];
+    for (var i = 1; i < points.length; i++) {
+      final a = points[i - 1], b = points[i];
+      final d = b.heure.difference(a.heure);
+      final v = b.vitesse ?? a.vitesse;
+      s.add(
+        SegmentMarche(
+          a.heure,
+          b.heure,
+          d <= ecartDense && v != null
+              ? v * d.inMilliseconds / 1000
+              : _metres(a, b),
+        ),
+      );
+    }
+    // Pause : suite de segments lents d'au moins [dureePause] ; un arrêt de
+    // quelques secondes n'en est pas une.
+    var i = 0;
+    while (i < s.length) {
+      var j = i;
+      while (j < s.length && s[j].mps < seuilPause) {
+        j++;
+      }
+      if (j > i && s[j - 1].fin.difference(s[i].debut) >= dureePause) {
+        for (var k = i; k < j; k++) {
+          s[k] = SegmentMarche(s[k].debut, s[k].fin, s[k].metres, pause: true);
+        }
+      }
+      i = j > i ? j : i + 1;
+    }
+    return s;
+  }
 
   double get metres => segments.fold(0, (t, s) => t + s.metres);
   Duration get duree => segments.fold(Duration.zero, (t, s) => t + s.duree);

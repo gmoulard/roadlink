@@ -382,8 +382,8 @@ class _Cadran extends CustomPainter {
     );
     _ecrire(canvas, unite, o + Offset(0, r * .76), r * .09, couleurs.encre);
     void aiguille(double? v, double long, double large, Color couleur) {
-      if (v == null) return;
-      final a = angle(v);
+      // Toujours trois aiguilles : à zéro tant qu'il n'y a pas de mesure.
+      final a = angle(v ?? 0);
       final axe = Offset(math.sin(a), -math.cos(a));
       final cote = Offset(-axe.dy, axe.dx) * (large * r);
       final pointe = o + axe * (long * r);
@@ -408,6 +408,25 @@ class _Cadran extends CustomPainter {
 
   @override
   bool shouldRepaint(_Cadran old) => true;
+}
+
+/// Segments voisins (même état de pause) réunis jusqu'à durer [finesse].
+List<SegmentMarche> regrouper(List<SegmentMarche> segments, Duration finesse) {
+  final r = <SegmentMarche>[];
+  for (final s in segments) {
+    final d = r.isEmpty ? null : r.last;
+    if (d != null && d.pause == s.pause && d.duree < finesse) {
+      r.last = SegmentMarche(
+        d.debut,
+        s.fin,
+        d.metres + s.metres,
+        pause: d.pause,
+      );
+    } else {
+      r.add(s);
+    }
+  }
+  return r;
 }
 
 class _Historique extends CustomPainter {
@@ -453,8 +472,14 @@ class _Historique extends CustomPainter {
     canvas.save();
     canvas.clipRect(Rect.fromLTRB(gauche, 0, gauche + l, size.height - bas));
 
+    // Un point par seconde : regroupés à la finesse de l'écran, le détail
+    // revient en zoomant.
+    final traits = regrouper(
+      segments,
+      Duration(milliseconds: (total * (a - de) / l * 3).round()),
+    );
     final courbe = Path();
-    for (final (i, s) in segments.indexed) {
+    for (final (i, s) in traits.indexed) {
       if (s.pause) {
         canvas.drawRect(
           Rect.fromLTRB(x(s.debut), 6, x(s.fin), 6 + h),

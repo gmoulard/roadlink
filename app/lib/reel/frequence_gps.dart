@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 /// ou « Carte » est ouvert, toutes les
 /// [pasGpsLent] sinon. Sans effet sur la fréquence d'envoi des positions
 /// de la navigation au serveur, qui suit son propre flux.
-const pasGpsRapide = Duration(seconds: 5);
+const pasGpsRapide = Duration(seconds: 1);
 const pasGpsLent = Duration(minutes: 5);
 
 /// Nombre d'écrans ouverts qui demandent les mesures rapides.

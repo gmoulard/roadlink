@@ -73,10 +73,7 @@ class MediasTelephone implements Medias {
     // octets sont lus avant que le fichier d'envoi puisse être effacé.
     if (!kIsWeb) {
       unawaited(
-        enregistrerDansGalerie(
-          await x.readAsBytes(),
-          'roadlink-$evenementId',
-        ),
+        enregistrerDansGalerie(await x.readAsBytes(), 'roadlink-$evenementId'),
       );
     }
     return FichierMedia(chemin, await fichiers.tailleFichier(chemin));

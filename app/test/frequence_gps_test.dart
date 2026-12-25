@@ -5,7 +5,7 @@ void main() {
   test('RG-SOR-15 : 5 secondes sur les écrans rapides, 5 minutes ailleurs', () {
     expect(pasGps(), const Duration(minutes: 5));
     ecransGpsRapides.value++;
-    expect(pasGps(), const Duration(seconds: 5));
+    expect(pasGps(), const Duration(seconds: 1));
     ecransGpsRapides.value--;
     expect(pasGps(), const Duration(minutes: 5));
   });
