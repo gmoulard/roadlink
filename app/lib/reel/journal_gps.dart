@@ -125,7 +125,9 @@ class JournalGps extends ChangeNotifier {
   }
 
   Future<void> _arreter() async {
-    await _abonnement?.cancel();
+    // Sans attendre : le flux du téléphone ne se ferme qu'à la mesure
+    // suivante, jusqu'à 5 minutes plus tard, et retarderait la sortie suivante.
+    unawaited(_abonnement?.cancel());
     _abonnement = null;
     await garder();
   }

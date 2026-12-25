@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'depot/depot.dart';
 import 'l10n/app_localizations.dart';
+import 'reel/frequence_gps.dart';
 import 'reel/depot_reel.dart';
 import 'screens/compte_par_defaut.dart';
 import 'screens/connexion.dart';
@@ -117,6 +118,9 @@ class _RoadlinkAppState extends State<RoadlinkApp> with WidgetsBindingObserver {
   /// (08-architecture.md §5, NL-D-135).
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
+    // RG-SOR-15 : la mesure par seconde seulement à l'écran.
+    applicationVisible.value =
+        s == AppLifecycleState.resumed || s == AppLifecycleState.inactive;
     if (s == AppLifecycleState.resumed) {
       depot.actualiser();
       depot.envois.relancer();
