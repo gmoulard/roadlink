@@ -149,6 +149,9 @@ class GestionCompte {
             ? m.champs['smsActifs'] as bool
             : base.smsActifs,
         smsParType: types,
+        mignon: m.champs['mignon'] is bool
+            ? m.champs['mignon'] as bool
+            : base.mignon,
         photoEnMms: m.champs['photoEnMms'] is bool
             ? m.champs['photoEnMms'] as bool
             : base.photoEnMms,

@@ -17,7 +17,7 @@ Les règles citées font foi. Un parcours ne crée aucune règle.
 ## 3. En route
 
 1. Un point part toutes les 5 minutes, écran éteint compris ([RG-SOR-03](02-regles-metier.md#rg-sor-03)).
-2. « Tout va bien » rassure d'un geste ([RG-SOR-05](02-regles-metier.md#rg-sor-05)).
+2. Si la veille demande « Tout va bien ? », la réponse « Tout va bien » rassure les amis ([RG-SOR-05](02-regles-metier.md#rg-sor-05)).
 3. « Note », « Photo » et « Voix » partagent un moment ([RG-SOR-07](02-regles-metier.md#rg-sor-07)).
 4. « Vitesse et cap » s'ouvre à la demande ([RG-VIT-01](02-regles-metier.md#rg-vit-01)).
 5. Sans réseau, tout est gardé sur le téléphone et part au retour du réseau ([RG-LOG-03](02-regles-metier.md#rg-log-03)).

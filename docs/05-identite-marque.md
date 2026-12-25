@@ -36,7 +36,7 @@ Une affiche de parc naturel : montagnes, collines à courbes de niveau et lacs e
 | Forêt | `#2E6049` | Liens, courbes de niveau des cartes |
 | Versant | `#9DBFAE` | Montagnes des illustrations |
 | Ciel | `#C5DDD6` | Ciel, fonds de carte |
-| Fil jaune | `#FFC61A` | Fil, tracés, rose des vents, bouton « Partir », « Tout va bien » |
+| Fil jaune | `#FFC61A` | Fil, tracés, rose des vents, bouton « Partir » |
 | Alerte | `#C22F2F` | SOS |
 
 Proportions : environ 60 % neige et ciel, 25 % verts, 10 % encre, 5 % jaune. Le jaune signale ce qui avance. Le rouge est réservé au SOS et au mode nuit de « Vitesse et cap ».

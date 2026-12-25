@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roadlink/depot/depot.dart';
 import 'package:roadlink/reel/base_locale.dart';
@@ -13,6 +15,15 @@ MesureVitesse mesure(int s, {double v = 3}) => MesureVitesse(
   longitude: -2.95 + s / 10000,
   precisionMetres: 5,
 );
+
+/// Comme le flux du téléphone : la fermeture n'aboutit qu'à la mesure
+/// suivante (jusqu'à 5 minutes hors de « Instruments »).
+class _GpsLentAFermer extends FauxGps {
+  @override
+  Stream<MesureVitesse> mesuresVitesse() =>
+      StreamController<MesureVitesse>(onCancel: () => Completer<void>().future)
+          .stream;
+}
 
 void main() {
   test('RG-SOR-15 : journal gardé, relu, vidé à la sortie suivante', () async {
@@ -44,6 +55,16 @@ void main() {
     await encore.suivre('n1');
     expect(encore.pour('n1'), isEmpty);
     encore.dispose();
+  });
+
+  test('RG-SOR-15 : un flux lent à se fermer ne retarde pas la sortie '
+      'suivante', () async {
+    final j = JournalGps(base: BaseMemoire(), positions: _GpsLentAFermer());
+    await j.suivre('n1');
+    await j.suivre(null).timeout(const Duration(seconds: 1));
+    await j.suivre('n2').timeout(const Duration(seconds: 1));
+    expect(j.navigationId, 'n2');
+    j.dispose();
   });
 
   test('rejouerMesures : chaque mesure, puis chaque seconde', () {

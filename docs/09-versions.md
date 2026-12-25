@@ -29,6 +29,12 @@ La plus récente en haut.
 
 | Date | Application | Site | Serveur commun nécessaire | Contenu |
 |------|-------------|------|---------------------------|---------|
+| 2026-12-25 | 0.7.1 | 0.4.1 | 0.3.0 | Correctifs : plus de point par seconde quand l'application n'est plus à l'écran ; la sortie suivante n'attend plus la fin de l'écoute du GPS |
+| 2026-12-25 | 0.7.0 | 0.4.1 | 0.3.0 | Bouton « Tout va bien » retiré de la sortie en cours ([D-86](07-decisions.md#d-86)) |
+| 2026-12-25 | 0.6.1 | 0.4.1 | 0.3.0 | Un point GPS par seconde sur « Instruments » ([D-85](07-decisions.md#d-85)) |
+| 2026-12-25 | 0.6.0 | 0.4.1 | 0.3.0 | « Instruments » remplace « Carte » : carte avec point de destination et couverture, instrument « Vitesse » ([RG-SOR-17](02-regles-metier.md#rg-sor-17), TODO-5.24) |
+| 2026-12-24 | 0.5.0 | 0.4.1 | 0.3.0 | Photos prises enregistrées aussi dans la galerie du téléphone ([RG-APP-11](02-regles-metier.md#rg-app-11), TODO-5.23) |
+| 2026-12-24 | 0.4.0 | 0.4.1 | 0.3.0 | Mignon sur tous les écrans, case « Mignon » dans « Paramètres » ([RG-APP-10](02-regles-metier.md#rg-app-10), TODO-5.22) |
 | 2026-12-23 | 0.3.2 | 0.4.1 | 0.2.179 | Site : gratuité, absence de publicité et conservation des photos mises en avant ([D-81](07-decisions.md#d-81), TODO-6.6). |
 | 2026-12-22 | 0.3.2 | 0.4.0 | 0.2.179 | Correctif : le téléphone envoie son secret à l'enregistrement ([NL-D-429](https://github.com/gmoulard/nautilink)), sans quoi le serveur refusait « Ce téléphone est enregistré par un autre compte NautiLink » à la connexion à un autre compte |
 | 2026-12-20 | 0.3.1 | 0.4.0 | 0.2.179 | Site : liens d'installation (test interne de Google Play sur invitation, APK de la dernière release) ; App Store « Bientôt » |

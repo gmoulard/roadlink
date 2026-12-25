@@ -7,14 +7,20 @@ import 'package:flutter/foundation.dart';
 /// ou « Carte » est ouvert, toutes les
 /// [pasGpsLent] sinon. Sans effet sur la fréquence d'envoi des positions
 /// de la navigation au serveur, qui suit son propre flux.
-const pasGpsRapide = Duration(seconds: 5);
+const pasGpsRapide = Duration(seconds: 1);
 const pasGpsLent = Duration(minutes: 5);
 
 /// Nombre d'écrans ouverts qui demandent les mesures rapides.
 final ecransGpsRapides = ValueNotifier<int>(0);
 
+/// Faux quand l'application n'est plus à l'écran (téléphone verrouillé,
+/// autre application) : un écran rapide resté ouvert ne compte plus (D-85).
+final applicationVisible = ValueNotifier<bool>(true);
+
 /// Intervalle courant entre deux mesures.
-Duration pasGps() => ecransGpsRapides.value > 0 ? pasGpsRapide : pasGpsLent;
+Duration pasGps() => applicationVisible.value && ecransGpsRapides.value > 0
+    ? pasGpsRapide
+    : pasGpsLent;
 
 /// Attend la prochaine mesure, [pasGps] après [derniere] ; l'ouverture ou
 /// la fermeture d'un écran rapide recalcule l'attente aussitôt.
@@ -31,10 +37,14 @@ Future<void> attendreMesureGps(
       if (!fin.isCompleted) fin.complete();
     }
 
-    ecransGpsRapides.addListener(reveil);
+    final changements = Listenable.merge([
+      ecransGpsRapides,
+      applicationVisible,
+    ]);
+    changements.addListener(reveil);
     final t = Timer(reste, reveil);
     await fin.future;
     t.cancel();
-    ecransGpsRapides.removeListener(reveil);
+    changements.removeListener(reveil);
   }
 }

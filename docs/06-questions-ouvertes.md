@@ -41,3 +41,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : lancement.
 - Question : pour saisir les déclarations de Google Play ([declarations-play](etudes/declarations-play.md) §§ 2, 6, 7, 8), il faut trancher quatre points : (1) l'âge minimum du public cible ; (2) l'adresse Web de la politique de confidentialité ; (3) l'adresse Web où demander la suppression du compte, que Google exige en plus de la suppression dans l'application ; (4) l'e-mail public de l'éditeur, aussi « à compléter » dans la [politique](textes/confidentialite.md).
 - Proposition (non validée) : (1) 18 ans et plus ; (2) provisoirement la page GitHub de [confidentialite](textes/confidentialite.md), puis une page du site de présentation ; (3) une page du site qui explique la suppression dans l'application (« Supprimer mon compte ») et donne l'e-mail du (4) ; (4) à fournir par l'utilisateur.
+
+## <a id="q-96"></a>Q-96 — Mignons propres à la terre
+
+- Priorité : plus tard ([RG-APP-10](02-regles-metier.md#rg-app-10), [D-82](07-decisions.md#d-82)).
+- Question : Roadlink garde-t-il les 14 mignons marins de NautiLink, ou prend-il 10 mignons terrestres, à choisir sur la planche `docs/etudes/mignons.html` du dépôt NautiLink (NL-D-21dec26-09:24-38) ?
+- Proposition (non validée) : garder les mêmes tant que les 10 terrestres ne sont pas choisis.

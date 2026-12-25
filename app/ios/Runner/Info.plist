@@ -84,6 +84,8 @@
 	<string>Roadlink ajoute vos photos au logbook de la sortie.</string>
 	<!-- Exigée par image_picker pour la photothèque (l'application ne
 	     prend que l'appareil photo ; clé attendue par l'App Store). -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Roadlink enregistre dans vos photos les photos prises dans l’application.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Roadlink ajoute vos photos au logbook de la sortie.</string>
 	<!-- Notes vocales du journal de bord (record). -->

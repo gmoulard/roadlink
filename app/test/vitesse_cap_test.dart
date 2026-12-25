@@ -368,14 +368,14 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
-  test('unités de vitesse : conversions et valeur gardée (NL-RG-NAV-47)', () {
+  test('unités de vitesse : conversions et valeur gardée (NL-RG-NAV-47, km/h par défaut : RG-VIT-07)', () {
     expect(UniteVitesse.kmh.depuisNoeuds(10), closeTo(18.52, 0.001));
     expect(UniteVitesse.ms.depuisNoeuds(10), closeTo(5.144, 0.001));
     expect(UniteVitesse.mph.depuisNoeuds(10), closeTo(11.508, 0.001));
     for (final u in UniteVitesse.values) {
       expect(UniteVitesse.depuisCode(u.code), u);
     }
-    expect(UniteVitesse.depuisCode(null), UniteVitesse.noeuds);
-    expect(UniteVitesse.depuisCode('inconnu'), UniteVitesse.noeuds);
+    expect(UniteVitesse.depuisCode(null), UniteVitesse.kmh);
+    expect(UniteVitesse.depuisCode('inconnu'), UniteVitesse.kmh);
   });
 }

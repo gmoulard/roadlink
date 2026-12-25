@@ -425,8 +425,12 @@ class ParametresGeneraux {
     this.veille,
     this.delaiEnPauseMinutes,
     this.dureeToutVaBienEnTeteHeures,
+    this.mignon = true,
   });
   final bool smsActifs;
+
+  /// Case « Mignon » (RG-APP-10).
+  final bool mignon;
 
   /// « Mes sorties » (RG-PRM-01, D-66) : null tant que le serveur ne les
   /// a jamais reçus.
@@ -455,6 +459,7 @@ class ParametresGeneraux {
       smsActifs: j['smsActifs'] != false,
       smsParType: types,
       photoEnMms: j['photoEnMms'] == true,
+      mignon: j['mignon'] != false,
       frequenceParDefaut: (j['frequenceParDefaut'] as num?)?.toInt() ?? 30,
       lienParAventure: j['lienParAventure'] as bool?,
       rappelArret: j['rappelArret'] as bool?,
@@ -469,6 +474,7 @@ class ParametresGeneraux {
     'smsActifs': smsActifs,
     'smsParType': smsParType,
     'photoEnMms': photoEnMms,
+    'mignon': mignon,
     'frequenceParDefaut': frequenceParDefaut,
     'lienParAventure': ?lienParAventure,
     'rappelArret': ?rappelArret,
