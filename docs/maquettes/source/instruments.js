@@ -83,8 +83,7 @@ const valeur = (coul, nom, v, det) => `<div class="val"><i style="background:${c
 
 const ecrans = [
 ['1. Sortie en cours : « Instruments » remplace « Carte »', `
-  ${carte(250)}
-  <div class="corps"><div class="entete"><div><h1>Balade en forêt</h1><p>Dernier point envoyé à 15:30</p></div><div class="chif">2 h 02<br>6,4 km</div></div>
+  <div class="corps sortie"><div class="entete"><div><h1>Balade en forêt</h1><p>Dernier point envoyé à 15:30</p></div><div class="chif">2 h 02<br>6,4 km</div></div>
   <div class="bien">✓<div><b>Tout va bien</b><small>Dernier envoi il y a 20 min</small></div></div>
   <div class="ligne">${btn('envoi','Envoyer position')}${btn('instr','Instruments','nouveau')}</div>
   <h3>Partager un moment</h3><div class="ligne">${tuile('note','Note')}${tuile('photo','Photo')}${tuile('micro','Voix')}</div>
@@ -121,6 +120,7 @@ svg{display:block}.corps{padding:14px 16px;display:flex;flex-direction:column;ga
 .plein{position:relative}.col{position:absolute;right:12px;bottom:40px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .rond{width:86px;height:46px;border-radius:14px;background:#fff;box-shadow:0 2px 8px #0004;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700}.large{font-size:14px}
 .mention{position:absolute;right:10px;bottom:10px;font-size:11px;background:#ffffffcc;padding:2px 6px;border-radius:6px}
+.sortie{padding-top:48px;gap:14px;height:100%}.sortie>.ligne:last-child{margin-top:auto;margin-bottom:14px}
 .vit{align-items:center;gap:10px;padding:12px 16px}.vit .ligne{align-self:stretch;gap:8px}
 .val{background:${C.lichen};border-radius:16px;padding:8px 4px;text-align:center}.val i{display:block;width:34px;height:7px;border-radius:4px;margin:0 auto 4px;border:1px solid ${C.encre}}
 .val span{font-size:13px;font-weight:700;display:block;white-space:nowrap}.val b{font:28px B}.val small{display:block;font-size:11px;color:${C.douce}}
