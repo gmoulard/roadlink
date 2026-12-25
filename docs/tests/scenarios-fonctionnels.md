@@ -26,6 +26,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-APP-10** ([RG-APP-10](../02-regles-metier.md#rg-app-10)) — Étant donné la case « Mignon » cochée, quand le voyageur parcourt l'accueil, la sortie en cours et « Paramètres » sur un petit et un grand téléphone, alors un mignon de 4 × 6 mm s'y balade sans sortir de l'écran ni passer sur un bouton ; un toucher affiche le suivant ; décochée, ici ou dans NautiLink, aucun mignon.
 - **TS-APP-11** ([RG-APP-11](../02-regles-metier.md#rg-app-11)) — Étant donné une sortie en cours, quand le voyageur prend une photo avec « Photo », alors elle est dans la sortie et dans la galerie du téléphone ; quand l'autorisation d'ajout est refusée, elle est dans la sortie seulement, sans message bloquant.
 - **TS-APP-12** ([RG-SOR-17](../02-regles-metier.md#rg-sor-17), [RG-VIT-09](../02-regles-metier.md#rg-vit-09) à [RG-VIT-11](../02-regles-metier.md#rg-vit-11)) — Étant donné une sortie en cours, quand le voyageur touche « Instruments », alors « Carte » s'ouvre ; au suivant, « Vitesse » montre le cadran, les trois vitesses et l'historique de toute la sortie, qu'on zoome à deux doigts.
+- **TS-APP-13** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04), [D-86](../07-decisions.md#d-86)) — Étant donné une sortie en cours, quand le voyageur regarde l'écran, alors il n'y a pas de bouton « Tout va bien ».
 
 ## 3. Types de sortie
 
@@ -40,7 +41,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 ## 4. Sorties
 
 - **TS-SOR-01** ([RG-SOR-03](../02-regles-metier.md#rg-sor-03)) — Étant donné une sortie en cours, écran éteint, quand 30 minutes passent avec du réseau, alors six points précis sont arrivés, à une minute près.
-- **TS-SOR-02** ([RG-SOR-05](../02-regles-metier.md#rg-sor-05)) — Étant donné une sortie en cours, quand le voyageur touche « Tout va bien », alors l'envoi part sans confirmation, le logbook a une ligne et la page de suivi affiche « Tout va bien » avec l'heure.
+- **TS-SOR-02** ([RG-SOR-05](../02-regles-metier.md#rg-sor-05)) — Étant donné une sortie en cours, quand le voyageur répond « Tout va bien » à la question de la veille, alors l'envoi part sans confirmation, le logbook a une ligne et la page de suivi affiche « Tout va bien » avec l'heure.
 - **TS-SOR-03** ([RG-SOR-06](../02-regles-metier.md#rg-sor-06)) — Étant donné un « Tout va bien » puis des points qui avancent, quand un ami ouvre la page, alors il lit « Tout va bien » avec l'heure de son envoi, puis « En mouvement » avec l'heure du dernier point.
 - **TS-SOR-11** ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-41](../07-decisions.md#d-41)) — Étant donné un « Tout va bien » envoyé il y a 2 h 10 avec la durée par défaut, quand un ami ouvre la page, alors il lit d'abord le signe de vie, puis « Tout va bien » avec son heure ; avec une durée réglée à 3 heures, « Tout va bien » reste en tête.
 - **TS-SOR-04** ([RG-SOR-08](../02-regles-metier.md#rg-sor-08)) — Étant donné un téléphone sans réseau, quand le voyageur touche « Je suis rentré » et confirme, alors la sortie se termine sur le téléphone et l'arrivée part au retour du réseau avec son heure réelle.

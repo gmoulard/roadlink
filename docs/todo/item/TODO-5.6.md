@@ -27,4 +27,6 @@ Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. 
 
 ## Compte rendu
 
+2026-12-25 : bouton retiré de la sortie en cours ([D-86](../../07-decisions.md#d-86), TODO-5.25) ; l'envoi reste par la réponse à la question de la veille.
+
 Fiche créée le 2026-12-22 par migration du TODO à l'ancien format (note technique de gestion, §5.2) : l'état de l'action est dans la ligne du [TODO](../TODO.md) ; le texte d'origine de l'action est repris tel quel dans « Objectif ».

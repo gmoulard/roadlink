@@ -22,7 +22,7 @@ class NlColors {
   static const ciel = Color(0xFFC5DDD6);
   static const filJaune = Color(
     0xFFFFC61A,
-  ); // « Partir », « Tout va bien », tracés
+  ); // « Partir », tracés
   static const sky = neige; // fond des écrans
   static const skyTop = ciel; // haut du dégradé ciel
   static const ink = encre; // titres, texte

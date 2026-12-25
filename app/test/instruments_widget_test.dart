@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roadlink/main.dart';
@@ -92,6 +91,9 @@ void main() {
     await toucher(tester, 'Partir');
     await demarrer(tester);
     await toucher(tester, 'OK');
+    // D-86 : plus de bouton « Tout va bien » sur la sortie en cours.
+    expect(find.byKey(const Key('tout-va-bien')), findsNothing);
+    expect(find.text('Tout va bien'), findsNothing);
     await toucher(tester, 'Instruments');
     expect(find.byKey(const Key('instrument-carte')), findsOneWidget);
     expect(find.byKey(const Key('carte-retour')), findsNothing);

@@ -58,6 +58,7 @@ Actions de la [feuille de route](TODO.md) faites, dont toutes les vérifications
 - [?] **[TODO-5.22](item/TODO-5.22.md)**: Le petit personnage (« mignion ») qui bouge sur l'écran, comme dans NautiLink, à la même taille (4 × 6 mm), avec la case « Mignon » ([RG-APP-10](../02-regles-metier.md#rg-app-10)). Dépend de : aucune.
 - [?] **[TODO-5.23](item/TODO-5.23.md)**: Photos prises dans l'application enregistrées dans la galerie ([RG-APP-11](../02-regles-metier.md#rg-app-11)). Dépend de : aucune.
 - [?] **[TODO-5.24](item/TODO-5.24.md)**: « Instruments » : carte et vitesse ([RG-SOR-17](../02-regles-metier.md#rg-sor-17)). Dépend de : aucune.
+- [?] **[TODO-5.25](item/TODO-5.25.md)**: Plus de bouton « Tout va bien » sur la sortie en cours ([D-86](../07-decisions.md#d-86)). Dépend de : aucune.
 
 
 ## 6. Web
