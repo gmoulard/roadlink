@@ -40,6 +40,8 @@ Dans `docs/stores/` : icône 512 px, bannière 1024 × 500, cinq captures (fabri
 
 ## 4. Déclarations (à remplir par l'utilisateur, d'après les règles)
 
+Réponses préparées pour la Play Console : [declarations-play](declarations-play.md).
+
 - Confidentialité : données collectées = position précise (en arrière-plan pendant une sortie), contacts (téléphone, e-mail des amis), photos et audio, identifiants ; non revendues ; suppression du compte dans l'application. Texte : [confidentialité](../textes/confidentialite.md) (non validé). Il faut une adresse publique pour la politique (page du site).
 - Position en arrière-plan : justification, vidéo de démonstration et message avant l'autorisation, voir [veille](veille-telephone.md) et l'étude de NautiLink.
 - Classement par âge, prix (gratuit avec achat intégré), achat intégré « abonnement 10 ans » : type à trancher ([D-51](../07-decisions.md#d-51)).

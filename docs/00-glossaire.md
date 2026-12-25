@@ -16,8 +16,9 @@ Le serveur est commun à Roadlink et à NautiLink ([RG-APP-01](02-regles-metier.
 | **Aventure** | La sortie telle qu'elle est nommée, partagée et racontée. Même objet que la *sortie* : « aventure » est le mot des écrans pour le nom, le lien et le book. | `navigation` |
 | **Liste des sorties** | Écran des sorties enregistrées, du voyageur et de ses amis, ouvert depuis l'accueil ([RG-APP-09](02-regles-metier.md#rg-app-09)). Remplace « Log de nav » de NautiLink ([D-47](07-decisions.md#d-47)). | `navigations` |
 | **Type de sortie** | Façon de partir : balade, marche, roller, vélo, ou un type ajouté par le voyageur, par exemple moto ([RG-TYP-01](02-regles-metier.md#rg-typ-01)). | `bateau` d'application `fil_de_route` (proposition, [étude](etudes/api-commune.md)) |
+| **Mignon** | Petit personnage qui se balade sur les écrans, sans gêner les boutons ([RG-APP-10](02-regles-metier.md#rg-app-10)). | `mignon` (paramètres) |
 | **Point** | Coordonnées GPS précises, avec l'heure de leur acquisition. Un point part toutes les 5 minutes ([RG-SOR-03](02-regles-metier.md#rg-sor-03)). | `position_automatique` |
-| **« Tout va bien »** | Message envoyé d'un geste par le voyageur, avec son heure et son point ([RG-SOR-05](02-regles-metier.md#rg-sor-05)). | à créer |
+| **« Tout va bien »** | Message envoyé par le voyageur quand il répond à la question de la veille, avec son heure et son point ([RG-SOR-05](02-regles-metier.md#rg-sor-05)). | à créer |
 | **Signe de vie** | Phrase déduite des points reçus : « En mouvement », « En pause », « Pas de réseau ». Elle décrit le téléphone, pas la personne ([RG-SOR-06](02-regles-metier.md#rg-sor-06)). | calculé |
 | **Moment** | Note, photo ou message vocal partagé pendant ou après la sortie ([RG-SOR-07](02-regles-metier.md#rg-sor-07)). | `note`, `photo`, `note_vocale`, `ajout` |
 | **Logbook** | Journal d'une sortie, heure par heure ([RG-LOG-01](02-regles-metier.md#rg-log-01)). | `evenements` |

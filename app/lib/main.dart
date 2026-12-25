@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 
 import 'depot/depot.dart';
 import 'l10n/app_localizations.dart';
+import 'reel/frequence_gps.dart';
 import 'reel/depot_reel.dart';
 import 'screens/compte_par_defaut.dart';
 import 'screens/connexion.dart';
 import 'screens/home.dart';
 import 'screens/langue.dart';
+import 'screens/mignon.dart';
 import 'screens/navigation_reel.dart';
 import 'screens/pied.dart';
 import 'screens/suivi_reel.dart';
@@ -116,6 +118,9 @@ class _RoadlinkAppState extends State<RoadlinkApp> with WidgetsBindingObserver {
   /// (08-architecture.md §5, NL-D-135).
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
+    // RG-SOR-15 : la mesure par seconde seulement à l'écran.
+    applicationVisible.value =
+        s == AppLifecycleState.resumed || s == AppLifecycleState.inactive;
     if (s == AppLifecycleState.resumed) {
       depot.actualiser();
       depot.envois.relancer();
@@ -148,7 +153,9 @@ class _RoadlinkAppState extends State<RoadlinkApp> with WidgetsBindingObserver {
         theme: nlTheme(Brightness.light, reel: true),
         darkTheme: nlTheme(Brightness.dark, reel: true),
         // Pied de page de tous les écrans : licence, dépôt, version (NL-D-128).
-        builder: (context, child) => AppFrame(child: child!),
+        // Mignon par-dessus tous les écrans (RG-APP-10).
+        builder: (context, child) =>
+            MignonCalque(child: AppFrame(child: child!)),
         home: const _Root(),
       ),
     );

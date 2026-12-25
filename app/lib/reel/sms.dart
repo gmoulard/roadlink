@@ -30,6 +30,15 @@ class StatutRecu {
   final EtatSms etat;
 }
 
+/// Envoi automatique des SMS par Android : désactivé dans la première version
+/// publiée (D-80). Sans l'autorisation `SEND_SMS`, absente du manifeste,
+/// Android se comporte comme l'iPhone : SMS préremplis, sans positions
+/// automatiques par SMS. Le remettre à `true` avec l'autorisation, une fois la
+/// demande à Google Play acceptée (TODO-8.6, D-70).
+// Non const : l'analyseur signalerait du code mort tant qu'il vaut `false`.
+// ignore: prefer_const_declarations
+final bool smsAutomatiqueAndroid = false;
+
 /// Envoi des SMS par la carte SIM du téléphone.
 abstract class CanalSms {
   /// Vrai sur un téléphone qui envoie des SMS (Android, iPhone).
@@ -128,14 +137,16 @@ class SmsAndroid implements CanalSms {
   bool get disponible => true;
 
   @override
-  bool get automatique => true;
+  bool get automatique => smsAutomatiqueAndroid;
 
   @override
-  bool propose(String type) => true;
+  bool propose(String type) =>
+      smsAutomatiqueAndroid || SmsIPhone.types.contains(type);
 
   @override
   Future<bool> autorise() async =>
-      await _canal.invokeMethod<bool>('autorise') ?? false;
+      smsAutomatiqueAndroid &&
+      (await _canal.invokeMethod<bool>('autorise') ?? false);
 
   @override
   Future<bool> ouvrirParametres() async =>

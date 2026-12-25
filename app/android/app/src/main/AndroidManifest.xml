@@ -16,11 +16,13 @@
          ouvre l'appareil photo du téléphone, sans autorisation CAMERA
          (NL-RG-AND-06). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
-    <!-- SMS SOS et SMS de positions automatiques envoyés automatiquement
-         (NL-RG-SOS-16, NL-RG-SMS-03, n° 5), demandée au démarrage d'une navigation
-         après une explication ; soumise à l'exception « urgence » de Google
-         Play (NL-D-48, NL-D-82). Les autres SMS s'ouvrent préremplis. -->
-    <uses-permission android:name="android.permission.SEND_SMS"/>
+    <!-- Photo copiée dans la galerie (NL-RG-JRN-14) : autorisation nécessaire
+         seulement jusqu'à Android 10. -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29"/>
+    <!-- Pas de SEND_SMS (D-80) : tous les SMS s'ouvrent préremplis dans
+         l'application SMS du téléphone, comme sur iPhone (D-54, D-70). Google
+         Play exige un formulaire pour cette autorisation (TODO-8.6). -->
     <!-- Notification de la navigation en cours et du service de localisation
          (Android 13 et plus). -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
@@ -32,6 +34,7 @@
          sans carte SIM, les SMS sont simplement indisponibles. -->
     <uses-feature android:name="android.hardware.telephony" android:required="false"/>
     <application
+        android:requestLegacyExternalStorage="true"
         android:label="${appLabel}"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

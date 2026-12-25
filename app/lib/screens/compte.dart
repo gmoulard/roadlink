@@ -999,6 +999,17 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
             ),
+            // RG-APP-10 : case « Mignon ».
+            bloc([
+              SwitchListTile(
+                key: const Key('settings-mignon'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.mignonSetting),
+                subtitle: Text(l.mignonHint),
+                value: p.mignon,
+                onChanged: (v) => depot.modifierParametres({'mignon': v}),
+              ),
+            ]),
             // NL-RG-PRM-03 : « Langue » en dernier, deux drapeaux (NL-D-255).
             bloc([
               ChoixLangue(key: const Key('settings-language'), depot: reel),

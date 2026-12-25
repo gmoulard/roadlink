@@ -23,3 +23,5 @@ Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. 
 ## Compte rendu
 
 Fiche créée le 2026-12-22 par migration du TODO à l'ancien format (note technique de gestion, §5.2) : l'état de l'action est dans la ligne du [TODO](../TODO.md) ; le texte d'origine de l'action est repris tel quel dans « Objectif ».
+
+2026-12-22 : [D-80](../../07-decisions.md#d-80) retire `SEND_SMS` de la première version Android (SMS préremplis) ; l'envoi automatique reste dans le code, désactivé par `smsAutomatiqueAndroid` : à remettre avec cette demande.

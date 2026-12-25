@@ -16,7 +16,7 @@ Actions de la [feuille de route](TODO.md) faites, dont toutes les vérifications
 - [?] **[TODO-3.2](item/TODO-3.2.md)**: Maquettes de la confirmation du SOS, de « Que faire maintenant », de la question « Tout va bien ? » et du réglage de la veille dans « Paramètres ». Dépend de : TODO-1.3.
 - [?] **[TODO-3.3](item/TODO-3.3.md)**: Maquettes de « Partir à plusieurs ». Dépend de : TODO-1.5.
 - [?] **[TODO-3.4](item/TODO-3.4.md)**: Logo et icône de l'application, images des stores. Dépend de : TODO-2.2.
-- [?] **[TODO-3.5](item/TODO-3.5.md)**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2.
+- [?] **[TODO-3.5](item/TODO-3.5.md)**: Scénarios de tests : un au moins par règle propre à Roadlink. Dépend de : LOT-2. Faite le 2026-12-22 : tous les `RG-` en vigueur ont un scénario ou la raison de son absence ([section 9](../tests/scenarios-fonctionnels.md#9-règles-sans-scénario-propre)) ; reste la relecture par l'utilisateur.
 
 
 ## 4. Serveur commun (dépôt NautiLink)
@@ -55,6 +55,10 @@ Actions de la [feuille de route](TODO.md) faites, dont toutes les vérifications
 - [?] **[TODO-5.19](item/TODO-5.19.md)**: « Couverture réseau » dans le menu ⋮ de l'accueil, vers la carte publique de l'Application web ([RG-CAR-03](../02-regles-metier.md#rg-car-03), [D-46](../07-decisions.md#d-46)). Dépend de : aucune.
 - [?] **[TODO-5.20](item/TODO-5.20.md)**: Bouton « Carte » sur la sortie en cours, comme NautiLink ([RG-SOR-15](../02-regles-metier.md#rg-sor-15), [D-48](../07-decisions.md#d-48)). Dépend de : aucune.
 - [?] **[TODO-5.21](item/TODO-5.21.md)**: Bloc chronomètre de la sortie en cours au même format que celui de l'écran de navigation de NautiLink (NL-RG-NAV-10, NL-D-229, NL-D-400, NL-D-402) : temps écoulé depuis le départ, distance, météo. Dépend de : TODO-5.5 ; météo de terre selon [D-52](../07-decisions.md#d-52) ; [!] débloquée : température et pluie relevées par le serveur ([D-64](../07-decisions.md#d-64)).
+- [?] **[TODO-5.22](item/TODO-5.22.md)**: Le petit personnage (« mignion ») qui bouge sur l'écran, comme dans NautiLink, à la même taille (4 × 6 mm), avec la case « Mignon » ([RG-APP-10](../02-regles-metier.md#rg-app-10)). Dépend de : aucune.
+- [?] **[TODO-5.23](item/TODO-5.23.md)**: Photos prises dans l'application enregistrées dans la galerie ([RG-APP-11](../02-regles-metier.md#rg-app-11)). Dépend de : aucune.
+- [?] **[TODO-5.24](item/TODO-5.24.md)**: « Instruments » : carte et vitesse ([RG-SOR-17](../02-regles-metier.md#rg-sor-17)). Dépend de : aucune.
+- [?] **[TODO-5.25](item/TODO-5.25.md)**: Plus de bouton « Tout va bien » sur la sortie en cours ([D-86](../07-decisions.md#d-86)). Dépend de : aucune.
 
 
 ## 6. Web

@@ -12,12 +12,14 @@ gmoulard, éditeur de Roadlink et de NautiLink (adresse et contact : à complét
 | Positions (un point toutes les 5 minutes), tracés, « Tout va bien », notes | Suivi par vos amis, logbook, book | Comme la sortie, sans limite sauf suppression (NL-RG-DON-01, NL-RG-DON-02) |
 | Photos et messages vocaux | Moments partagés | Au moins 7 jours, sans limite avec l'abonnement (NL-RG-ECO-14) |
 | Amis (e-mail, téléphone) | Les prévenir | Jusqu'au retrait de l'ami |
+| Jeton de notification du téléphone (service de notifications de Google ou d'Apple) | Vous envoyer les notifications | Jusqu'à la déconnexion ou la suppression du compte |
+| Reçu de l'abonnement (achat dans le store) | Vérifier votre droit à l'abonnement, valable aussi dans NautiLink | Tant que l'abonnement existe |
 | Journaux techniques | Sécurité, pannes | 1 an |
 | Sauvegarde de la base | Reprise après panne | 30 jours, non chiffrée (NL-RG-DON-02) |
 | Carte des trous de réseau | Améliorer l'information de couverture | Par case de 100 m : seulement des nombres, sans heure ni compte (NL-RG-DON-04) ; les sorties à terre y contribuent (à décider : confirmer avec l'utilisateur) |
 
 ## Qui voit quoi
-Vos amis voient vos sorties selon l'accès que vous leur donnez. L'administrateur du service peut consulter les données pour assister ou corriger (NL-RG-ADM-03). Services extérieurs : fonds de carte OpenStreetMap, service d'altitude (service mondial gratuit, [D-67](../07-decisions.md#d-67), à figer après essai), envoi de SMS (NL-D-313), météo (liste à compléter).
+Vos amis voient vos sorties selon l'accès que vous leur donnez. L'administrateur du service peut consulter les données pour assister ou corriger (NL-RG-ADM-03). Connexion par Google ou par Apple : nous recevons l'identifiant et l'adresse du compte, pas votre mot de passe. Services extérieurs : notifications (Firebase, Google), fonds de carte OpenStreetMap, service d'altitude (service mondial gratuit, [D-67](../07-decisions.md#d-67), à figer après essai), envoi de SMS (NL-D-313), météo (liste à compléter).
 
 ## Vos droits
 Accès, rectification, suppression (dans l'application, NL-RG-CPT-14), portabilité, opposition ; réclamation auprès de la CNIL. Contact : à compléter. Pas de publicité ni de revente des données (à confirmer par l'utilisateur avant publication).

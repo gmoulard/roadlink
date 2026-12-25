@@ -158,7 +158,7 @@ class GpsTelephone implements SourcePosition {
     return c.stream;
   }
 
-  /// Position demandée toutes les 5 secondes sur « Vitesse & cap » et « Carte »,
+  /// Position demandée toutes les secondes sur « Instruments »,
   /// toutes les 5 minutes sinon (RG-SOR-15, D-76 ; frequence_gps.dart) : le flux de
   /// [suivre] peut être partagé par `geolocator` à la fréquence de la
   /// navigation, trop lente pour un affichage en direct. Une position rendue
@@ -167,6 +167,9 @@ class GpsTelephone implements SourcePosition {
   Stream<MesureVitesse> mesuresVitesse() async* {
     if (!await _autorisee(true)) return;
     while (true) {
+      // Attente comptée depuis la demande : un point par seconde si le GPS
+      // répond assez vite (RG-VIT-10).
+      final demande = DateTime.now();
       try {
         final p = await Geolocator.getCurrentPosition(
           locationSettings: LocationSettings(
@@ -188,7 +191,7 @@ class GpsTelephone implements SourcePosition {
       } catch (e) {
         debugPrint('Vitesse et route : $e');
       }
-      await attendreMesureGps(DateTime.now());
+      await attendreMesureGps(demande);
     }
   }
 }

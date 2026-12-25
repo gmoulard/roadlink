@@ -1,5 +1,6 @@
 /// Unité de la vitesse dans « Vitesse & cap » (NL-RG-NAV-47, NL-D-368), choisie
-/// dans « Paramètres » et gardée sur le téléphone ; les nœuds par défaut.
+/// dans « Paramètres » et gardée sur le téléphone ; km/h par défaut
+/// (RG-VIT-07).
 /// Les vitesses restent en nœuds dans le reste de l'application.
 enum UniteVitesse {
   noeuds('kn', 1),
@@ -21,8 +22,6 @@ enum UniteVitesse {
   /// Nom affiché ; [noeuds] est le mot « nœuds » dans la langue.
   String nom(String noeuds) => this == UniteVitesse.noeuds ? noeuds : code;
 
-  static UniteVitesse depuisCode(String? code) => values.firstWhere(
-    (u) => u.code == code,
-    orElse: () => UniteVitesse.noeuds,
-  );
+  static UniteVitesse depuisCode(String? code) =>
+      values.firstWhere((u) => u.code == code, orElse: () => UniteVitesse.kmh);
 }

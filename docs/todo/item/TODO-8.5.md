@@ -23,3 +23,5 @@ Action reclassée de `[~]` en `[?]` le 2026-12-22 sur demande de l'utilisateur. 
 ## Compte rendu
 
 Fiche créée le 2026-12-22 par migration du TODO à l'ancien format (note technique de gestion, §5.2) : l'état de l'action est dans la ligne du [TODO](../TODO.md) ; le texte d'origine de l'action est repris tel quel dans « Objectif ».
+
+2026-12-22 : fiche Play Store par défaut créée en brouillon dans la Play Console (titre, descriptions, icône, bannière, cinq captures de `docs/stores/android/`), « prête à être envoyée pour examen » ; l'envoi reste verrouillé par les déclarations de l'application. Réponses préparées : [declarations-play](../../etudes/declarations-play.md), à saisir par l'utilisateur ; question [Q-95](../../06-questions-ouvertes.md#q-95) ; `SEND_SMS` retirée ([D-80](../../07-decisions.md#d-80)).
