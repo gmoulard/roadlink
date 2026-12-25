@@ -1,4 +1,5 @@
 // Maquettes « Instruments » (proposition du 2026-12-25, non validée).
+// Écran 1 : capture de l'application réelle (sortie-instruments.png), bouton changé.
 // Depuis la racine du dépôt : node docs/maquettes/source/instruments.js
 const fs = require('fs'), path = require('path'), os = require('os');
 const { chromium } = require('playwright');
@@ -77,18 +78,11 @@ function carte(h, trait) {
   return `<svg viewBox="0 0 390 ${h}" width="390" height="${h}">${n}</svg>`;
 }
 
-const tuile = (i,t) => `<div class="tuile">${icone(I[i])}<span>${t}</span></div>`;
-const btn = (i,t,c='') => `<div class="btn ${c}">${icone(I[i])}${t}</div>`;
 const valeur = (coul, nom, v, det) => `<div class="val"><i style="background:${coul}"></i><span>${nom}</span><b>${v}</b><small>${det}</small></div>`;
 
 const ecrans = [
-['1. Sortie en cours : « Instruments » remplace « Carte »', `
-  <div class="corps sortie"><div class="entete"><div><h1>Balade en forêt</h1><p>Dernier point envoyé à 15:30</p></div><div class="chif">2 h 02<br>6,4 km</div></div>
-  <div class="bien">✓<div><b>Tout va bien</b><small>Dernier envoi il y a 20 min</small></div></div>
-  <div class="ligne">${btn('envoi','Envoyer position')}${btn('instr','Instruments','nouveau')}</div>
-  <h3>Partager un moment</h3><div class="ligne">${tuile('note','Note')}${tuile('photo','Photo')}${tuile('micro','Voix')}</div>
-  <div class="ligne">${btn('livre','Logbook')}${btn('lien','Envoyer le lien')}</div><div class="ligne">${btn('regl','Réglages')}</div>
-  <div class="ligne"><div class="btn sos">SOS</div><div class="btn rentre">Je suis rentré</div></div></div>`],
+['1. Écran réel : seul « Carte » devient « Instruments »', `
+  <img width="390" src="data:image/png;base64,${fs.readFileSync(path.join(__dirname,'sortie-instruments.png')).toString('base64')}">`],
 ['2. Instrument « Carte » (reprise de NautiLink)', `
   ${bande('Carte')}<div class="plein">${carte(774)}
   <div class="col"><div class="rond couv">📶</div><div class="rond">⚑</div><div class="rond large">Recentrer</div><div class="rond">+</div><div class="rond">−</div></div>
@@ -108,19 +102,12 @@ const html = `<!doctype html><meta charset="utf-8"><style>
 .legende{font-weight:700;font-size:15px;margin-bottom:10px;height:20px}
 .tel{width:390px;height:844px;border-radius:28px;overflow:hidden;background:${C.neige};border:2px solid ${C.versant};position:relative}
 svg{display:block}.corps{padding:14px 16px;display:flex;flex-direction:column;gap:9px}
-.entete{display:flex;justify-content:space-between}h1{font:25px B}h2{font:19px B;flex:1;text-align:center}h3{font-size:15px}p{color:${C.douce};font-size:14px}
-.chif{font:21px B;text-align:right;line-height:1.2}
-.bien{background:${C.jaune};border-radius:22px;padding:12px 22px;display:flex;gap:20px;align-items:center;font-size:28px}.bien b{font:21px B;display:block}.bien small{font-size:13px;display:block}
+h2{font:19px B;flex:1;text-align:center}p{color:${C.douce};font-size:14px}
 .ligne{display:flex;gap:10px}.ligne>*{flex:1}
-.btn{height:46px;border:1.5px solid ${C.versant};border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px}
-.nouveau{border:3px solid ${C.sapin};background:${C.lichen}}
-.tuile{background:${C.lichen};border-radius:16px;height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:14px}
-.sos{background:${C.alerte};color:#fff;border:0;border-radius:30px;height:52px}.rentre{border:2.5px solid ${C.sapin};color:${C.sapin};border-radius:30px;height:52px}
 .bande{height:66px;background:${C.sapin};color:#fff;display:flex;align-items:center;padding:0 6px}.bande b{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
 .plein{position:relative}.col{position:absolute;right:12px;bottom:40px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .rond{width:86px;height:46px;border-radius:14px;background:#fff;box-shadow:0 2px 8px #0004;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:700}.large{font-size:14px}
 .mention{position:absolute;right:10px;bottom:10px;font-size:11px;background:#ffffffcc;padding:2px 6px;border-radius:6px}
-.sortie{padding-top:48px;gap:14px;height:100%}.sortie>.ligne:last-child{margin-top:auto;margin-bottom:14px}
 .vit{align-items:center;gap:10px;padding:12px 16px}.vit .ligne{align-self:stretch;gap:8px}
 .val{background:${C.lichen};border-radius:16px;padding:8px 4px;text-align:center}.val i{display:block;width:34px;height:7px;border-radius:4px;margin:0 auto 4px;border:1px solid ${C.encre}}
 .val span{font-size:13px;font-weight:700;display:block;white-space:nowrap}.val b{font:28px B}.val small{display:block;font-size:11px;color:${C.douce}}
