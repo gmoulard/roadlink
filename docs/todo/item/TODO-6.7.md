@@ -1,7 +1,7 @@
 # TODO-6.7 — Textes publics sans « Tout va bien »
 
 - **Section du TODO** : 6. Page de suivi et site
-- **Lot** : LOT-19
+- **Lot** : LOT-20
 - **Dépend de** : TODO-5.25
 
 ## Références
