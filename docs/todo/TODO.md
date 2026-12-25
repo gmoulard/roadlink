@@ -28,6 +28,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-16 | Demande du 2026-12-24 : photos enregistrées dans la galerie | TODO-5.23 | aucun | [?] |
 | LOT-17 | Demande du 2026-12-25 : « Instruments » (carte et vitesse) | TODO-5.24 | aucun | [?] |
 | LOT-18 | Demande du 2026-12-25 : plus de bouton « Tout va bien » sur la sortie en cours | TODO-5.25 | aucun | [?] |
+| LOT-19 | Reprendre une sortie de la liste et la redémarrer | TODO-5.26 | aucun | [ ] |
 
 ## 0. Dépôt
 
@@ -57,6 +58,7 @@ Critères d'acceptation communs : travail sur une branche du dépôt NautiLink ;
 Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreur ; textes dans les cinq langues ; écran conforme à sa maquette.
 
 - [!] **[TODO-5.11](item/TODO-5.11.md)**: Bloqué : bouton « Vitesse et cap » retiré de la sortie en cours à la demande de l'utilisateur ([D-45](../07-decisions.md#d-45)) ; à reprendre seulement s'il le redemande. Dépend de : TODO-5.5. Bloqué par : voir la fiche.
+- [ ] **[TODO-5.26](item/TODO-5.26.md)**: Reprendre une sortie de la liste des sorties et la redémarrer (NL-RG-NAV-77). Dépend de : aucune.
 
 
 
