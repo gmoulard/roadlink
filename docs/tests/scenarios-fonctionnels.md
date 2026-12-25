@@ -25,6 +25,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-APP-09** ([RG-APP-01](../02-regles-metier.md#rg-app-01), [D-21](../07-decisions.md#d-21)) — Étant donné un compte, quand il se connecte à Roadlink puis à NautiLink, alors les deux applications interrogent le même serveur (même adresse d'API) et le même espace administrateur montre le compte une seule fois.
 - **TS-APP-10** ([RG-APP-10](../02-regles-metier.md#rg-app-10)) — Étant donné la case « Mignon » cochée, quand le voyageur parcourt l'accueil, la sortie en cours et « Paramètres » sur un petit et un grand téléphone, alors un mignon de 4 × 6 mm s'y balade sans sortir de l'écran ni passer sur un bouton ; un toucher affiche le suivant ; décochée, ici ou dans NautiLink, aucun mignon.
 - **TS-APP-11** ([RG-APP-11](../02-regles-metier.md#rg-app-11)) — Étant donné une sortie en cours, quand le voyageur prend une photo avec « Photo », alors elle est dans la sortie et dans la galerie du téléphone ; quand l'autorisation d'ajout est refusée, elle est dans la sortie seulement, sans message bloquant.
+- **TS-APP-12** ([RG-SOR-17](../02-regles-metier.md#rg-sor-17), [RG-VIT-09](../02-regles-metier.md#rg-vit-09) à [RG-VIT-11](../02-regles-metier.md#rg-vit-11)) — Étant donné une sortie en cours, quand le voyageur touche « Instruments », alors « Carte » s'ouvre ; au suivant, « Vitesse » montre le cadran, les trois vitesses et l'historique de toute la sortie, qu'on zoome à deux doigts.
 
 ## 3. Types de sortie
 

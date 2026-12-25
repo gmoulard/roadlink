@@ -57,6 +57,7 @@ Actions de la [feuille de route](TODO.md) faites, dont toutes les vérifications
 - [?] **[TODO-5.21](item/TODO-5.21.md)**: Bloc chronomètre de la sortie en cours au même format que celui de l'écran de navigation de NautiLink (NL-RG-NAV-10, NL-D-229, NL-D-400, NL-D-402) : temps écoulé depuis le départ, distance, météo. Dépend de : TODO-5.5 ; météo de terre selon [D-52](../07-decisions.md#d-52) ; [!] débloquée : température et pluie relevées par le serveur ([D-64](../07-decisions.md#d-64)).
 - [?] **[TODO-5.22](item/TODO-5.22.md)**: Le petit personnage (« mignion ») qui bouge sur l'écran, comme dans NautiLink, à la même taille (4 × 6 mm), avec la case « Mignon » ([RG-APP-10](../02-regles-metier.md#rg-app-10)). Dépend de : aucune.
 - [?] **[TODO-5.23](item/TODO-5.23.md)**: Photos prises dans l'application enregistrées dans la galerie ([RG-APP-11](../02-regles-metier.md#rg-app-11)). Dépend de : aucune.
+- [?] **[TODO-5.24](item/TODO-5.24.md)**: « Instruments » : carte et vitesse ([RG-SOR-17](../02-regles-metier.md#rg-sor-17)). Dépend de : aucune.
 
 
 ## 6. Web

@@ -18,9 +18,12 @@ import '../reel/medias.dart';
 import '../reel/sms.dart';
 import '../reel/sms_navigation.dart';
 import '../reel/telephone.dart';
+import '../reel/vitesse_marche.dart';
 import '../theme.dart';
 import 'partir_a_plusieurs.dart';
 import 'carte_cap.dart';
+import 'instrument_vitesse.dart';
+import 'instruments.dart';
 import 'pied.dart';
 import 'recapitulatif_reel.dart';
 import 'compte_par_defaut.dart';
@@ -1295,21 +1298,17 @@ class _NavigationReelScreenState extends State<_NavigationReel> {
                     ),
             ),
           ),
-          // D-45 : plus de bouton « Vitesse & cap » sur la sortie en cours ;
-          // D-48 : « Carte » plein écran à côté d'« Envoyer position »
-          // (RG-SOR-15).
+          // RG-SOR-17 : « Instruments » à côté d'« Envoyer position ».
           const SizedBox(width: 8),
           Expanded(
             child: BoutonCompact(
-              key: const Key('carte-ouvrir'),
-              icon: Icons.map,
-              label: l.mapButton,
+              key: const Key('instruments-ouvrir'),
+              icon: Icons.speed,
+              label: l.instrumentsButton,
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute(
-                  builder: (_) => CarteCapScreen(
-                    positions: depot.positions,
-                    journal: () => depot.journalGps.pour(c.enCours?.id),
-                  ),
+                  builder: (_) =>
+                      InstrumentsScreen(instruments: instrumentsSortie(depot)),
                 ),
               ),
             ),
@@ -2808,4 +2807,35 @@ String dureeDelai(int minutes) {
   if (h == 0) return '$m min';
   if (m == 0) return '$h h';
   return '$h h $m';
+}
+
+/// Instruments de la sortie en cours, dans l'ordre (RG-SOR-17).
+List<Instrument> instrumentsSortie(DepotReel depot) {
+  final c = depot.conduite;
+  List<MesureVitesse> gps() => depot.journalGps.pour(c.enCours?.id);
+  return [
+    Instrument(
+      cle: 'carte',
+      nom: (l) => l.mapButton,
+      bordSeulement: true,
+      construire: (_, _) => CarteCapScreen(
+        positions: depot.positions,
+        journal: gps,
+        retour: false,
+        couverture: depot.modeleCouverture(),
+        unite: depot.uniteVitesse,
+      ),
+    ),
+    Instrument(
+      cle: 'vitesse-marche',
+      nom: (l) => l.walkSpeedTitle,
+      // Le doigt sert au graphe : glissement depuis le bord seulement.
+      bordSeulement: true,
+      construire: (_, _) => InstrumentVitesse(
+        positions: depot.positions,
+        points: () => pointsMarche(c.enCours?.journal ?? const [], gps()),
+        unite: depot.uniteVitesse,
+      ),
+    ),
+  ];
 }

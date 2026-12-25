@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart' show LatLng;
@@ -9,12 +10,14 @@ import '../depot/depot.dart';
 import '../l10n/app_localizations.dart';
 import '../reel/filtre_vitesse.dart';
 import '../reel/frequence_gps.dart';
+import '../reel/point_destination.dart';
 import '../reel/tuiles_prechargement.dart';
+import '../reel/unite_vitesse.dart';
 import '../theme.dart';
 import 'dashboard.dart' show SeaMap;
 import 'suivi_reel.dart' show MentionCarte, fondsEnCache;
 
-/// Carte plein écran du bouton « Carte » de la sortie en cours (RG-SOR-15,
+/// Instrument « Carte » de la sortie en cours (RG-SOR-15, RG-SOR-17,
 /// D-48 ; reprise de NL-RG-NAV-65, NL-D-421) : point bleu de la position
 /// actuelle, trait rouge vers la direction suivie (route lissée « Réactif »)
 /// qui sort de l'écran, carte sans recentrage automatique (« Recentrer », NL-D-442), trajet tracé
@@ -22,8 +25,24 @@ import 'suivi_reel.dart' show MentionCarte, fondsEnCache;
 /// pincement, double toucher et boutons + et −, « Retour » en bas à droite.
 /// Fond OpenStreetMap seul, sans balisage marin (RG-CAR-01).
 class CarteCapScreen extends StatefulWidget {
-  const CarteCapScreen({super.key, required this.positions, this.journal});
+  const CarteCapScreen({
+    super.key,
+    required this.positions,
+    this.journal,
+    this.retour = true,
+    this.couverture,
+    this.unite = UniteVitesse.kmh,
+  });
   final SourcePosition positions;
+
+  /// Faux dans « Instruments » : la flèche de la ligne du haut suffit.
+  final bool retour;
+
+  /// Adresse des dalles de couverture du réseau ; aucun bouton sans elle.
+  final String? couverture;
+
+  /// Unité de la distance au point de destination.
+  final UniteVitesse unite;
 
   /// Mesures du GPS de la sortie en cours : trajet déjà fait, tracé sur la
   /// carte (RG-SOR-15) ; vide sans sortie.
@@ -41,9 +60,26 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   double? _cap;
   bool _prete = false;
 
+  /// Couverture affichée ; masquée à l'ouverture.
+  bool _couverture = false;
+
+  void _actualiser() {
+    if (mounted) setState(() {});
+  }
+
+  /// Pose au centre de la carte, ou retire, le point de destination.
+  void _drapeau() {
+    if (pointDestination.value != null) {
+      pointDestination.value = null;
+    } else if (_prete) {
+      pointDestination.value = _carte.camera.center;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    pointDestination.addListener(_actualiser);
     ecransGpsRapides.value++; // RG-SOR-15, D-76
     _abonnement = widget.positions.mesuresVitesse().listen((m) {
       _filtre.ajouter(m);
@@ -59,6 +95,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
 
   @override
   void dispose() {
+    pointDestination.removeListener(_actualiser);
     unawaited(_abonnement?.cancel());
     ecransGpsRapides.value--;
     super.dispose();
@@ -87,6 +124,8 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final p = _point;
+    final destination = pointDestination.value;
+    final virgule = Localizations.localeOf(context).languageCode != 'en';
     return Scaffold(
       backgroundColor: const Color(0xFFDCEFF8),
       body: Stack(
@@ -110,6 +149,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                 maxZoom: 18,
                 backgroundColor: const Color(0xFFDCEFF8),
                 onMapReady: () => _prete = true,
+                onLongPress: (_, ou) => pointDestination.value = ou,
                 interactionOptions: const InteractionOptions(
                   flags: InteractiveFlag.all & ~InteractiveFlag.rotate,
                 ),
@@ -122,6 +162,12 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                     userAgentPackageName: 'org.moulard.roadlink',
                   ),
                 ],
+                if (_couverture && widget.couverture != null)
+                  TileLayer(
+                    key: const Key('carte-couverture-calque'),
+                    urlTemplate: widget.couverture,
+                    userAgentPackageName: 'org.moulard.roadlink',
+                  ),
                 if (_trajet() case final t when t.length > 1)
                   PolylineLayer(
                     polylines: [
@@ -133,6 +179,17 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                     ],
                   ),
                 _TraitCap(point: p, cap: _cap),
+                if (destination != null)
+                  PolylineLayer(
+                    key: const Key('carte-destination-trait'),
+                    polylines: [
+                      Polyline(
+                        points: [p, destination],
+                        strokeWidth: 5,
+                        color: _bleu,
+                      ),
+                    ],
+                  ),
                 MarkerLayer(
                   markers: [
                     Marker(
@@ -148,6 +205,35 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                         ),
                       ),
                     ),
+                    if (destination != null) ...[
+                      Marker(
+                        point: destination,
+                        width: 48,
+                        height: 48,
+                        child: const _Drapeau(),
+                      ),
+                      Marker(
+                        point: LatLng(
+                          (p.latitude + destination.latitude) / 2,
+                          (p.longitude + destination.longitude) / 2,
+                        ),
+                        width: 140,
+                        height: 30,
+                        child: IgnorePointer(
+                          child: Center(
+                            child: _Etiquette(() {
+                              final c = capEtDistance(p, destination);
+                              return etiquetteCapDistance(
+                                c.cap,
+                                c.milles,
+                                widget.unite,
+                                virgule: virgule,
+                              );
+                            }()),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
                 const MentionCarte(),
@@ -163,6 +249,33 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     if (p != null) ...[
+                      if (widget.couverture != null) ...[
+                        FloatingActionButton.small(
+                          key: const Key('carte-couverture'),
+                          heroTag: 'carte-couverture',
+                          tooltip: l.mapCoverage,
+                          onPressed: () =>
+                              setState(() => _couverture = !_couverture),
+                          child: Icon(
+                            _couverture
+                                ? Icons.signal_cellular_alt
+                                : Icons.signal_cellular_off,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      FloatingActionButton.small(
+                        key: const Key('carte-drapeau'),
+                        heroTag: 'carte-drapeau',
+                        tooltip: destination == null
+                            ? l.mapPointAdd
+                            : l.mapPointRemove,
+                        onPressed: _drapeau,
+                        child: Icon(
+                          destination == null ? Icons.flag : Icons.close,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
                       // NL-D-442 : recentrer à la demande sur la position.
                       FloatingActionButton.small(
                         key: const Key('carte-recentrer'),
@@ -187,14 +300,15 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                       ),
                       const SizedBox(height: 16),
                     ],
-                    FilledButton(
-                      key: const Key('carte-retour'),
-                      style: FilledButton.styleFrom(
-                        backgroundColor: NlColors.accent,
+                    if (widget.retour)
+                      FilledButton(
+                        key: const Key('carte-retour'),
+                        style: FilledButton.styleFrom(
+                          backgroundColor: NlColors.accent,
+                        ),
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: Text(l.back),
                       ),
-                      onPressed: () => Navigator.of(context).pop(),
-                      child: Text(l.back),
-                    ),
                   ],
                 ),
               ),
@@ -251,4 +365,75 @@ class _Trait extends CustomPainter {
 
   @override
   bool shouldRepaint(_Trait old) => old.depart != depart || old.cap != cap;
+}
+
+/// Bleu du trait, du drapeau et de l'étiquette.
+const _bleu = Color(0xFF1565C0);
+
+/// Drapeau du point : glissé, il déplace le point.
+class _Drapeau extends StatelessWidget {
+  const _Drapeau();
+
+  @override
+  Widget build(BuildContext context) {
+    final camera = MapCamera.of(context);
+    // Le doigt posé sur le drapeau n'est pas pour la carte (sinon elle
+    // glisserait à sa place) : geste pris aussitôt, mouvements suivis.
+    return RawGestureDetector(
+      behavior: HitTestBehavior.opaque,
+      gestures: {
+        EagerGestureRecognizer:
+            GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+              EagerGestureRecognizer.new,
+              (_) {},
+            ),
+      },
+      child: Listener(
+        key: const Key('carte-destination'),
+        behavior: HitTestBehavior.opaque,
+        onPointerMove: (e) {
+          final p = pointDestination.value;
+          if (p == null) return;
+          pointDestination.value = camera.screenOffsetToLatLng(
+            camera.latLngToScreenOffset(p) + e.delta,
+          );
+        },
+        child: const Stack(
+          alignment: Alignment.center,
+          children: [
+            Positioned(
+              left: 18,
+              top: 0,
+              child: Icon(Icons.flag, color: _bleu, size: 26),
+            ),
+            Icon(Icons.circle, color: _bleu, size: 14),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Etiquette extends StatelessWidget {
+  const _Etiquette(this.texte);
+  final String texte;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+    decoration: BoxDecoration(
+      color: _bleu,
+      borderRadius: BorderRadius.circular(13),
+    ),
+    child: Text(
+      texte,
+      key: const Key('carte-destination-etiquette'),
+      maxLines: 1,
+      style: const TextStyle(
+        color: Colors.white,
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
 }

@@ -87,8 +87,8 @@ const ecrans = [
   ${bande('Carte')}<div class="plein">${carte(774)}
   <div class="col"><div class="rond couv">📶</div><div class="rond">⚑</div><div class="rond large">Recentrer</div><div class="rond">+</div><div class="rond">−</div></div>
   <div class="mention">© les contributeurs d’OpenStreetMap</div></div>`],
-['3. Instrument « Vitesse de marche »', `
-  ${bande('Vitesse de marche')}<div class="corps vit">${cadran()}
+['3. Instrument « Vitesse »', `
+  ${bande('Vitesse')}<div class="corps vit">${cadran()}
   <div class="ligne vals">${valeur(C.jaune,'Instantanée',fr(INST),'maintenant')}${valeur(C.versant,'Moyenne',fr(MOY),'avec les pauses')}${valeur(C.foret,'Sans les pauses',fr(MOUV),'en mouvement')}</div>
   <div class="boite"><div class="titre"><b>Historique</b><span>depuis le départ</span></div>${graphe()}</div>
   <p class="pied">6,4 km en 2 h 02, dont 29 min de pause</p></div>`],
