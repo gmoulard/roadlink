@@ -50,6 +50,7 @@
   "homeSubscriberVersion": "Subscriber version",
   "startVoyage": "Go",
   "resumeVoyage": "Resume last outing",
+  "relaunchVoyage": "Resume",
   "logNav": "Outing list",
   "homeDistressHint": "In danger, first call 112.",
   "understood": "I understand",

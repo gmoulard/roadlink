@@ -18,4 +18,8 @@ Relevé le 2026-12-24 : demande notée dans `origin/claude/magical-gates-psukif`
 
 ## Compte rendu
 
-Rien de fait.
+Fait le 2026-12-26, application 0.8.0 : bouton « Reprendre » dans le détail ([RG-SOR-18](../../02-regles-metier.md#rg-sor-18), [D-88](../../07-decisions.md#d-88)), deux essais ; `flutter analyze` et `flutter test` passés.
+
+## Validation humaine attendue
+
+Sur un vrai téléphone : ouvrir la dernière sortie terminée d'un type, toucher « Reprendre », constater le type et les amis préremplis, démarrer ; une nouvelle sortie commence et l'ancienne n'a pas changé. Confirmer le choix « dernière sortie de chaque type ».

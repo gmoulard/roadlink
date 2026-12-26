@@ -10,7 +10,7 @@ import '../reel/medias.dart';
 import '../reel/suivi.dart';
 import '../theme.dart';
 import 'connexion.dart' show messageErreur;
-import 'navigation_reel.dart' show EnregistrementVocal;
+import 'navigation_reel.dart' show EnregistrementVocal, openStartReel;
 import 'pied.dart';
 import 'suivi_reel.dart' show CarteSuivi, EvenementSuiviTile;
 
@@ -108,6 +108,39 @@ class _DetailNavigationScreenState extends State<DetailNavigationScreen> {
     );
   }
 
+  /// Vrai pour la dernière sortie terminée de son type (RG-SOR-18).
+  bool _derniere(DetailNavigation d) {
+    final r = d.resume;
+    if (d.brut['role'] != 'navigateur' || d.brut['etat'] != 'terminee') {
+      return false;
+    }
+    return !DepotScope.of(context).navigations.any(
+      (n) =>
+          !n.commeAmi &&
+          !n.enCours &&
+          n.id != r.id &&
+          n.bateauId == r.bateauId &&
+          n.debut.isAfter(r.debut),
+    );
+  }
+
+  /// Écran de départ prérempli avec les réglages de cette sortie
+  /// (RG-SOR-18) ; connexion nécessaire.
+  Future<void> _relancer(Map<String, Object?> detail) async {
+    final depot = DepotScope.of(context) as DepotReel;
+    final l = AppLocalizations.of(context);
+    final messages = ScaffoldMessenger.of(context);
+    if (depot.horsConnexion) {
+      messages.showSnackBar(SnackBar(content: Text(l.pageOffline)));
+      return;
+    }
+    try {
+      await openStartReel(context, reprise: detail);
+    } catch (e) {
+      messages.showSnackBar(SnackBar(content: Text(messageErreur(l, e))));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -154,6 +187,22 @@ class _DetailNavigationScreenState extends State<DetailNavigationScreen> {
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+                // « Reprendre » (RG-SOR-18) : dernière sortie terminée du type ;
+                // grisé quand ce téléphone en mène déjà une (NL-RG-NAV-39).
+                if (_derniere(d)) ...[
+                  FilledButton(
+                    key: const Key('detail-relancer'),
+                    onPressed:
+                        (DepotScope.of(
+                              context,
+                            ) as DepotReel).conduite.enCours !=
+                            null
+                        ? null
+                        : () => _relancer(d.brut),
+                    child: Text(l.relaunchVoyage),
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 if (r.numero != null) InfoGras(l.detailNumber, '${r.numero}'),
                 InfoGras(l.boat, r.bateauNom),
                 InfoGras(l.infoDeparture, fmtDate(l, r.debut.toLocal())),

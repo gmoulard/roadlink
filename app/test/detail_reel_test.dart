@@ -83,6 +83,45 @@ void main() {
     expect(serveur.appels.where((a) => a.contains('/evenements')), isEmpty);
   });
 
+  testWidgets('pas de « Reprendre » quand une sortie plus récente du même '
+      'type existe (RG-SOR-18)', (tester) async {
+    serveur.navigationEnCours = false;
+    await ouvrirListe(tester);
+    await tapText(tester, 'Alizé — Belle-Île');
+    expect(find.byKey(const Key('detail')), findsOneWidget);
+    expect(find.byKey(const Key('detail-relancer')), findsNothing);
+  });
+
+  testWidgets('« Reprendre » : départ prérempli avec le type et les amis '
+      'de la sortie, qui n\'est pas modifiée (RG-SOR-18)', (tester) async {
+    serveur.navigationEnCours = false;
+    serveur.n0['casesAmis'] = [
+      {'contactId': 'c1', 'email': false, 'sms': false},
+    ];
+    // Seule sortie de son type : la dernière.
+    serveur.n0['bateau'] = {'id': 'b2', 'nom': 'Petit Pingouin'};
+    await ouvrirListe(tester);
+    await toucher(tester, const Key('log-navigateur|Petit Pingouin'));
+    await tapText(tester, 'Alizé — Belle-Île');
+    await toucher(tester, const Key('detail-relancer'));
+    expect(
+      tester
+          .widget<ChoiceChip>(
+            find.byKey(const Key('start-type-Petit Pingouin')),
+          )
+          .selected,
+      isTrue,
+    );
+    final cases = tester.widgetList<Checkbox>(
+      find.byWidgetPredicate(
+        (w) => w is Checkbox && '${w.key}'.contains('-c1'),
+      ),
+    );
+    expect(cases, isNotEmpty);
+    expect(cases.every((c) => c.value == false), isTrue);
+    expect(serveur.modificationsN0, isEmpty);
+  });
+
   testWidgets(
     'navigation terminée : détail en lecture seule, informations en gras, « Modification »',
     (tester) async {

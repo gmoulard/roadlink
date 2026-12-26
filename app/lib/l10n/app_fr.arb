@@ -52,6 +52,7 @@
   "homeSubscriberVersion": "Version abonné",
   "startVoyage": "Partir",
   "resumeVoyage": "Reprendre la dernière sortie",
+  "relaunchVoyage": "Reprendre",
   "logNav": "Liste des sorties",
   "@logNav": {"description": "Bouton de l'accueil et titre de l'écran des sorties enregistrées (RG-APP-09, D-47)."},
   "homeDistressHint": "En cas de danger, appelez d'abord le 112.",

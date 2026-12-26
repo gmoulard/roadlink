@@ -194,13 +194,21 @@ String cleType(String s) {
 /// (RG-TYP-01 à RG-TYP-04, D-44). Les types du compte sont les « bateaux »
 /// `fil_de_route` de l'API commune, du dernier utilisé au plus ancien ; un
 /// type est créé au départ s'il n'existe pas encore.
-Future<void> openStartReel(BuildContext context) async {
+///
+/// [reprise] : détail de la sortie reprise par « Reprendre » (RG-SOR-18),
+/// qui préremplit le type et les amis alertés.
+Future<void> openStartReel(
+  BuildContext context, {
+  Map<String, Object?>? reprise,
+}) async {
   final depot = _depot(context);
   final bateaux = depot.bateaux.toList();
   if (!context.mounted) return;
-  await Navigator.of(
-    context,
-  ).push(MaterialPageRoute(builder: (_) => StartReelScreen(bateaux: bateaux)));
+  await Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => StartReelScreen(bateaux: bateaux, reprise: reprise),
+    ),
+  );
 }
 
 /// Écran de démarrage (cahier des charges §5.3) de la vraie application.
@@ -211,8 +219,11 @@ Color _fondAlerte(BuildContext context) =>
     : const Color(0xFFFBE9E9);
 
 class StartReelScreen extends StatefulWidget {
-  const StartReelScreen({super.key, required this.bateaux});
+  const StartReelScreen({super.key, required this.bateaux, this.reprise});
   final List<BateauNl> bateaux;
+
+  /// Sortie reprise (RG-SOR-18), lue du serveur.
+  final Map<String, Object?>? reprise;
 
   @override
   State<StartReelScreen> createState() => _StartReelScreenState();
@@ -237,8 +248,27 @@ class _StartReelScreenState extends State<StartReelScreen> {
       });
 
   /// Type choisi : celui de la dernière sortie, « Balade » à la première
-  /// (RG-TYP-04).
-  late String type = types.first;
+  /// (RG-TYP-04) ; celui de la sortie reprise (RG-SOR-18) s'il est encore
+  /// proposé.
+  late String type = _typeRepris() ?? types.first;
+
+  String? _typeRepris() {
+    final fiche = widget.reprise?['fiche'] ?? widget.reprise?['bateau'];
+    if (fiche is! Map || fiche['nom'] is! String) return null;
+    final cle = cleType(fiche['nom'] as String);
+    return types.where((t) => cleType(t) == cle).firstOrNull;
+  }
+
+  /// Amis décochés « E-mail » et « SMS » dans la sortie reprise ; un ami
+  /// absent de ses cases reste coché (NL-RG-NAV-25, RG-SOR-18).
+  late final Set<String> _sansEmail = _decoches('email');
+  late final Set<String> _sansSms = _decoches('sms');
+
+  Set<String> _decoches(String canal) => {
+    for (final c in (widget.reprise?['casesAmis'] as List?) ?? const [])
+      if (c is Map && c['contactId'] is String && c[canal] == false)
+        c['contactId'] as String,
+  };
 
   /// « Autre » : champ de 20 caractères au plus (RG-TYP-02).
   bool autreOuvert = false;
@@ -578,11 +608,11 @@ class _StartReelScreenState extends State<StartReelScreen> {
     final smsCircuit = depot.canalSms.disponible;
     alertees ??= {
       for (final c in alertables)
-        if (_emailPossible(c)) c.id,
+        if (_emailPossible(c) && !_sansEmail.contains(c.id)) c.id,
     };
     alerteesSms ??= {
       for (final c in alertables)
-        if (_smsPossible(c)) c.id,
+        if (_smsPossible(c) && !_sansSms.contains(c.id)) c.id,
     };
     // NL-TODO-5.14, NL-D-298 : amis dans un tableau sans bordure, colonnes nom,
     // « E-mail » et « SMS » (NL-RG-IOS-02).
