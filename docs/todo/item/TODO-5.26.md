@@ -6,7 +6,7 @@
 
 ## Objectif
 
-Depuis la liste des sorties, reprendre une sortie et la redémarrer sans la recréer (demande de l'utilisateur du 2026-12-22). Même demande que dans NautiLink, où elle est tranchée par NL-D-22dec26-07:05-412 (règle NL-RG-NAV-77 : nouvelle sortie avec les mêmes réglages).
+Depuis la liste des sorties, reprendre une sortie et la redémarrer sans la recréer (demande de l'utilisateur du 2026-12-22). Même demande que dans NautiLink, où elle est tranchée par NL-D-22dec26-07:05-412 (règle NL-RG-NAV-81, précisée par NL-D-22dec26-16:58-605 : nouvelle sortie avec les mêmes réglages).
 
 ## Critères d'acceptation
 
