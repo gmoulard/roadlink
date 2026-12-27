@@ -637,5 +637,7 @@
   "walkHistory": "History",
   "walkPause": "stop",
   "walkPausesTotal": "Stops: {minutes} min",
-  "walkHistoryHelp": "Pinch to zoom, drag to move, double-tap to see it all"
+  "walkHistoryHelp": "Pinch to zoom, drag to move, double-tap to see it all",
+  "walkDiagnostic": "Uncertainty: position ± {position} m, speed ± {vitesse} m/s · Source: {source}",
+  "walkSourcePositions": "positions"
 }

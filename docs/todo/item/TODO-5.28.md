@@ -3,13 +3,13 @@
 - **Section du TODO** : 5. Application mobile
 - **Lot** : LOT-22
 - **Dépend de** : aucune
-- **Bloqué par** : décision de l'utilisateur ([Q-97](../../06-questions-ouvertes.md#q-97))
+- **Bloqué par** : rien (tranché, [D-89](../../07-decisions.md#d-89))
 
 ## Objectif
 
-NautiLink corrige un défaut : en navigation, le filtre de vitesse rejette les mesures du GPS sur plusieurs Android. Roadlink a le même filtre. La correction n'est demandée que pour NautiLink : rien n'est à coder ici avant la réponse à Q-97.
+NautiLink corrige un défaut : en navigation, le filtre de vitesse rejette les mesures du GPS sur plusieurs Android. Roadlink a le même filtre. La correction, d'abord demandée pour NautiLink seul, l'est aussi pour Roadlink depuis le 2026-12-27.
 
-## Constats (lecture du code, 2026-12-27, aucun essai sur téléphone)
+## Constats avant correction (lecture du code, 2026-12-27, aucun essai sur téléphone)
 
 - `app/lib/reel/filtre_vitesse.dart` : une mesure dont l'incertitude de vitesse dépasse 0,5 m/s (`precisionMaxVitesse`) est écartée en entier, et le calcul de secours par les positions n'est pas fait. Cause probable du défaut, non confirmée.
 - Ce filtre sert à l'aiguille instantanée de « Vitesse » (`instrument_vitesse.dart`, [RG-VIT-09](../../02-regles-metier.md#rg-vit-09)) et au trait de direction de « Carte » (`carte_cap.dart`, [RG-SOR-15](../../02-regles-metier.md#rg-sor-15)). Sans mesure retenue depuis 15 s : aiguille à zéro, pas de trait.
@@ -18,8 +18,23 @@ NautiLink corrige un défaut : en navigation, le filtre de vitesse rejette les m
 
 ## Critères d'acceptation
 
-À écrire selon la réponse à Q-97. Au minimum : sur un téléphone Android touché, en mouvement, « Vitesse » affiche une vitesse instantanée et « Carte » le trait de direction ; `flutter analyze` et `flutter test` sans erreur.
+- [x] Vitesse et direction tirées des positions dans les cas de [RG-VIT-09](../../02-regles-metier.md#rg-vit-09) (essais automatiques).
+- [x] Ligne « Incertitude … · Source » sous l'historique de « Vitesse ».
+- [ ] Sur un téléphone Android touché, en mouvement, « Vitesse » affiche une vitesse instantanée et « Carte » le trait de direction.
+- [x] `flutter analyze` et `flutter test` sans erreur.
+
+## Seuils de NautiLink à 4 km/h (1,1 m/s)
+
+- 15 m : parcourus en 14 s avec des positions à 7 m près ou mieux ; à 10 m près il en faut 20 (18 s), à 15 m près 30 (27 s) ; au-delà d'environ 16 m, les positions ne disent rien. La vitesse n'apparaît donc qu'après ce délai quand le GPS est peu fiable, et aussi à chaque réouverture de « Vitesse ».
+- « Aucun déplacement en 30 s » : moins de 15 m, soit moins de 1,8 km/h : une marche très lente (montée raide) est montrée à zéro quand le GPS est peu fiable.
+- Écart de 1 m/s : presque sans effet à pied ([Q-98](../../06-questions-ouvertes.md#q-98)).
 
 ## Compte rendu
 
-Rien de fait dans le code.
+2026-12-27, application 0.9.0 : filtre, ligne de diagnostic et écoute continue repris de NautiLink (`filtre_vitesse.dart`, `flux_gps.dart`, `gps.dart`, `instrument_vitesse.dart`). Essais automatiques passés ; `gps.dart` (le GPS réel) n'est couvert par aucun. Rien essayé sur téléphone ; cause du défaut non prouvée. `vitesse_marche.dart` inchangé. Pas de passage par l'agent `testAndDoc`.
+
+## Validation humaine attendue
+
+- Sur un Android touché, en marchant et à vélo : « Vitesse » donne une vitesse instantanée, « Carte » le trait de direction ; relever la ligne sous l'historique.
+- Pendant une sortie, « Instruments » ouvert, verrouiller le téléphone (Android et iPhone) 20 minutes : les points de 5 minutes continuent (le flux du GPS est rouvert à ce moment-là), la notification Android reste ; déverrouiller : mesures de nouveau chaque seconde.
+- Terminer la sortie, puis en démarrer une autre : les positions repartent.

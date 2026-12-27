@@ -711,5 +711,8 @@
   "walkPause": "pause",
   "walkPausesTotal": "Pauses : {minutes} min",
   "@walkPausesTotal": {"placeholders": {"minutes": {"type": "int"}}},
-  "walkHistoryHelp": "Pincez pour zoomer, glissez pour avancer, touchez deux fois pour tout voir"
+  "walkHistoryHelp": "Pincez pour zoomer, glissez pour avancer, touchez deux fois pour tout voir",
+  "walkDiagnostic": "Incertitude : position ± {position} m, vitesse ± {vitesse} m/s · Source : {source}",
+  "@walkDiagnostic": {"placeholders": {"position": {"type": "String"}, "vitesse": {"type": "String"}, "source": {"type": "String"}}},
+  "walkSourcePositions": "positions"
 }

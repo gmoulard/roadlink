@@ -637,5 +637,7 @@
   "walkHistory": "Historial",
   "walkPause": "pausa",
   "walkPausesTotal": "Pausas: {minutes} min",
-  "walkHistoryHelp": "Pellizque para ampliar, deslice para avanzar, toque dos veces para ver todo"
+  "walkHistoryHelp": "Pellizque para ampliar, deslice para avanzar, toque dos veces para ver todo",
+  "walkDiagnostic": "Incertidumbre: posición ± {position} m, velocidad ± {vitesse} m/s · Fuente: {source}",
+  "walkSourcePositions": "posiciones"
 }

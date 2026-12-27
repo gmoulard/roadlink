@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 /// Fréquence des mesures du GPS dans l'application (RG-SOR-15, D-76 ; NL-RG-NAV-70, NL-D-447) :
-/// toutes les [pasGpsRapide] tant qu'un écran « Vitesse & cap »
-/// ou « Carte » est ouvert, toutes les
+/// toutes les [pasGpsRapide], en écoute continue (D-89), tant que
+/// « Instruments » est à l'écran, toutes les
 /// [pasGpsLent] sinon. Sans effet sur la fréquence d'envoi des positions
 /// de la navigation au serveur, qui suit son propre flux.
 const pasGpsRapide = Duration(seconds: 1);

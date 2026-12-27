@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:roadlink/depot/depot.dart' show MesureVitesse;
 import 'package:roadlink/main.dart';
 import 'package:roadlink/reel/base_locale.dart';
 import 'package:roadlink/reel/stockage_session.dart';
@@ -102,6 +103,23 @@ void main() {
     expect(find.text('Vitesse'), findsOneWidget);
     expect(find.byKey(const Key('marche-cadran')), findsOneWidget);
     expect(find.byKey(const Key('marche-historique')), findsOneWidget);
+    // Ligne de diagnostic sous l'historique (RG-VIT-09) : une mesure écartée
+    // y figure quand même.
+    String diagnostic() =>
+        tester.widget<Text>(find.byKey(const Key('marche-diagnostic'))).data!;
+    expect(diagnostic(), contains('Source : –'));
+    gps.vitesses.add(
+      MesureVitesse(
+        heure: DateTime.now(),
+        metresParSeconde: 1.2,
+        degres: 90,
+        precisionMetres: 8,
+        precisionVitesse: 0.9,
+      ),
+    );
+    await attendre(tester);
+    expect(diagnostic(), contains('position ± 8 m, vitesse ± 0,9 m/s'));
+    expect(diagnostic(), contains('Source : –'));
     // Pincer et toucher deux fois ne changent pas d'instrument.
     final g = find.byKey(const Key('marche-historique'));
     await tester.drag(g, const Offset(80, 0));

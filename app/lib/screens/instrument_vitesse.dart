@@ -52,6 +52,9 @@ class _InstrumentVitesseState extends State<InstrumentVitesse> {
   StreamSubscription<MesureVitesse>? _abonnement;
   Timer? _rythme;
 
+  /// Dernière mesure reçue, retenue ou non : incertitudes affichées.
+  MesureVitesse? _recue;
+
   /// Partie de la sortie affichée par le graphe, de 0 (départ) à 1
   /// (maintenant) : toute la sortie tant que le doigt n'a rien réglé.
   double _de = 0, _a = 1;
@@ -90,6 +93,7 @@ class _InstrumentVitesseState extends State<InstrumentVitesse> {
   void initState() {
     super.initState();
     _abonnement = widget.positions.mesuresVitesse().listen((m) {
+      _recue = m;
       _filtre.ajouter(m);
       if (mounted) setState(() {});
     });
@@ -128,6 +132,28 @@ class _InstrumentVitesseState extends State<InstrumentVitesse> {
       final t = v.toStringAsFixed(1);
       return virgule ? t.replaceAll('.', ',') : t;
     }
+
+    // Diagnostic (RG-VIT-09) : la dernière mesure reçue, même écartée, et la
+    // source de la vitesse instantanée affichée.
+    var recue = _recue;
+    if (recue != null &&
+        widget.horloge().difference(recue.heure) >
+            FiltreVitesseRoute.delaiPeremption) {
+      recue = null;
+    }
+    String incertitude(double? x, int decimales) {
+      if (x == null) return '–';
+      final t = x.toStringAsFixed(decimales);
+      return virgule ? t.replaceAll('.', ',') : t;
+    }
+
+    final source = noeuds == null
+        ? '–'
+        : switch (_filtre.source) {
+            SourceVitesse.gps => 'GPS',
+            SourceVitesse.positions => l.walkSourcePositions,
+            null => '–',
+          };
 
     final unite = widget.unite.nom(l.knotsUnit);
     Widget valeur(
@@ -248,6 +274,18 @@ class _InstrumentVitesseState extends State<InstrumentVitesse> {
                 ),
               ),
             ),
+          ),
+        ),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            l.walkDiagnostic(
+              incertitude(recue?.precisionMetres, 0),
+              incertitude(recue?.precisionVitesse, 1),
+              source,
+            ),
+            key: const Key('marche-diagnostic'),
+            style: TextStyle(color: c.encre, fontSize: 12),
           ),
         ),
         Text(

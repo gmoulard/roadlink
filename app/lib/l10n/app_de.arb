@@ -637,5 +637,7 @@
   "walkHistory": "Verlauf",
   "walkPause": "Pause",
   "walkPausesTotal": "Pausen: {minutes} min",
-  "walkHistoryHelp": "Zum Zoomen zwei Finger, zum Verschieben wischen, doppelt tippen für alles"
+  "walkHistoryHelp": "Zum Zoomen zwei Finger, zum Verschieben wischen, doppelt tippen für alles",
+  "walkDiagnostic": "Unsicherheit: Position ± {position} m, Geschwindigkeit ± {vitesse} m/s · Quelle: {source}",
+  "walkSourcePositions": "Positionen"
 }

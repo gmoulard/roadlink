@@ -29,6 +29,7 @@ La plus récente en haut.
 
 | Date | Application | Site | Serveur commun nécessaire | Contenu |
 |------|-------------|------|---------------------------|---------|
+| 2026-12-27 | 0.9.0 | 0.4.2 | 0.3.0 | Vitesse et direction tirées des positions quand le GPS est peu fiable, incertitudes et source sous l'historique de « Vitesse », GPS en écoute continue sur « Instruments » ([D-89](07-decisions.md#d-89), TODO-5.28) |
 | 2026-12-26 | 0.8.0 | 0.4.2 | 0.3.0 | « Reprendre » une sortie terminée (RG-SOR-18, TODO-5.26) |
 | 2026-12-25 | 0.7.1 | 0.4.2 | 0.3.0 | Site, conditions, avertissement et fiches des stores sans « Tout va bien » ([D-87](07-decisions.md#d-87), TODO-6.7) |
 | 2026-12-25 | 0.7.1 | 0.4.1 | 0.3.0 | Correctifs : plus de point par seconde quand l'application n'est plus à l'écran ; la sortie suivante n'attend plus la fin de l'écoute du GPS |
