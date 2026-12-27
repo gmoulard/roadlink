@@ -55,7 +55,7 @@ class FiltreVitesseRoute {
   static const fenetreMax = Duration(seconds: 30);
   static const deplacementMin = 15.0; // mètres
   static const precisionSupposee = 10.0; // position sans incertitude connue
-  static const contradictionEcart = 1.0; // m/s
+  static const contradictionEcart = 0.5; // m/s, à pied et à vélo (D-90)
   static const seuilAffichage = 0.5; // nœud
   static const seuilMasquage = 0.3; // nœud
   static const delaiPeremption = Duration(seconds: 15);

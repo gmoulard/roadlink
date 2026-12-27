@@ -47,9 +47,3 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : plus tard ([RG-APP-10](02-regles-metier.md#rg-app-10), [D-82](07-decisions.md#d-82)).
 - Question : Roadlink garde-t-il les 14 mignons marins de NautiLink, ou prend-il 10 mignons terrestres, à choisir sur la planche `docs/etudes/mignons.html` du dépôt NautiLink (NL-D-21dec26-09:24-38) ?
 - Proposition (non validée) : garder les mêmes tant que les 10 terrestres ne sont pas choisis.
-
-## <a id="q-98"></a>Q-98 — Vitesse fausse à pied : écart de 1 m/s, moyennes et maximum
-
-- Priorité : lancement ([RG-VIT-09](02-regles-metier.md#rg-vit-09), [RG-VIT-10](02-regles-metier.md#rg-vit-10), [D-89](07-decisions.md#d-89)).
-- Question : à 4 km/h (1,1 m/s), une vitesse du GPS fausse mais annoncée précise n'est remplacée par les positions que sous 0,4 km/h, car l'écart doit dépasser 1 m/s (seuil repris de NautiLink) : faut-il un écart plus petit pour Roadlink ? Les moyennes, le maximum, l'historique et les pauses gardent la vitesse du GPS (écartée au-delà de 1 m/s d'incertitude) : faut-il leur appliquer la même correction ?
-- Proposition (non validée) : attendre l'essai sur un téléphone touché, la ligne de diagnostic disant ce que rend le GPS.

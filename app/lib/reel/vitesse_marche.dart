@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../depot/depot.dart';
 import 'conduite.dart';
+import 'filtre_vitesse.dart';
 
 /// Écart minimal entre deux points de « Vitesse » (RG-VIT-10) : un point par
 /// seconde quand « Instruments » est ouvert ; sinon les points sont ceux du
@@ -18,17 +19,18 @@ const dureePause = Duration(minutes: 1);
 /// non la vitesse mesurée par le GPS.
 const ecartDense = Duration(seconds: 10);
 
-/// Mesure du GPS écartée au-delà de ces imprécisions (mètres, m/s).
+/// Position écartée au-delà de cette imprécision (mètres).
 const precisionMaxMarche = 50.0;
-const precisionMaxVitesseMarche = 1.0;
 
 /// [vitesse] : mesurée par le GPS, en m/s ; vide pour une position du
-/// logbook ou une mesure imprécise.
+/// logbook ou une vitesse peu fiable (incertitude au-delà de celle du filtre
+/// instantané, RG-VIT-09). [precision] : de la position, en mètres.
 typedef PointMarche = ({
   DateTime heure,
   double latitude,
   double longitude,
   double? vitesse,
+  double? precision,
 });
 
 /// Trajet entre deux points successifs, à la vitesse moyenne [mps].
@@ -57,6 +59,7 @@ List<PointMarche> pointsMarche(
           latitude: p.latitude,
           longitude: p.longitude,
           vitesse: null,
+          precision: p.precisionMetres,
         ),
     for (final m in gps)
       if ((m.precisionMetres ?? 0) <= precisionMaxMarche)
@@ -67,9 +70,11 @@ List<PointMarche> pointsMarche(
             longitude: lo,
             vitesse:
                 m.metresParSeconde >= 0 &&
-                    (m.precisionVitesse ?? 0) <= precisionMaxVitesseMarche
+                    (m.precisionVitesse ?? 0) <=
+                        FiltreVitesseRoute.precisionMaxVitesse
                 ? m.metresParSeconde
                 : null,
+            precision: m.precisionMetres,
           ),
   ]..sort((a, b) => a.heure.compareTo(b.heure));
   final gardes = <PointMarche>[];
@@ -88,21 +93,45 @@ class BilanMarche {
 
   final List<SegmentMarche> segments;
 
+  /// Distance de chaque intervalle, par tronçons (RG-VIT-10, D-90) : un
+  /// tronçon se ferme quand la position s'est assez éloignée de son début
+  /// (arrêt sinon, après [dureePause] à moins de 15 m, ce qui ne compte
+  /// aucune distance : le bruit des positions n'en fait pas). La vitesse du
+  /// GPS y est gardée, sauf où elle manque ou est peu fiable, et sur tout le
+  /// tronçon quand elle contredit le déplacement.
   static List<SegmentMarche> _segments(List<PointMarche> points) {
     final s = <SegmentMarche>[];
+    var debut = 0;
     for (var i = 1; i < points.length; i++) {
-      final a = points[i - 1], b = points[i];
-      final d = b.heure.difference(a.heure);
-      final v = b.vitesse ?? a.vitesse;
-      s.add(
-        SegmentMarche(
-          a.heure,
-          b.heure,
-          d <= ecartDense && v != null
-              ? v * d.inMilliseconds / 1000
-              : _metres(a, b),
-        ),
+      final a = points[debut], b = points[i];
+      final duree = b.heure.difference(a.heure);
+      if (duree < FiltreVitesseRoute.fenetreSecours) continue;
+      final distance = _metres(a, b);
+      final seuil = math.max(
+        FiltreVitesseRoute.deplacementMin,
+        (a.precision ?? FiltreVitesseRoute.precisionSupposee) +
+            (b.precision ?? FiltreVitesseRoute.precisionSupposee),
       );
+      final longue = duree >= dureePause;
+      if (longue && distance < FiltreVitesseRoute.deplacementMin) {
+        _troncon(s, points, debut, i, 0, confirme: false);
+      } else if (distance >= seuil && !_saut(points, debut, i, distance)) {
+        final confirme = _confirme(points, debut, i, distance);
+        // Saut possible du GPS : on attend la suite.
+        if (!confirme && !longue) continue;
+        _troncon(s, points, debut, i, distance, confirme: confirme);
+      } else {
+        continue;
+      }
+      debut = i;
+    }
+    // Fin de la sortie, pas encore tranchée par les positions : la vitesse
+    // du GPS ; sans elle, rien n'est compté avant [dureePause].
+    final dernier = points.length - 1;
+    if (dernier > debut) {
+      final longue =
+          points[dernier].heure.difference(points[debut].heure) >= dureePause;
+      _troncon(s, points, debut, dernier, longue ? 0 : null, confirme: false);
     }
     // Pause : suite de segments lents d'au moins [dureePause] ; un arrêt de
     // quelques secondes n'en est pas une.
@@ -120,6 +149,91 @@ class BilanMarche {
       i = j > i ? j : i + 1;
     }
     return s;
+  }
+
+  /// Saut isolé du GPS : la position juste avant, proche dans le temps, est
+  /// restée près du début du tronçon.
+  static bool _saut(
+    List<PointMarche> points,
+    int debut,
+    int fin,
+    double distance,
+  ) =>
+      points[fin].heure.difference(points[fin - 1].heure) <= ecartDense &&
+      _metres(points[debut], points[fin - 1]) < distance / 2;
+
+  /// Position du milieu du tronçon entre ses deux bouts, et non collée à
+  /// l'un d'eux (simple saut du GPS) ; vrai sans position intermédiaire.
+  static bool _confirme(
+    List<PointMarche> points,
+    int debut,
+    int fin,
+    double distance,
+  ) {
+    final a = points[debut], b = points[fin];
+    final milieu = a.heure.add(b.heure.difference(a.heure) ~/ 2);
+    PointMarche? c;
+    for (var i = debut + 1; i < fin; i++) {
+      if (c == null ||
+          points[i].heure.difference(milieu).abs() <
+              c.heure.difference(milieu).abs()) {
+        c = points[i];
+      }
+    }
+    return c == null ||
+        (_metres(a, c) >= distance / 4 && _metres(c, b) >= distance / 4);
+  }
+
+  /// Ajoute les intervalles de [debut] à [fin], les positions y montrant
+  /// [distance] mètres ; vide : positions muettes, les intervalles sans
+  /// vitesse du GPS sont laissés de côté.
+  static void _troncon(
+    List<SegmentMarche> s,
+    List<PointMarche> points,
+    int debut,
+    int fin,
+    double? distance, {
+    required bool confirme,
+  }) {
+    double? gps(int i) {
+      final a = points[i - 1], b = points[i];
+      return b.heure.difference(a.heure) <= ecartDense
+          ? b.vitesse ?? a.vitesse
+          : null;
+    }
+
+    var metresGps = 0.0;
+    var msGps = 0;
+    for (var i = debut + 1; i <= fin; i++) {
+      final v = gps(i);
+      if (v == null) continue;
+      final ms = points[i].heure.difference(points[i - 1].heure).inMilliseconds;
+      metresGps += v * ms / 1000;
+      msGps += ms;
+    }
+    final total = points[fin].heure.difference(points[debut].heure);
+    final positions = distance == null
+        ? null
+        : distance * 1000 / total.inMilliseconds;
+    final moyenneGps = msGps > 0 ? metresGps * 1000 / msGps : null;
+    final contredit =
+        confirme &&
+        positions != null &&
+        moyenneGps != null &&
+        moyenneGps < positions / 2 &&
+        positions - moyenneGps > FiltreVitesseRoute.contradictionEcart;
+    for (var i = debut + 1; i <= fin; i++) {
+      final a = points[i - 1], b = points[i];
+      final v = (contredit ? null : gps(i)) ?? positions;
+      if (v == null) continue;
+      s.add(
+        SegmentMarche(
+          a.heure,
+          b.heure,
+          v * b.heure.difference(a.heure).inMilliseconds / 1000,
+        ),
+      );
+    }
   }
 
   double get metres => segments.fold(0, (t, s) => t + s.metres);

@@ -226,10 +226,16 @@ void main() {
       expect(f.valeur.vitesseNoeuds, closeTo(2.16, 0.1));
     });
 
-    test('à 4 km/h, vitesse du GPS fausse mais non nulle et annoncée précise : '
-        'gardée (écart sous 1 m/s)', () {
-      final f = rejouer(1.11, 0.3, precisionVitesse: 0.2);
-      expect(f.source, SourceVitesse.gps);
+    test('à 4 km/h, vitesse du GPS fausse annoncée précise : remplacée '
+        'au-delà de 0,5 m/s d\'écart (D-90)', () {
+      expect(
+        rejouer(1.11, 0.3, precisionVitesse: 0.2).source,
+        SourceVitesse.positions,
+      );
+      expect(
+        rejouer(1.11, 0.7, precisionVitesse: 0.2).source,
+        SourceVitesse.gps,
+      );
     });
 
     test('saut isolé du GPS à l\'arrêt : pas de fausse vitesse', () {

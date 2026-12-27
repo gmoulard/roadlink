@@ -65,6 +65,75 @@ void main() {
     expect(arret(60).pauses, const Duration(seconds: 60));
   });
 
+  // Plein nord à [ms] m/s, une mesure par seconde, le GPS annonçant
+  // [vitesseGps] ; [bruit] : erreur de position, en mètres.
+  BilanMarche marche(
+    double ms,
+    double vitesseGps, {
+    double? incertitude = 0.2,
+    int secondes = 600,
+    double Function(int)? bruit,
+  }) => BilanMarche(
+    pointsMarche(const [], [
+      for (var s = 0; s <= secondes; s++)
+        MesureVitesse(
+          heure: depart.add(Duration(seconds: s)),
+          metresParSeconde: vitesseGps,
+          degres: -1,
+          latitude: 47 + (ms * s + (bruit?.call(s) ?? 0)) / 111195,
+          longitude: -2.9,
+          precisionMetres: 5,
+          precisionVitesse: incertitude,
+        ),
+    ]),
+  );
+
+  group('vitesse du GPS fausse ou peu fiable (RG-VIT-10, D-90)', () {
+    test('Redmi à vélo : 0,3 nœud annoncé à 5 nœuds', () {
+      final b = marche(2.57, 0.15);
+      expect(b.metres, closeTo(2.57 * 600, 40));
+      expect(b.moyenne, closeTo(2.57, 0.1));
+      expect(b.max, closeTo(2.57, 0.1));
+      expect(b.pauses, Duration.zero);
+    });
+
+    test('Redmi à pied, 4 km/h : ni pause ni distance perdue', () {
+      final b = marche(1.11, 0.1, bruit: (s) => s.isEven ? 2 : -2);
+      expect(b.metres, closeTo(666, 50));
+      expect(b.max, closeTo(1.11, 0.3));
+      expect(b.pauses, Duration.zero);
+    });
+
+    test('marche lente, 2 km/h, incertitude forte', () {
+      final b = marche(0.56, 0.05, incertitude: 2);
+      expect(b.metres, closeTo(336, 30));
+      expect(b.moyenneSansPauses, closeTo(0.56, 0.05));
+      expect(b.pauses, Duration.zero);
+    });
+
+    for (final incertitude in [2.0, 0.2]) {
+      test('arrêt, positions bruitées, incertitude $incertitude m/s', () {
+        // Bruit de ± 6 m et un saut de 25 m toutes les 47 s.
+        final b = marche(
+          0,
+          0,
+          incertitude: incertitude,
+          bruit: (s) => s % 47 == 46 ? 25 : 6.0 * ((s * 7) % 11 - 5) / 5,
+        );
+        expect(b.metres, 0);
+        expect(b.max, 0);
+        expect(b.moyenneSansPauses, isNull);
+        expect(b.pauses, b.duree);
+      });
+    }
+
+    test('GPS juste et fiable : sa vitesse est gardée', () {
+      final b = marche(1.2, 1.1, bruit: (s) => s.isEven ? 2 : -2);
+      expect(b.metres, closeTo(660, .001));
+      expect(b.max, closeTo(1.1, .001));
+    });
+  });
+
   test('sans point : ni moyenne ni maximum', () {
     final b = BilanMarche(const []);
     expect(b.moyenne, isNull);
