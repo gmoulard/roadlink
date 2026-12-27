@@ -61,6 +61,7 @@ Actions de la [feuille de route](TODO.md) faites, dont toutes les vérifications
 - [?] **[TODO-5.25](item/TODO-5.25.md)**: Plus de bouton « Tout va bien » sur la sortie en cours ([D-86](../07-decisions.md#d-86)). Dépend de : aucune.
 - [?] **[TODO-5.26](item/TODO-5.26.md)**: Reprendre une sortie terminée et la redémarrer ([RG-SOR-18](../02-regles-metier.md#rg-sor-18)). Dépend de : aucune.
 - [?] **[TODO-5.28](item/TODO-5.28.md)**: « Vitesse » et trait de direction de la « Carte » : mesures du GPS rejetées sur certains Android ([D-89](../07-decisions.md#d-89), [D-90](../07-decisions.md#d-90), application 0.9.1). Dépend de : aucune. Reste : essais sur téléphone.
+- [?] **[TODO-5.29](item/TODO-5.29.md)**: Cartes en mode nuit : tuiles rougies sur fond noir ([RG-VIT-08](../02-regles-metier.md#rg-vit-08), [D-91](../07-decisions.md#d-91)). Dépend de : aucune. Reste : constat de nuit sur téléphone.
 - [?] **[TODO-6.7](item/TODO-6.7.md)**: Textes publics sans « Tout va bien ». Dépend de : TODO-5.25.
 
 

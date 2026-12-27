@@ -15,6 +15,7 @@ import '../reel/tuiles_prechargement.dart';
 import '../reel/unite_vitesse.dart';
 import '../theme.dart';
 import 'dashboard.dart' show SeaMap;
+import 'mode_nuit.dart';
 import 'suivi_reel.dart' show MentionCarte, fondsEnCache;
 
 /// Instrument « Carte » de la sortie en cours (RG-SOR-15, RG-SOR-17,
@@ -80,6 +81,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   void initState() {
     super.initState();
     pointDestination.addListener(_actualiser);
+    modeNuit.addListener(_actualiser);
     ecransGpsRapides.value++; // RG-SOR-15, D-76
     _abonnement = widget.positions.mesuresVitesse().listen((m) {
       _filtre.ajouter(m);
@@ -96,6 +98,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
   @override
   void dispose() {
     pointDestination.removeListener(_actualiser);
+    modeNuit.removeListener(_actualiser);
     unawaited(_abonnement?.cancel());
     ecransGpsRapides.value--;
     super.dispose();
@@ -127,7 +130,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
     final destination = pointDestination.value;
     final virgule = Localizations.localeOf(context).languageCode != 'en';
     return Scaffold(
-      backgroundColor: const Color(0xFFDCEFF8),
+      backgroundColor: fondDeCarte(),
       body: Stack(
         children: [
           if (p == null)
@@ -135,7 +138,10 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
               child: Text(
                 l.mapWaitingPosition,
                 key: const Key('carte-attente'),
-                style: const TextStyle(color: Colors.black87, fontSize: 18),
+                style: TextStyle(
+                  color: modeNuit.value ? rougeNuit : Colors.black87,
+                  fontSize: 18,
+                ),
               ),
             )
           else
@@ -147,7 +153,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                 initialZoom: 13,
                 minZoom: 2,
                 maxZoom: 18,
-                backgroundColor: const Color(0xFFDCEFF8),
+                backgroundColor: fondDeCarte(),
                 onMapReady: () => _prete = true,
                 onLongPress: (_, ou) => pointDestination.value = ou,
                 interactionOptions: const InteractionOptions(
@@ -158,6 +164,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                 if (SeaMap.tilesEnabled) ...[
                   TileLayer(
                     urlTemplate: modeleFondCarte,
+                    tileBuilder: tuileNuit,
                     tileProvider: fondsEnCache(),
                     userAgentPackageName: 'org.moulard.roadlink',
                   ),
@@ -174,7 +181,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                       Polyline(
                         points: t,
                         strokeWidth: 3.5,
-                        color: NlColors.ink,
+                        color: modeNuit.value ? rougeNuit : NlColors.ink,
                       ),
                     ],
                   ),
@@ -236,7 +243,7 @@ class _CarteCapScreenState extends State<CarteCapScreen> {
                     ],
                   ],
                 ),
-                const MentionCarte(),
+                MentionCarte(nuit: modeNuit.value),
               ],
             ),
           SafeArea(
