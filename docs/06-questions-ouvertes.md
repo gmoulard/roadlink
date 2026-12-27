@@ -47,3 +47,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : plus tard ([RG-APP-10](02-regles-metier.md#rg-app-10), [D-82](07-decisions.md#d-82)).
 - Question : Roadlink garde-t-il les 14 mignons marins de NautiLink, ou prend-il 10 mignons terrestres, à choisir sur la planche `docs/etudes/mignons.html` du dépôt NautiLink (NL-D-21dec26-09:24-38) ?
 - Proposition (non validée) : garder les mêmes tant que les 10 terrestres ne sont pas choisis.
+
+## <a id="q-97"></a>Q-97 — Vitesse instantanée et route rejetées sur certains Android
+
+- Priorité : lancement ([TODO-5.28](todo/item/TODO-5.28.md), [RG-VIT-09](02-regles-metier.md#rg-vit-09), [RG-SOR-15](02-regles-metier.md#rg-sor-15)).
+- Question : Roadlink a le filtre de vitesse que NautiLink corrige (mesures écartées au-delà de 0,5 m/s d'incertitude de vitesse ; cause probable, non confirmée). Faut-il corriger Roadlink aussi, et quand ?
+- Proposition (non validée) : reprendre la correction de NautiLink une fois qu'elle est constatée sur un téléphone touché.

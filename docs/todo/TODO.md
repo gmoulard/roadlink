@@ -31,6 +31,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-19 | Reprendre une sortie de la liste et la redémarrer | TODO-5.26 | aucun | [?] |
 | LOT-20 | Demande du 2026-12-25 : textes publics sans « Tout va bien » | TODO-6.7 | aucun | [?] |
 | LOT-21 | « Photo » : filmer une vidéo ou choisir un média du téléphone | TODO-5.27 | décision commune avec NautiLink | [!] |
+| LOT-22 | Vitesse instantanée et route rejetées sur certains Android | TODO-5.28 | décision de l'utilisateur ([Q-97](../06-questions-ouvertes.md#q-97)) | [!] |
 
 ## 0. Dépôt
 
@@ -61,6 +62,7 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 
 - [!] **[TODO-5.11](item/TODO-5.11.md)**: Bloqué : bouton « Vitesse et cap » retiré de la sortie en cours à la demande de l'utilisateur ([D-45](../07-decisions.md#d-45)) ; à reprendre seulement s'il le redemande. Dépend de : TODO-5.5. Bloqué par : voir la fiche.
 - [!] **[TODO-5.27](item/TODO-5.27.md)**: « Photo » d'un moment : filmer une vidéo ou choisir un média déjà sur le téléphone. Dépend de : décision commune avec NautiLink sur la vidéo. Bloqué par : voir la fiche.
+- [!] **[TODO-5.28](item/TODO-5.28.md)**: « Vitesse » et trait de direction de la « Carte » : mesures du GPS rejetées sur certains Android (même filtre que NautiLink, cause non confirmée). Dépend de : aucune. Bloqué par : décision de l'utilisateur ([Q-97](../06-questions-ouvertes.md#q-97)).
 
 
 
