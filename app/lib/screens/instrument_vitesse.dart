@@ -151,7 +151,6 @@ class _InstrumentVitesseState extends State<InstrumentVitesse> {
         ? '–'
         : switch (_filtre.source) {
             SourceVitesse.gps => 'GPS',
-            SourceVitesse.positions => l.walkSourcePositions,
             null => '–',
           };
 

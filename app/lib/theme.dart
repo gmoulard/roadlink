@@ -20,9 +20,7 @@ class NlColors {
   static const foret = Color(0xFF2E6049);
   static const versant = Color(0xFF9DBFAE);
   static const ciel = Color(0xFFC5DDD6);
-  static const filJaune = Color(
-    0xFFFFC61A,
-  ); // « Partir », tracés
+  static const filJaune = Color(0xFFFFC61A); // « Partir », tracés
   static const sky = neige; // fond des écrans
   static const skyTop = ciel; // haut du dégradé ciel
   static const ink = encre; // titres, texte

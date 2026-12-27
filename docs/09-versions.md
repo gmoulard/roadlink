@@ -31,6 +31,7 @@ La plus récente en haut.
 |------|-------------|------|---------------------------|---------|
 | 2026-12-27 | 0.9.1 | 0.4.2 | 0.3.0 | Correctif : moyennes, maximum, historique et pauses justes quand la vitesse du GPS est fausse ou peu fiable, sans distance à l'arrêt ([D-90](07-decisions.md#d-90), TODO-5.28) |
 | 2026-12-27 | 0.10.0 | 0.4.2 | 0.3.0 | Cartes en mode nuit : tuiles rougies sur fond noir ([RG-VIT-08](02-regles-metier.md#rg-vit-08)) |
+| 2026-12-27 | 0.11.0 | 0.4.2 | 0.3.0 | Vitesse instantanée et direction du GPS sans lissage ; bouton « Réactif / Stable / Mixte » retiré ([RG-VIT-09](02-regles-metier.md#rg-vit-09)) |
 | 2026-12-27 | 0.9.0 | 0.4.2 | 0.3.0 | Vitesse et direction tirées des positions quand le GPS est peu fiable, incertitudes et source sous l'historique de « Vitesse », GPS en écoute continue sur « Instruments » ([D-89](07-decisions.md#d-89), TODO-5.28) |
 | 2026-12-26 | 0.8.0 | 0.4.2 | 0.3.0 | « Reprendre » une sortie terminée (RG-SOR-18, TODO-5.26) |
 | 2026-12-25 | 0.7.1 | 0.4.2 | 0.3.0 | Site, conditions, avertissement et fiches des stores sans « Tout va bien » ([D-87](07-decisions.md#d-87), TODO-6.7) |

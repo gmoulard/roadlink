@@ -103,8 +103,8 @@ void main() {
     expect(find.text('Vitesse'), findsOneWidget);
     expect(find.byKey(const Key('marche-cadran')), findsOneWidget);
     expect(find.byKey(const Key('marche-historique')), findsOneWidget);
-    // Ligne de diagnostic sous l'historique (RG-VIT-09) : une mesure écartée
-    // y figure quand même.
+    // Ligne de diagnostic sous l'historique (RG-VIT-09) : l'incertitude et la
+    // source de la mesure.
     String diagnostic() =>
         tester.widget<Text>(find.byKey(const Key('marche-diagnostic'))).data!;
     expect(diagnostic(), contains('Source : –'));
@@ -119,7 +119,7 @@ void main() {
     );
     await attendre(tester);
     expect(diagnostic(), contains('position ± 8 m, vitesse ± 0,9 m/s'));
-    expect(diagnostic(), contains('Source : –'));
+    expect(diagnostic(), contains('Source : GPS'));
     // Pincer et toucher deux fois ne changent pas d'instrument.
     final g = find.byKey(const Key('marche-historique'));
     await tester.drag(g, const Offset(80, 0));

@@ -33,6 +33,7 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-21 | « Photo » : filmer une vidéo ou choisir un média du téléphone | TODO-5.27 | décision commune avec NautiLink | [!] |
 | LOT-22 | Vitesse instantanée et route rejetées sur certains Android | TODO-5.28 | aucun | [?] |
 | LOT-23 | Cartes en mode nuit (demande du 2026-12-27) | TODO-5.29 | aucun | [?] |
+| LOT-24 | Vitesse et route du GPS sans lissage (demande du 2026-12-27) | TODO-5.30 | aucun | [?] |
 
 ## 0. Dépôt
 
