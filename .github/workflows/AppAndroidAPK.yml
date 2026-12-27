@@ -74,7 +74,7 @@ jobs:
           echo "Application V$version, build $build, commit ${GITHUB_SHA::7}"
           # Release seulement si app/ a changé depuis la dernière .
           echo "release=$(bash .github/scripts/release-necessaire.sh)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
