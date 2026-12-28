@@ -27,6 +27,7 @@ Format : **Étant donné** (situation de départ), **Quand** (action), **Alors**
 - **TS-APP-11** ([RG-APP-11](../02-regles-metier.md#rg-app-11)) — Étant donné une sortie en cours, quand le voyageur prend une photo avec « Photo », alors elle est dans la sortie et dans la galerie du téléphone ; quand l'autorisation d'ajout est refusée, elle est dans la sortie seulement, sans message bloquant.
 - **TS-APP-12** ([RG-SOR-17](../02-regles-metier.md#rg-sor-17), [RG-VIT-09](../02-regles-metier.md#rg-vit-09) à [RG-VIT-11](../02-regles-metier.md#rg-vit-11)) — Étant donné une sortie en cours, quand le voyageur touche « Instruments », alors « Carte » s'ouvre ; au suivant, « Vitesse » montre le cadran, les trois vitesses et l'historique de toute la sortie, qu'on zoome à deux doigts.
 - **TS-APP-13** ([RG-SOR-04](../02-regles-metier.md#rg-sor-04), [D-86](../07-decisions.md#d-86)) — Étant donné une sortie en cours, quand le voyageur regarde l'écran, alors il n'y a pas de bouton « Tout va bien ».
+- **TS-APP-14** ([RG-APP-06](../02-regles-metier.md#rg-app-06), [D-93](../07-decisions.md#d-93)) — Étant donné un téléphone enregistré par un compte A sans secret, quand un compte B s'y connecte, alors après le refus Roadlink tire un nouvel identifiant de téléphone et l'enregistrement réussit au second essai, sans troisième essai s'il échoue.
 
 ## 3. Types de sortie
 

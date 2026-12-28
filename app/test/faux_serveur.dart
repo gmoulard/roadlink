@@ -131,6 +131,9 @@ class FauxServeur {
   /// Refus du prochain démarrage reçu : (statut, code, message).
   (int, String, String)? refusDemarrage;
 
+  /// Identifiants de téléphone refusés (`telephone_autre_compte`).
+  bool Function(String id)? refusAppareil;
+
   /// Refus des événements reçus : (statut, code, message).
   (int, String, String)? refusEvenements;
 
@@ -405,6 +408,9 @@ class FauxServeur {
     }
     if (!ouvert) return erreur(401, 'non_authentifie', 'Connectez-vous.');
     if (chemin.startsWith('/v1/appareils/')) {
+      if (refusAppareil?.call(chemin.split('/').last) ?? false) {
+        return erreur(403, 'telephone_autre_compte', 'Autre compte.');
+      }
       appareilsEnregistres.add(chemin.split('/').last);
       return reponse(200, {...c as Map, 'id': chemin.split('/').last});
     }

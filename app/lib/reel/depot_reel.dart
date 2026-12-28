@@ -1056,17 +1056,7 @@ class DepotReel extends Depot {
     final p = plateforme;
     if (p == null) return;
     try {
-      final id = await session.appareilId();
-      await api.appel(
-        'PUT',
-        '/v1/appareils/$id',
-        json: {
-          'plateforme': p,
-          'nom': ?nomAppareil,
-          'versionApplication': versionApplication,
-          'operateur': code ?? '',
-        },
-      );
+      await _enregistrerAppareil(p, operateur: code ?? '');
     } catch (e) {
       debugPrint('Réseau du téléphone : $e');
     }
@@ -1212,11 +1202,11 @@ class DepotReel extends Depot {
         plateforme != null &&
         !compteEnAttente) {
       try {
-        await _enregistrerAppareil(appareil, plateforme!);
+        final enregistre = await _enregistrerAppareil(plateforme!);
         await api.appel(
           'PUT',
           '/v1/bateaux/${bateau.id}/telephone',
-          json: {'appareilId': appareil},
+          json: {'appareilId': enregistre},
         );
       } on HorsConnexion {
         // Démarrage en file : le serveur dira si le téléphone n'est pas associé.
@@ -1657,18 +1647,27 @@ class DepotReel extends Depot {
   /// enregistrement du téléphone (`PUT /v1/appareils/{id}`, identifiant tiré
   /// une fois et gardé), puis association aux bateaux du compte qui n'ont pas
   /// encore de téléphone (NL-D-132).
-  Future<void> _enregistrerAppareil(String id, String p) async {
-    await api.appel(
-      'PUT',
-      '/v1/appareils/$id',
-      json: {
-        'plateforme': p,
-        'nom': ?nomAppareil,
-        'versionApplication': versionApplication,
-        'jetonPush': ?await notifications?.jeton(),
-        'secretAppareil': await session.secretAppareil(),
-      },
-    );
+  /// Rend l'identifiant enregistré : un neuf, avec le même secret, après un
+  /// refus `telephone_autre_compte` (NL-RG-BAT-04), un seul nouvel essai.
+  Future<String> _enregistrerAppareil(String p, {String? operateur}) async {
+    final id = await session.appareilId();
+    final corps = <String, Object?>{
+      'plateforme': p,
+      'nom': ?nomAppareil,
+      'versionApplication': versionApplication,
+      'jetonPush': ?await notifications?.jeton(),
+      'operateur': ?(operateur ?? session.operateur),
+      'secretAppareil': await session.secretAppareil(),
+    };
+    try {
+      await api.appel('PUT', '/v1/appareils/$id', json: corps);
+      return id;
+    } on ErreurApi catch (e) {
+      if (e.code != 'telephone_autre_compte') rethrow;
+      final neuf = await session.renouvelerAppareilId(id);
+      await api.appel('PUT', '/v1/appareils/$neuf', json: corps);
+      return neuf;
+    }
   }
 
   Future<void> associerTelephone() async {
@@ -1676,8 +1675,7 @@ class DepotReel extends Depot {
     if (p == null) return;
     erreurAssociation = null;
     try {
-      final id = await session.appareilId();
-      await _enregistrerAppareil(id, p);
+      final id = await _enregistrerAppareil(p);
       final bateaux = _liste(
         await api.appel('GET', '/v1/bateaux?application=fil_de_route'),
         BateauNl.depuisJson,

@@ -18,7 +18,7 @@ Roadlink uses the same server as [NautiLink](https://github.com/gmoulard/nautili
 
 | Component | Version | Latest change |
 |-----------|---------|---------------|
-| Mobile app (Android, iPhone) | 0.11.0, to try, nothing validated on a phone yet | GPS speed and course without any smoothing |
+| Mobile app (Android, iPhone) | 0.11.1, to try, nothing validated on a phone yet | Phone left on another account: registered anew instead of being refused; before: GPS speed and course without any smoothing |
 | Website | 0.4.2, on [GitHub Pages](https://gmoulard.github.io/roadlink/) | "All is well" removed; before: Free app, no ads and photo retention highlighted below the home banner |
 | Shared server | see [NautiLink](https://github.com/gmoulard/nautilink/blob/main/README.en.md) | |
 

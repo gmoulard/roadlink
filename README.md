@@ -16,7 +16,7 @@ Roadlink utilise le même serveur que [NautiLink](https://github.com/gmoulard/na
 
 | Composant | Version | Modifications majeures |
 |-----------|---------|------------------------|
-| Application mobile (Android, iPhone) | 0.11.0, à essayer, rien n'est validé sur téléphone | Vitesse et route du GPS sans lissage |
+| Application mobile (Android, iPhone) | 0.11.1, à essayer, rien n'est validé sur téléphone | Téléphone resté à un autre compte : nouvel enregistrement au lieu du refus ; avant : Vitesse et route du GPS sans lissage |
 | Site de présentation | 0.4.2, sur [GitHub Pages](https://gmoulard.github.io/roadlink/) | Plus de « Tout va bien » ; avant : Gratuité, absence de publicité et conservation des photos mises en avant ; avant : Page unique à sections, sur le modèle du site de NautiLink, en français et en anglais ; cas d'usage, FAQ, avertissement, conditions et confidentialité (textes non validés) |
 | Serveur commun | voir [NautiLink](https://github.com/gmoulard/nautilink#versions) | |
 

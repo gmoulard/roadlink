@@ -95,6 +95,32 @@ void main() {
     expect(d.horsConnexion, isFalse);
   });
 
+  test('téléphone resté à un autre compte : identifiant neuf, même secret, un seul nouvel essai', () async {
+    final ancien = await session.appareilId();
+    final secret = await session.secretAppareil();
+    serveur.refusAppareil = (id) => id == ancien;
+    final d = serveur.depot(session, base);
+    await d.ouvrir();
+    await d.connexion('marin@example.org', 'secret123');
+    final neuf = await session.appareilId();
+    expect(neuf, isNot(ancien));
+    expect(serveur.corps['PUT /v1/appareils/$neuf'], containsPair('secretAppareil', secret));
+    expect(serveur.corps['PUT /v1/bateaux/b1/telephone'], {'appareilId': neuf});
+    expect(d.erreurAssociation, isNull);
+    expect(await session.renouvelerAppareilId(ancien), neuf);
+
+    await d.choisirOperateur('orange');
+    expect(serveur.corps['PUT /v1/appareils/$neuf'], containsPair('secretAppareil', secret));
+    expect(serveur.corps['PUT /v1/appareils/$neuf'], containsPair('operateur', 'orange'));
+
+    // Refus qui persiste : deux essais, puis l'erreur est gardée.
+    serveur.refusAppareil = (_) => true;
+    serveur.appels.clear();
+    await d.associerTelephone();
+    expect(serveur.appels.where((a) => a.startsWith('PUT /v1/appareils/')), hasLength(2));
+    expect(d.erreurAssociation, isNotNull);
+  });
+
   test('hors connexion : la session reste ouverte et l\'application s\'ouvre sur ses données locales (NL-RG-COM-06)', () async {
     final d = serveur.depot(session, base);
     await d.ouvrir();

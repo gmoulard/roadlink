@@ -321,6 +321,13 @@ class StockageSession {
     return nouveau;
   }
 
+  /// Identifiant neuf après le refus de [refuse] (téléphone resté à un autre
+  /// compte sans secret, NL-RG-BAT-04) ; l'identifiant déjà changé est gardé.
+  Future<String> renouvelerAppareilId(String refuse) async {
+    if (_p.getString(_appareil) == refuse) await _p.remove(_appareil);
+    return appareilId();
+  }
+
   static const _secret = 'roadlink.secretAppareil';
 
   /// Secret du téléphone (NL-D-429) : tiré une fois, gardé (aussi dans le

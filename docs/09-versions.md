@@ -29,6 +29,7 @@ La plus récente en haut.
 
 | Date | Application | Site | Serveur commun nécessaire | Contenu |
 |------|-------------|------|---------------------------|---------|
+| 2026-12-28 | 0.11.1 | 0.4.2 | 0.3.0 | Correctif : téléphone resté à un autre compte, nouvel identifiant et un seul nouvel essai ; secret envoyé aussi avec le réseau du téléphone ([D-93](07-decisions.md#d-93)) |
 | 2026-12-27 | 0.9.1 | 0.4.2 | 0.3.0 | Correctif : moyennes, maximum, historique et pauses justes quand la vitesse du GPS est fausse ou peu fiable, sans distance à l'arrêt ([D-90](07-decisions.md#d-90), TODO-5.28) |
 | 2026-12-27 | 0.10.0 | 0.4.2 | 0.3.0 | Cartes en mode nuit : tuiles rougies sur fond noir ([RG-VIT-08](02-regles-metier.md#rg-vit-08)) |
 | 2026-12-27 | 0.11.0 | 0.4.2 | 0.3.0 | Vitesse instantanée et direction du GPS sans lissage ; bouton « Réactif / Stable / Mixte » retiré ([RG-VIT-09](02-regles-metier.md#rg-vit-09)) |
