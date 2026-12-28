@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:roadlink/depot/depot.dart';
+import 'package:roadlink/reel/notifications.dart';
 import 'package:roadlink/reel/achats.dart';
 import 'package:roadlink/reel/api.dart';
 import 'package:roadlink/reel/base_locale.dart';
@@ -967,6 +968,7 @@ class FauxServeur {
     Stream<bool>? reseau,
     AchatsAbonnement? achats,
     Future<(Uint8List, String)?> Function()? choisirImage,
+    NotificationsPush? notifications,
   }) {
     final api = ClientApi(
       base: 'https://essai.example/nautilink/api',
@@ -978,6 +980,7 @@ class FauxServeur {
       session: session,
       base: base,
       plateforme: plateforme,
+      notifications: notifications,
       nomAppareil: 'Essai',
       positions: positions,
       horloge: horloge,

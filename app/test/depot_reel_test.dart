@@ -1,7 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:roadlink/depot/depot.dart';
+import 'package:roadlink/reel/notifications.dart';
 import 'package:roadlink/reel/api.dart';
 import 'package:roadlink/reel/base_locale.dart';
 import 'package:roadlink/reel/stockage_session.dart';
@@ -99,7 +101,11 @@ void main() {
     final ancien = await session.appareilId();
     final secret = await session.secretAppareil();
     serveur.refusAppareil = (id) => id == ancien;
-    final d = serveur.depot(session, base);
+    final journal = <String>[];
+    final imprimer = debugPrint;
+    debugPrint = (m, {wrapWidth}) => journal.add('$m');
+    addTearDown(() => debugPrint = imprimer);
+    final d = serveur.depot(session, base, notifications: _Push());
     await d.ouvrir();
     await d.connexion('marin@example.org', 'secret123');
     final neuf = await session.appareilId();
@@ -112,6 +118,7 @@ void main() {
     await d.choisirOperateur('orange');
     expect(serveur.corps['PUT /v1/appareils/$neuf'], containsPair('secretAppareil', secret));
     expect(serveur.corps['PUT /v1/appareils/$neuf'], containsPair('operateur', 'orange'));
+    expect(serveur.corps['PUT /v1/appareils/$neuf'], containsPair('jetonPush', 'push-1'));
 
     // Refus qui persiste : deux essais, puis l'erreur est gardée.
     serveur.refusAppareil = (_) => true;
@@ -119,6 +126,8 @@ void main() {
     await d.associerTelephone();
     expect(serveur.appels.where((a) => a.startsWith('PUT /v1/appareils/')), hasLength(2));
     expect(d.erreurAssociation, isNotNull);
+    expect(journal, isNotEmpty);
+    expect(journal.join(), isNot(contains(secret)));
   });
 
   test('hors connexion : la session reste ouverte et l\'application s\'ouvre sur ses données locales (NL-RG-COM-06)', () async {
@@ -360,4 +369,19 @@ void main() {
     });
     expect(d.etatSession, EtatSession.deconnecte);
   });
+}
+
+class _Push implements NotificationsPush {
+  @override
+  Future<String?> jeton() async => 'push-1';
+  @override
+  Future<bool> demander() async => true;
+  @override
+  Stream<String> get jetonsRenouveles => const Stream.empty();
+  @override
+  Stream<String> get navigationsTouchees => const Stream.empty();
+  @override
+  Future<String?> navigationInitiale() async => null;
+  @override
+  Stream<void> get avisDeCloture => const Stream.empty();
 }
