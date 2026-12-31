@@ -131,14 +131,14 @@ jobs:
             echo "$nom $GITHUB_SHA $VERSION $BUILD"
           } > ../livrables/COMMITS.txt
           cat ../livrables/COMMITS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: apk
           path: livrables
           if-no-files-found: error
           retention-days: 90
       # AAB pour Google Play : artefact à part, hors de la release GitHub.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: aab-google-play
           path: google-play

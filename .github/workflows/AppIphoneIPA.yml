@@ -149,7 +149,7 @@ jobs:
           cp "../livrables/$IPA_PROD" "../livrables/$nom"
           { echo "$IPA_PROD $GITHUB_SHA $VERSION $BUILD"; echo "$nom $GITHUB_SHA $VERSION $BUILD"; } > ../livrables/COMMITS.txt
           cat ../livrables/COMMITS.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ipa
           path: livrables
