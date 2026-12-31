@@ -30,7 +30,7 @@ jobs:
           cp docs/marque/logo.svg docs/marque/logo-petit.svg docs/maquettes/apercu.png site/
           v=$(cat site/VERSION)
           sed -i "s/@VERSION@/$v/g" site/index.html site/en/index.html
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
