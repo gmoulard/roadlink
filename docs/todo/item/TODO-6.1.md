@@ -27,7 +27,7 @@ Code dans NautiLink, branche `claude/keen-turing-splpca`, commit `c797c90a` (ser
 - Le lien d'une sortie et sa page connectée ouvrent la page de Roadlink, en lecture seule pour tous, voyageur compris ; les navigations de NautiLink gardent la leur. Le contrôle d'accès existant est inchangé.
 - Phrases de [RG-SOR-06](../../02-regles-metier.md#rg-sor-06), un état et un tracé par voyageur ([RG-GRP-03](../../02-regles-metier.md#rg-grp-03)), carte sans balisage marin, moments, logbook, explication de [RG-WEB-03](../../02-regles-metier.md#rg-web-03), cinq langues.
 - Une sortie arrêtée sans réponse ne se dit jamais « arrivée ». Une ligne hors des heures d'une sortie corrigée garde son texte, sans son lieu.
-- Rayon de « En pause » : 50 m en attendant la réponse à [Q-99](../../06-questions-ouvertes.md#q-99).
+- Rayon de « En pause » : 50 m ([D-93](../../07-decisions.md#d-93)).
 
 Critères constatés :
 

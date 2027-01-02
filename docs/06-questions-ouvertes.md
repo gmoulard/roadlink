@@ -48,12 +48,6 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Question : Roadlink garde-t-il les 14 mignons marins de NautiLink, ou prend-il 10 mignons terrestres, à choisir sur la planche `docs/etudes/mignons.html` du dépôt NautiLink (NL-D-21dec26-09:24-38) ?
 - Proposition (non validée) : garder les mêmes tant que les 10 terrestres ne sont pas choisis.
 
-## <a id="q-99"></a>Q-99 — « En pause » : jusqu'à quelle distance est-on au même endroit ?
-
-- Priorité : avant la mise en production de la page de suivi ([RG-SOR-06](02-regles-metier.md#rg-sor-06), [TODO-6.1](todo/item/TODO-6.1.md)).
-- Question : « En pause » s'affiche quand les points restent au même endroit, sans distance écrite.
-- Proposition (non validée) : 50 mètres, comme la question « Tout va bien ? » ([RG-VEI-02](02-regles-metier.md#rg-vei-02)) ; la page de suivi l'utilise en attendant.
-
 ## <a id="q-100"></a>Q-100 — Book sur le Web : statistiques, carte générale, dénivelé
 
 - Priorité : plus tard ([D-57](07-decisions.md#d-57), [TODO-6.2](todo/item/TODO-6.2.md)).
