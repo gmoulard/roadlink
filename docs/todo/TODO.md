@@ -16,13 +16,13 @@ Groupes d'actions cohérents, réalisés l'un après l'autre. Une action = un co
 | LOT-4 | Serveur commun : l'application dans l'API | TODO-4.1, TODO-4.2, TODO-4.3, TODO-4.4 | LOT-1 ; accord de l'utilisateur pour la mise en service | [~] TODO-4.3 en branche NautiLink ; TODO-4.4 débloqué (TODO-1.3 tranché) |
 | LOT-5 | Partir, rassurer, rentrer | TODO-5.4, TODO-5.5, TODO-5.6, TODO-5.7, TODO-5.21 | LOT-2, LOT-3, LOT-4 | [~] 5.5, 5.6, 5.7 en partie ; 5.21 : météo débloquée (D-64) |
 | LOT-6 | SOS à terre et veille | TODO-2.5, TODO-3.2, TODO-4.9, TODO-5.8, TODO-5.16 | LOT-2, LOT-4 | [~] essais sur téléphone à faire |
-| LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [~] session_01GwDBoYyWMTRSNzkUnsc1wA-lot7 · nautilink claude/keen-turing-splpca · 2027-01-02 15:11 |
+| LOT-7 | Logbook, book et page de suivi | TODO-4.5, TODO-4.7, TODO-5.9, TODO-5.10, TODO-6.1, TODO-6.2 | LOT-5 | [~] 6.1 et 6.2 codées sur nautilink `claude/keen-turing-splpca`, à fusionner ; 4.7 débloquée (D-67) ; 5.10 : carte générale débloquée (D-65) |
 | LOT-8 | Vitesse et cap, amis, paramètres, abonnement | TODO-4.6, TODO-5.11, TODO-5.12, TODO-5.13, TODO-5.14 | LOT-5 | [~] 5.11 bloquée (D-45) |
 | LOT-9 | Première version à essayer sur un téléphone | TODO-3.5, TODO-8.1, TODO-8.2, TODO-8.3 | LOT-5, LOT-6 | [~] 8.2 : essais sur téléphone |
 | LOT-10 | Aventure à plusieurs | TODO-3.3, TODO-4.8, TODO-5.15 | LOT-7 | [~] reste : inviter un ami sans compte, écran « Rejoindre » |
 | LOT-11 | Marque, site et publication | TODO-2.2, TODO-2.3, TODO-2.4, TODO-3.4, TODO-6.3, TODO-6.5, TODO-8.4, TODO-8.5, TODO-8.6, TODO-8.7 | LOT-8, LOT-9 | [~] reste à faire par l'utilisateur (INPI, stores, altitude) |
 | LOT-12 | Évolutions futures | TODO-9.1, TODO-9.2, TODO-9.3 | LOT-11 | [~] études faites ; décisions D-71 à D-73 |
-| LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] session_01GwDBoYyWMTRSNzkUnsc1wA-lot13 · nautilink claude/keen-turing-splpca · 2027-01-02 15:11 |
+| LOT-13 | Couverture du réseau mobile à terre : alertes, page de suivi, application | TODO-2.6, TODO-1.6, TODO-4.10, TODO-5.17, TODO-6.4 | NL-LOT-53, NL-LOT-54 (dépôt NautiLink) ; TODO-4.4, TODO-5.5, TODO-6.1 | [~] 6.4 codée sur nautilink `claude/keen-turing-splpca`, à fusionner |
 | LOT-14 | Application mobile : couverture réseau et carte de la sortie | TODO-5.19, TODO-5.20, TODO-5.22 | aucun | [?] |
 | LOT-15 | Connexion par Google et par Apple sur Android | TODO-8.8 | LOT-9 | [~] essai sur téléphone à faire |
 | LOT-16 | Demande du 2026-12-24 : photos enregistrées dans la galerie | TODO-5.23 | aucun | [?] |
