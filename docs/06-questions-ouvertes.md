@@ -59,3 +59,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : plus tard ([D-57](07-decisions.md#d-57), [TODO-6.2](todo/item/TODO-6.2.md)).
 - Question : [D-57](07-decisions.md#d-57) donne au Web la liste des sorties. Faut-il y ajouter les statistiques ([RG-BOK-03](02-regles-metier.md#rg-bok-03)), la carte générale ([RG-BOK-02](02-regles-metier.md#rg-bok-02)) et le dénivelé ([RG-BOK-04](02-regles-metier.md#rg-bok-04)) ?
 - Proposition (non validée) : les garder dans l'application pour la première version du Web.
+
+## <a id="q-101"></a>Q-101 — Page de suivi : couverture quand l'opérateur du voyageur est inconnu
+
+- Priorité : avant la mise en production de la page de suivi ([RG-SOR-06](02-regles-metier.md#rg-sor-06), [D-36](07-decisions.md#d-36), [TODO-6.4](todo/item/TODO-6.4.md)).
+- Question : que montrer sous « Pas de réseau » et sur la carte quand le téléphone n'a pas d'opérateur réglé, ou pour les autres voyageurs d'une sortie à plusieurs ?
+- Proposition (non validée) : ni ligne ni couche ; c'est ce que fait la page en attendant. Autres choix : une ligne seulement quand les quatre opérateurs de métropole donnent le même résultat ; ou Orange par défaut, comme la carte de NautiLink (NL-D-391).
