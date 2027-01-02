@@ -72,7 +72,7 @@ Critères d'acceptation communs : `flutter analyze` et `flutter test` sans erreu
 ## 6. Web
 
 - [~] **[TODO-6.1](item/TODO-6.1.md)**: Page de suivi ([RG-WEB-01](../02-regles-metier.md#rg-web-01) à [RG-WEB-03](../02-regles-metier.md#rg-web-03)). Code sur la branche `claude/keen-turing-splpca` de NautiLink, à fusionner avec l'accord de l'utilisateur. Dépend de : TODO-4.5.
-- [ ] **[TODO-6.2](item/TODO-6.2.md)**: Book, amis et paramètres sur le Web, aux couleurs de Roadlink. Dépend de : TODO-6.1 ; périmètre : [D-57](../07-decisions.md#d-57).
+- [~] **[TODO-6.2](item/TODO-6.2.md)**: Book, amis et paramètres sur le Web, aux couleurs de Roadlink. Code sur la branche `claude/keen-turing-splpca` de NautiLink, à fusionner avec l'accord de l'utilisateur. Dépend de : TODO-6.1 ; périmètre : [D-57](../07-decisions.md#d-57).
 
 - [ ] **[TODO-6.4](item/TODO-6.4.md)**: Page de suivi : ligne de couverture sous « Pas de réseau » ([RG-SOR-06](../02-regles-metier.md#rg-sor-06), [D-36](../07-decisions.md#d-36)) … Dépend de : TODO-6.1, NL-TODO-6.61. À demander pendant la réalisation : ligne quand l'opérateur est inconnu.
 

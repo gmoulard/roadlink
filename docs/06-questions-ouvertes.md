@@ -53,3 +53,9 @@ Tout ce qui n'est pas encore décidé est ici, et seulement ici. Chaque question
 - Priorité : avant la mise en production de la page de suivi ([RG-SOR-06](02-regles-metier.md#rg-sor-06), [TODO-6.1](todo/item/TODO-6.1.md)).
 - Question : « En pause » s'affiche quand les points restent au même endroit, sans distance écrite.
 - Proposition (non validée) : 50 mètres, comme la question « Tout va bien ? » ([RG-VEI-02](02-regles-metier.md#rg-vei-02)) ; la page de suivi l'utilise en attendant.
+
+## <a id="q-100"></a>Q-100 — Book sur le Web : statistiques, carte générale, dénivelé
+
+- Priorité : plus tard ([D-57](07-decisions.md#d-57), [TODO-6.2](todo/item/TODO-6.2.md)).
+- Question : [D-57](07-decisions.md#d-57) donne au Web la liste des sorties. Faut-il y ajouter les statistiques ([RG-BOK-03](02-regles-metier.md#rg-bok-03)), la carte générale ([RG-BOK-02](02-regles-metier.md#rg-bok-02)) et le dénivelé ([RG-BOK-04](02-regles-metier.md#rg-bok-04)) ?
+- Proposition (non validée) : les garder dans l'application pour la première version du Web.
